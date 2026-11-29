@@ -35,3 +35,16 @@ As peças e cenários vetoriais próprios listados na seção 1 foram incluídos
 - Registre autor, nome do recurso, URL, data do download e licença.
 - Não remova avisos de atribuição que sejam exigidos pela licença do arquivo escolhido.
 - Reconfirme os direitos das imagens de personagens que já vieram no ZIP original.
+
+
+## 5. Canção original do projeto
+
+O arquivo `musica-mundo-magico.mp3` é uma faixa instrumental original criada para o Mundo Mágico do Xadrez. A letra está em `LETRA-E-MUSICA-ORIGINAL.md` e também aparece na seção “Canção” da página.
+
+- Título: **No Reino do Xadrez**.
+- Idealização e aprovação da inclusão no projeto: Cleiton M N Silva.
+- Criação da letra e desenvolvimento da composição instrumental com assistência de ChatGPT (OpenAI).
+- A faixa foi sintetizada com timbres digitais; não foram usados samples de gravações comerciais ou melodias de terceiros.
+- A versão de áudio incluída é instrumental e não tem voz cantada.
+
+A composição foi criada especificamente para este projeto, sem intenção de copiar obra preexistente. A atribuição de créditos não equivale a uma garantia de exclusividade ou de titularidade jurídica automática. A proteção de conteúdo criado com assistência de IA pode depender da legislação aplicável e da contribuição criativa humana. Para registro ou exploração comercial, documente as revisões humanas e obtenha orientação jurídica adequada.

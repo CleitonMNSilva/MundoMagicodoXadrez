@@ -190,3 +190,36 @@ $("pundo").onclick=()=>{if(over||think||!hist.length)return;st=hist.pop();sel=nu
 setInterval(()=>{if(!tm||!run||over)return;const n=Date.now(),c=st.t;clk[c]-=(n-lastT)/1000;lastT=n;clocks();if(clk[c]<=0){clk[c]=0;clocks();finish("time",c)}},250);
 start();
 })();
+
+
+// Player da canção original: só começa após toque/clique do visitante.
+(function(){
+  const audio=document.getElementById("audio-tema");
+  const playButton=document.getElementById("tocar-musica");
+  const volumeControl=document.getElementById("volume-musica");
+  const status=document.getElementById("estado-musica");
+  if(!audio||!playButton||!volumeControl||!status)return;
+  audio.volume=Number(volumeControl.value);
+  function updatePlayer(){
+    const playing=!audio.paused;
+    playButton.textContent=playing?"⏸ Pausar música":"▶ Ouvir a música";
+    playButton.setAttribute("aria-pressed",String(playing));
+    if(playing)status.textContent="A canção está tocando. Você pode pausar ou ajustar o volume.";
+    else if(audio.currentTime>0)status.textContent="Música pausada. Toque em ouvir para continuar.";
+    else status.textContent="Toque em “Ouvir a música” para começar. Ela não toca automaticamente.";
+  }
+  playButton.addEventListener("click",async function(){
+    if(audio.paused){
+      try{await audio.play();}
+      catch(error){status.textContent="Não foi possível tocar a música. Confira se o arquivo musica-mundo-magico.mp3 foi enviado junto com a página.";}
+    }else{audio.pause();}
+    updatePlayer();
+  });
+  volumeControl.addEventListener("input",function(){audio.volume=Number(volumeControl.value);});
+  audio.addEventListener("play",updatePlayer);
+  audio.addEventListener("pause",updatePlayer);
+  audio.addEventListener("ended",updatePlayer);
+  audio.addEventListener("error",function(){status.textContent="Não foi possível carregar a música. Confira o arquivo musica-mundo-magico.mp3 na raiz do projeto.";});
+  document.addEventListener("visibilitychange",function(){if(document.hidden&&!audio.paused)audio.pause();});
+  updatePlayer();
+})();
