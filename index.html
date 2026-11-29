@@ -2,12 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Aprenda xadrez brincando! Página infantil com personagens, historinhas e quiz, para crianças.">
 <meta name="theme-color" content="#2f7d1b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mundo Mágico do Xadrez">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="referrer" content="no-referrer">
 <title>Mundo Mágico do Xadrez</title>
 <link rel="stylesheet" href="style.css">
@@ -21,6 +27,13 @@
 <p>Vamos aprender xadrez brincando e jogar contra os nossos amigos!</p>
 <a class="btn" href="#jogar">Quero jogar!</a>
 <div class="trust">✅ Sem cadastro · ✅ Sem anúncios</div>
+<div class="app-actions">
+  <button id="installApp" class="btn s" type="button" hidden>📲 Instalar aplicativo</button>
+  <details class="install-help">
+    <summary>Como colocar no celular?</summary>
+    <div><b>Android:</b> abra este site no Chrome, toque no menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.<br><b>iPhone/iPad:</b> abra este site no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</div>
+  </details>
+</div>
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
 </header>
 
@@ -103,11 +116,18 @@
 <div class="card"><div class="e">👨‍👩‍👧</div><h3>Fique por perto</h3><p>Acompanhe a criança enquanto ela usa a página. Dúvidas ou problemas? Fale com o responsável pelo projeto, indicado no final da página. Este é um projeto acadêmico.</p></div>
 </div>
 </section>
-<aside id="equipe" class="eq"><b>🤝 Quem fez esta página:</b> <span>💡 Idealizador: Cleiton M N Silva</span><span>🤖 Desenvolvido com o Claude (IA da Anthropic)</span><span>🧭 Líder de IA</span><span>🏗️ Arquiteto de software</span><span>🛠️ Criador de skills</span><span>📣 Marketing</span></aside>
-<footer>♟ Mundo Mágico do Xadrez · Projeto acadêmico · Idealizador: Cleiton M N Silva · Desenvolvido com o Claude (Anthropic) · Feito com carinho para pequenos campeões</footer>
+<aside id="equipe" class="eq">
+<b>🤝 Créditos e equipe do projeto:</b>
+<span>💡 Idealização, direção e validação do projeto: Cleiton M N Silva</span>
+<span>🤖 Desenvolvimento inicial assistido por Claude (Anthropic)</span>
+<span>🧩 Apoio técnico adicional, revisão de código, acessibilidade e preparação para celular/PWA: ChatGPT (OpenAI)</span>
+<span>✨ Ferramentas de IA são colaboradoras de apoio; a concepção e as decisões finais do projeto pertencem ao idealizador.</span>
+</aside>
+<footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento assistido por Claude (Anthropic) e ChatGPT (OpenAI) · Feito com carinho para pequenos campeões</footer>
 
 <button id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
 <div id="pb" hidden role="dialog" aria-label="Chat com o Peão Valente"><h3>♟ Peão Valente ajuda você</h3><div id="pl" aria-live="polite"></div><div id="pc"></div><div id="pa"><p>👨‍👩‍👧 Para digitar ou falar, um adulto precisa autorizar. O que for escrito vai para o Claude (uma IA) só para gerar a resposta. Não escreva nome, endereço nem telefone. As perguntas prontas funcionam sem isso.</p><button class="btn s" id="pok">Sou o adulto responsável e autorizo</button></div><div id="pr" hidden><input id="pi" maxlength="200" placeholder="Digite sua pergunta" aria-label="Sua pergunta"><button id="pm" hidden aria-label="Falar">🎤</button><button id="ps" aria-label="Enviar">➡</button></div></div>
 <script src="script.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
