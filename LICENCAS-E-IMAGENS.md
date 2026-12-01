@@ -24,3 +24,8 @@ Antes de monetizar, vender ou distribuir comercialmente o jogo, o responsável d
 - OpenClipart: https://openclipart.org/ — confira a licença e a origem de cada clipart.
 
 Nenhuma imagem externa foi incorporada nesta atualização a partir desses bancos.
+
+
+## Música original
+
+O arquivo `musica-mundo-magico.mp3` é a faixa instrumental preparada especialmente para o projeto e armazenada localmente na raiz. A letra e os créditos estão documentados em `LETRA-E-MUSICA-ORIGINAL.md`. O site não carrega música de plataformas externas.

@@ -46,3 +46,15 @@ A composição foi criada do zero para este projeto e não foi copiada intencion
 ## Como utilizar
 
 Mantenha `musica-mundo-magico.mp3` na mesma pasta de `index.html`. O player da página já referencia esse nome. A reprodução só começa quando o visitante toca no botão; o volume pode ser ajustado e a música pausa quando a aba fica oculta.
+
+
+## Diagnóstico do player no GitHub Pages
+
+Para tocar corretamente no GitHub Pages, quatro condições precisam ser atendidas:
+
+1. `musica-mundo-magico.mp3` deve estar na raiz do repositório, no mesmo nível de `index.html`.
+2. `index.html` deve conter a seção de música e o elemento de áudio com `id="audio-tema"`.
+3. A política CSP da página precisa permitir mídia do próprio site por `media-src 'self'`.
+4. O service worker deve incluir o MP3 no cache offline e usar um nome de cache novo quando a lista de arquivos mudar.
+
+O player não começa automaticamente: o visitante deve tocar em “Ouvir a música”, conforme as regras de reprodução dos navegadores.

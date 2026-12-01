@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="#jogar">Jogar</a><a href="#historia">História</a><a href="#reino">Reino</a><a href="#pecas">Peças</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
+<nav><a href="#jogar">Jogar</a><a href="#historia">História</a><a href="#reino">Reino</a><a href="#musica">Canção</a><a href="#pecas">Peças</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
 
 <header class="hero">
 
@@ -71,6 +71,51 @@
 <article class="q" data-c="peao" style="--bg:linear-gradient(#ffe680,#ffb347)"><span class="n">3</span><div class="leg">Nasceu o xadrez!</div><div class="dec" aria-hidden="true">🎉♟️</div><img class="qi" data-c="peao" alt=""><div class="bal">Cada peça achou seu lugar e seu jeito de andar. Agora é só brincar!</div></article>
 </div>
 </section>
+<section id="musica" class="song-section" aria-labelledby="titulo-musica">
+  <h2 id="titulo-musica">🎵 A canção do reino mágico</h2>
+  <p class="sub">Uma música original para cantar junto e aprender os movimentos das peças!</p>
+  <div class="song-card">
+    <div class="song-note" aria-hidden="true">🎶 ♟️ 🎶</div>
+    <div class="song-actions">
+      <button class="btn" id="tocar-musica" type="button" aria-pressed="false" aria-controls="audio-tema">▶ Ouvir a música</button>
+      <label class="song-volume" for="volume-musica">🔉 Volume
+        <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.7">
+      </label>
+    </div>
+    <audio id="audio-tema" preload="metadata" loop>
+      <source src="./musica-mundo-magico.mp3" type="audio/mpeg">
+      Seu navegador não conseguiu carregar o áudio. Confira se o arquivo musica-mundo-magico.mp3 está na raiz do site.
+    </audio>
+    <p id="estado-musica" class="song-status" role="status" aria-live="polite">Carregando a canção... Toque em “Ouvir a música” para começar.</p>
+    <details class="song-lyrics">
+      <summary>🎤 Ver a letra e cantar junto</summary>
+      <div class="lyrics-text">
+        <p><strong>Verso 1</strong><br>
+        No reino encantado, vamos brincar,<br>
+        No tabuleiro, aprender e pensar.<br>
+        Rei dá um passo, a torre vai reto,<br>
+        Cavalo pula — que jeito esperto!</p>
+        <p><strong>Refrão</strong><br>
+        Xadrez, xadrez, vem jogar!<br>
+        Pensa com carinho antes de mexer.<br>
+        Peão vai em frente, rainha faz magia,<br>
+        Juntos no tabuleiro, que alegria!</p>
+        <p><strong>Ponte</strong><br>
+        Bispo passeia na diagonal,<br>
+        Cuide do rei, isso é essencial.<br>
+        Ganha ou aprende, tudo bem,<br>
+        No reino do xadrez cabe todo mundo também!</p>
+        <p><strong>Refrão final</strong><br>
+        Xadrez, xadrez, vem jogar!<br>
+        Pensa com carinho antes de mexer.<br>
+        Peão vai em frente, rainha faz magia,<br>
+        Juntos no tabuleiro, que alegria!</p>
+      </div>
+    </details>
+    <p class="song-credit">🎼 Canção instrumental original criada para o Mundo Mágico do Xadrez. Letra para cantar junto. Idealização: Cleiton M N Silva · Apoio musical com ChatGPT (OpenAI).</p>
+  </div>
+</section>
+
 <section id="pecas" style="padding-top:0">
 <h2>♟️ Conheça as peças</h2>
 <p class="sub">No reino do xadrez, o Rei Sábio e a Rainha Estrela chamaram todo mundo. Cada peça tem seu jeitinho de andar!</p>

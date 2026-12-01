@@ -45,3 +45,12 @@ Veja `PUBLICACAO-MOBILE.md` para a diferença entre instalar pela tela inicial e
 ## Observação sobre imagens
 
 A atualização inclui os sete arquivos de imagem que o código publicado referencia pelo nome. A licença/origem individual desses sete arquivos não pôde ser confirmada pelos metadados disponíveis; antes de monetizar ou distribuir comercialmente, confirme que você tem direito de uso. Consulte `LICENCAS-E-IMAGENS.md`.
+
+
+## Solução de áudio no GitHub Pages
+
+O player da canção “No Reino do Xadrez” fica na seção **Canção** do menu. O áudio `musica-mundo-magico.mp3` precisa permanecer na raiz, ao lado de `index.html`.
+
+A página libera mídia local na política de segurança por meio de `media-src 'self'`. O service worker usa o cache `mundo-magico-xadrez-v2` e inclui o MP3 para permitir reprodução depois que o arquivo for armazenado no primeiro carregamento com internet.
+
+Se o player não aparecer depois do commit, atualize a página com `Ctrl + F5`. Em aparelhos com o aplicativo instalado, feche e abra novamente; se a versão antiga continuar em cache, remova o atalho antigo e instale novamente após o site atualizar.
