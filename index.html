@@ -26,14 +26,11 @@
 <h1>Mundo Mágico do Xadrez</h1>
 <p>Vamos aprender xadrez brincando e jogar contra os nossos amigos!</p>
 <a class="btn" href="#jogar">Quero jogar!</a>
+<button id="musica-hero" class="btn music-hero" type="button">🎵 Ligar música</button>
+<p class="store-note">📱 Instalação no celular pelo navegador · Google Play e App Store em preparação</p>
 <div class="trust">✅ Sem cadastro · ✅ Sem anúncios</div>
 <div class="app-actions">
-  <button id="installApp" class="btn s" type="button" hidden>📲 Instalar aplicativo</button>
-  <details class="install-help">
-    <summary>Como colocar no celular?</summary>
-    <div><b>Android:</b> abra este site no Chrome, toque no menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.<br><b>iPhone/iPad:</b> abra este site no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</div>
-  </details>
-</div>
+  <button id="installApp" class="btn s" type="button" hidden>📲 Instalar aplicativo</button></div>
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
 </header>
 
@@ -82,34 +79,18 @@
         <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.7">
       </label>
     </div>
-    <audio id="audio-tema" preload="metadata" loop>
+    <audio id="audio-tema" preload="auto" autoplay loop>
       <source src="./musica-mundo-magico.mp3" type="audio/mpeg">
       Seu navegador não conseguiu carregar o áudio. Confira se o arquivo musica-mundo-magico.mp3 está na raiz do site.
     </audio>
     <p id="estado-musica" class="song-status" role="status" aria-live="polite">Carregando a canção... Toque em “Ouvir a música” para começar.</p>
-    <details class="song-lyrics">
-      <summary>🎤 Ver a letra e cantar junto</summary>
-      <div class="lyrics-text">
-        <p><strong>Verso 1</strong><br>
-        No reino encantado, vamos brincar,<br>
-        No tabuleiro, aprender e pensar.<br>
-        Rei dá um passo, a torre vai reto,<br>
-        Cavalo pula — que jeito esperto!</p>
-        <p><strong>Refrão</strong><br>
-        Xadrez, xadrez, vem jogar!<br>
-        Pensa com carinho antes de mexer.<br>
-        Peão vai em frente, rainha faz magia,<br>
-        Juntos no tabuleiro, que alegria!</p>
-        <p><strong>Ponte</strong><br>
-        Bispo passeia na diagonal,<br>
-        Cuide do rei, isso é essencial.<br>
-        Ganha ou aprende, tudo bem,<br>
-        No reino do xadrez cabe todo mundo também!</p>
-        <p><strong>Refrão final</strong><br>
-        Xadrez, xadrez, vem jogar!<br>
-        Pensa com carinho antes de mexer.<br>
-        Peão vai em frente, rainha faz magia,<br>
-        Juntos no tabuleiro, que alegria!</p>
+    <details class="song-lyrics" open>
+      <summary>🎤 Letra para acompanhar a música</summary>
+      <div class="lyrics-text" id="letra-sincronizada">
+        <p><strong>Verso 1</strong><br><span class="lyric-line" data-time="0">No reino encantado, vamos brincar,</span><br><span class="lyric-line" data-time="4">No tabuleiro, aprender e pensar.</span><br><span class="lyric-line" data-time="8">Rei dá um passo, a torre vai reto,</span><br><span class="lyric-line" data-time="12">Cavalo pula — que jeito esperto!</span></p>
+        <p><strong>Refrão</strong><br><span class="lyric-line" data-time="16">Xadrez, xadrez, vem jogar!</span><br><span class="lyric-line" data-time="20">Pensa com carinho antes de mexer.</span><br><span class="lyric-line" data-time="24">Peão vai em frente, rainha faz magia,</span><br><span class="lyric-line" data-time="28">Juntos no tabuleiro, que alegria!</span></p>
+        <p><strong>Ponte</strong><br><span class="lyric-line" data-time="32">Bispo passeia na diagonal,</span><br><span class="lyric-line" data-time="36">Cuide do rei, isso é essencial.</span><br><span class="lyric-line" data-time="40">Ganha ou aprende, tudo bem,</span><br><span class="lyric-line" data-time="44">No reino do xadrez cabe todo mundo também!</span></p>
+        <p><strong>Refrão final</strong><br><span class="lyric-line" data-time="49">Xadrez, xadrez, vem jogar!</span><br><span class="lyric-line" data-time="52">Juntos no tabuleiro, que alegria!</span></p>
       </div>
     </details>
     <p class="song-credit">🎼 Canção instrumental original criada para o Mundo Mágico do Xadrez. Letra para cantar junto. Idealização: Cleiton M N Silva · Apoio musical com ChatGPT (OpenAI).</p>

@@ -192,34 +192,24 @@ start();
 })();
 
 
-// Player da canção original: só começa após toque/clique do visitante.
+
+// Player: tenta autoplay na abertura. Navegadores podem bloquear som automático.
 (function(){
-  const audio=document.getElementById("audio-tema");
-  const playButton=document.getElementById("tocar-musica");
-  const volumeControl=document.getElementById("volume-musica");
-  const status=document.getElementById("estado-musica");
+  const audio=document.getElementById("audio-tema"),playButton=document.getElementById("tocar-musica"),
+    heroButton=document.getElementById("musica-hero"),volumeControl=document.getElementById("volume-musica"),
+    status=document.getElementById("estado-musica"),lines=[...document.querySelectorAll(".lyric-line")];
   if(!audio||!playButton||!volumeControl||!status)return;
   audio.volume=Number(volumeControl.value);
-  function updatePlayer(){
-    const playing=!audio.paused;
-    playButton.textContent=playing?"⏸ Pausar música":"▶ Ouvir a música";
-    playButton.setAttribute("aria-pressed",String(playing));
-    if(playing)status.textContent="A canção está tocando. Você pode pausar ou ajustar o volume.";
-    else if(audio.currentTime>0)status.textContent="Música pausada. Toque em ouvir para continuar.";
-    else status.textContent="Toque em “Ouvir a música” para começar. Ela não toca automaticamente.";
-  }
-  playButton.addEventListener("click",async function(){
-    if(audio.paused){
-      try{await audio.play();}
-      catch(error){status.textContent="Não foi possível tocar a música. Confira se o arquivo musica-mundo-magico.mp3 foi enviado junto com a página.";}
-    }else{audio.pause();}
-    updatePlayer();
-  });
-  volumeControl.addEventListener("input",function(){audio.volume=Number(volumeControl.value);});
-  audio.addEventListener("play",updatePlayer);
-  audio.addEventListener("pause",updatePlayer);
-  audio.addEventListener("ended",updatePlayer);
-  audio.addEventListener("error",function(){status.textContent="Não foi possível carregar a música. Confira o arquivo musica-mundo-magico.mp3 na raiz do projeto.";});
-  document.addEventListener("visibilitychange",function(){if(document.hidden&&!audio.paused)audio.pause();});
-  updatePlayer();
+  function update(){const playing=!audio.paused;playButton.textContent=playing?"⏸ Pausar música":"▶ Ouvir a música";
+    playButton.setAttribute("aria-pressed",String(playing));if(heroButton)heroButton.textContent=playing?"🎵 Pausar música":"🎵 Ligar música";
+    status.textContent=playing?"A música está tocando de fundo. A letra acompanha a faixa.":audio.currentTime>0?"Música pausada. Toque para continuar.":"Se o navegador bloquear autoplay, toque em “Ligar música”.";}
+  async function start(){try{await audio.play();update();return true;}catch(e){status.textContent="O navegador bloqueou a música automática. Toque em “Ligar música” para ouvir.";update();return false;}}
+  async function toggle(){if(audio.paused)await start();else{audio.pause();update();}}
+  playButton.addEventListener("click",toggle);if(heroButton)heroButton.addEventListener("click",toggle);
+  volumeControl.addEventListener("input",()=>audio.volume=Number(volumeControl.value));
+  audio.addEventListener("play",update);audio.addEventListener("pause",update);audio.addEventListener("error",()=>status.textContent="Não foi possível carregar musica-mundo-magico.mp3.");
+  audio.addEventListener("timeupdate",()=>{const t=audio.currentTime;lines.forEach((line,i)=>{const begin=+line.dataset.time,next=i+1<lines.length?+lines[i+1].dataset.time:Infinity;line.classList.toggle("active",t>=begin&&t<next);});});
+  start();
+  const gesture=e=>{if(e.target?.closest("#tocar-musica")||e.target?.closest("#musica-hero"))return;if(audio.paused)start();};
+  window.addEventListener("pointerdown",gesture,{once:true});window.addEventListener("keydown",gesture,{once:true});update();
 })();

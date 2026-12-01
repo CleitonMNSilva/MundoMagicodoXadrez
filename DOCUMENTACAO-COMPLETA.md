@@ -1,0 +1,92 @@
+# Mundo Mágico do Xadrez — documentação completa
+
+**Idealizador:** Cleiton M N Silva  
+**Desenvolvimento inicial assistido:** Claude (Anthropic)  
+**Apoio técnico e atualização:** ChatGPT (OpenAI)
+
+## Visão geral
+Projeto educativo infantil que ensina xadrez por meio de personagens, histórias, quiz, partidas contra computador e canção.
+
+## Objetivos
+- Ensinar movimentos e papéis das peças.
+- Apresentar história do xadrez de forma lúdica.
+- Desenvolver atenção, planejamento e aprendizagem.
+- Proporcionar experiência sem cadastro nas atividades locais.
+
+## Funcionalidades
+- Partidas contra o computador com níveis, dicas, tempo, reinício e desfazer.
+- Tabuleiro interativo.
+- História do xadrez em cenas ilustradas.
+- Reino bagunçado: história fictícia.
+- Conhecimento das peças e regras básicas.
+- Historinhas de aberturas e jogadas.
+- Quiz e Peão Valente.
+- Música instrumental original, player, volume e letra visualmente destacada.
+- Layout responsivo.
+- PWA, cache offline e instalação pelo navegador, em navegadores compatíveis.
+
+## Personagens
+Peão Valente, Rainha Estrela, Rei Sábio, Bispo Sorriso, Cavalo Faísca e Torre Forte, representando movimentos e funções das seis peças.
+
+## Canção — No Reino do Xadrez
+Faixa instrumental original (aprox. 55 s, 108 BPM, 4/4, Dó maior). A letra é mostrada e as linhas são destacadas em tempos aproximados. O MP3 atual não tem voz cantada.
+
+**Letra:**
+
+No reino encantado, vamos brincar,  
+No tabuleiro, aprender e pensar.  
+Rei dá um passo, a torre vai reto,  
+Cavalo pula — que jeito esperto!
+
+Xadrez, xadrez, vem jogar!  
+Pensa com carinho antes de mexer.  
+Peão vai em frente, rainha faz magia,  
+Juntos no tabuleiro, que alegria!
+
+Bispo passeia na diagonal,  
+Cuide do rei, isso é essencial.  
+Ganha ou aprende, tudo bem,  
+No reino do xadrez cabe todo mundo também!
+
+Xadrez, xadrez, vem jogar!  
+Juntos no tabuleiro, que alegria!
+
+### Autoplay
+O player tenta tocar ao abrir. Chrome, Safari e outros browsers podem bloquear som automático. Nesse caso, a primeira interação ou botão inicia. A faixa acompanha a navegação pelo site; o visitante pode pausar e ajustar volume. A sincronização da letra é aproximada, não vocal.
+
+## Tecnologias
+HTML5, CSS3, JavaScript, SVG, MP3, Web App Manifest e Service Worker.
+
+## Arquivos
+- index.html: página e player.
+- style.css: layout e estilos.
+- script.js: lógica, histórias, quiz e player.
+- pwa.js: prompt de instalação e registro do Service Worker.
+- sw.js: cache offline.
+- manifest.webmanifest: identidade PWA.
+- musica-mundo-magico.mp3: faixa instrumental.
+- peca-*.svg e cenario-*.svg: peças e cenários.
+- personagem-*.webp e fundo-xadrez.webp: imagens.
+- LETRA-E-MUSICA-ORIGINAL.md: letra e créditos.
+- LICENCAS-E-IMAGENS.md: registro de recursos.
+- PUBLICACAO-MOBILE.md: guia para lojas.
+
+## Instalação e lojas
+PWA pode ser instalado por navegadores compatíveis: Chrome no Android e adicionar à Tela de Início pelo Safari. Isso não significa publicação oficial. Google Play requer build, assinatura, cadastro e testes; App Store requer build iOS, normalmente Xcode/macOS, cadastro e revisão. Publicação nas lojas ainda não concluída.
+
+## Créditos
+- Idealizador, direção e responsável: Cleiton M N Silva.
+- Desenvolvimento inicial assistido: Claude (Anthropic).
+- Apoio técnico, documentação, integração do player e atualização: ChatGPT (OpenAI).
+Decisões finais e publicação são do idealizador.
+
+## Limitações e próximos passos
+- Instrumental sem voz cantada.
+- Autoplay não pode ser garantido por políticas dos browsers.
+- Destaque de letra aproximado.
+- Testar em dispositivos reais.
+- Confirmar licenças de imagens.
+- Preparar e testar builds Android e iOS e passar pela revisão das lojas.
+
+GitHub: https://github.com/CleitonMNSilva/MundoMagicodoXadrez  
+Pages: https://cleitonmnsilva.github.io/MundoMagicodoXadrez/

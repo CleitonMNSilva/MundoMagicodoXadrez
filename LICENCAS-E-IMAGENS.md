@@ -29,3 +29,8 @@ Nenhuma imagem externa foi incorporada nesta atualização a partir desses banco
 ## Música original
 
 O arquivo `musica-mundo-magico.mp3` é a faixa instrumental preparada especialmente para o projeto e armazenada localmente na raiz. A letra e os créditos estão documentados em `LETRA-E-MUSICA-ORIGINAL.md`. O site não carrega música de plataformas externas.
+
+
+## Música de fundo
+
+A faixa instrumental original tenta iniciar na abertura; autoplay com som depende das políticas do navegador. A letra é destacada visualmente em tempos aproximados.

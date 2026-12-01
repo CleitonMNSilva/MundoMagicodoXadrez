@@ -33,10 +33,11 @@ Depois da publicação, abra o site com HTTPS. O service worker começa a prepar
 
 ## Instalar no celular
 
-- **Android:** abra a página no Chrome e use `Instalar app` quando o botão aparecer, ou menu `⋮` → `Instalar app` / `Adicionar à tela inicial`.
-- **iPhone/iPad:** abra o endereço no Safari → Compartilhar → `Adicionar à Tela de Início` → `Adicionar`. O Safari não usa o mesmo botão de instalação do Chrome; o guia aparece no próprio jogo.
+A página mantém um botão simples de instalação, sem instruções extras sob o ícone. Quando o navegador oferece instalação, o botão aparece.
+- **Android:** Chrome pode oferecer instalação.
+- **iPhone/iPad:** Safari permite adicionar à Tela de Início; não usa o prompt padrão do Chrome.
 
-Isto instala o PWA na tela inicial, mas não publica automaticamente na Google Play ou App Store.
+A música tenta iniciar ao abrir. Navegadores podem bloquear autoplay com som; nesses casos, a primeira interação ou o botão de música inicia. A letra fica visível e linhas são destacadas em tempos aproximados.
 
 ## Arquivos de publicação em lojas
 
@@ -54,3 +55,8 @@ O player da canção “No Reino do Xadrez” fica na seção **Canção** do me
 A página libera mídia local na política de segurança por meio de `media-src 'self'`. O service worker usa o cache `mundo-magico-xadrez-v2` e inclui o MP3 para permitir reprodução depois que o arquivo for armazenado no primeiro carregamento com internet.
 
 Se o player não aparecer depois do commit, atualize a página com `Ctrl + F5`. Em aparelhos com o aplicativo instalado, feche e abra novamente; se a versão antiga continuar em cache, remova o atalho antigo e instale novamente após o site atualizar.
+
+
+## Autoplay, letra e fundo musical
+
+A página tenta iniciar o instrumental ao abrir e mantém a reprodução ao navegar. A letra é exibida com destaque em tempos aproximados. Autoplay com som não é garantido; browsers podem exigir interação.

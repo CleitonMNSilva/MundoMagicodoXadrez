@@ -58,3 +58,8 @@ Para tocar corretamente no GitHub Pages, quatro condições precisam ser atendid
 4. O service worker deve incluir o MP3 no cache offline e usar um nome de cache novo quando a lista de arquivos mudar.
 
 O player não começa automaticamente: o visitante deve tocar em “Ouvir a música”, conforme as regras de reprodução dos navegadores.
+
+
+## Letra acompanhada na página
+
+A página exibe a letra e destaca linhas em tempos aproximados da faixa instrumental. Não é sincronização vocal e a versão atual não tem voz cantada. Autoplay pode ser bloqueado pelo navegador.
