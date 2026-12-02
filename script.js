@@ -4,7 +4,7 @@ const IMG={"peao": "personagem-peao.webp", "rainha": "personagem-rainha.webp", "
 var SOM=true;
 const VOZ={ia:[1.4,1],peao:[1.5,1],rainha:[1.4,1],rei:[.6,.9],bispo:[.9,1],cavalo:[1.25,1.15],torre:[.45,.9]};
 const FALAS={peao:"Oi! Eu sou o Peão Valente! Ando devagarinho, mas chego bem longe!",rainha:"Olá! Eu sou a Rainha Estrela! Eu ando para todo lado!",rei:"Bem-vindos ao meu reino! Eu sou o Rei Sábio!",bispo:"Oi! Eu sou o Bispo Sorriso! Eu deslizo na diagonal!",cavalo:"Eu sou o Cavalo Faísca! Eu pulo em L! Pula, pula!",torre:"Eu sou a Torre Forte! Eu corro reto como um trem!"};
-function falar(t,k){if(k!=="ia"||!SOM||!t||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu,""));u.lang="pt-BR";const v=VOZ[k]||VOZ.rei;u.pitch=v[0];u.rate=v[1];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function falar(t,k){if(!SOM||!t||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu,""));u.lang="pt-BR";const v=VOZ[k]||VOZ.rei;u.pitch=v[0];u.rate=v[1];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function Board(el,onClick){const sq=[],pc=Array(64).fill(null);el.innerHTML="";
 for(let i=0;i<64;i++){const d=document.createElement("div"),r=i>>3,f=i&7;d.className=(r+f)%2?"d":"l";coord(d,r,f);if(onClick)d.onclick=()=>onClick(i);el.appendChild(d);sq.push(d)}
 const lay=document.createElement("span");lay.className="pcl";el.appendChild(lay);
@@ -44,6 +44,7 @@ t:["A Torre Forte quer correr! Mas tem um peão na frente.","Primeiro, o peão s
 {n:"🏰 O Roque",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","e1g1","h1f1"],
 t:["O Roque é um pulo mágico: o rei e a torre se juntam!","O peão do rei vai ao centro.","O outro lado faz igual.","O cavalo sai para passear.","O cavalo preto também sai.","O bispo sai para a diagonal.","O outro cavalo sai também. Agora o caminho está livre!","Primeiro, o rei anda duas casinhas para o lado.","Depois, a torre pula por cima dele. Pronto! O rei está seguro. 🎉"]}
 ];
+S.push(...[{"n":"🇪🇸 O Bispo Aventureiro","m":["e2e4","e7e5","g1f3","b8c6","f1b5"],"t":["Vamos conhecer a abertura espanhola!","Peão ao centro.","As pretas respondem.","O cavalo ataca e5.","O cavalo defende e5.","O bispo pressiona o cavalo defensor."]},{"n":"🏰 Fortaleza da Sicília","m":["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4"],"t":["Defesa Siciliana: uma aventura pelo centro!","Brancas ocupam o centro.","Pretas atacam o centro pelo lado.","Cavalo se desenvolve.","Peão reforça o centro.","Brancas abrem caminho.","Pretas capturam.","Cavalo recupera o peão."]},{"n":"🛡 Muralha Francesa","m":["e2e4","e7e6","d2d4","d7d5","e4e5"],"t":["Defesa Francesa!","Peão ao centro.","Pretas preparam d5.","Brancas ocupam mais espaço.","Pretas desafiam o centro.","Brancas avançam e ganham espaço."]},{"n":"🛡 Escudo Caro-Kann","m":["e2e4","c7c6","d2d4","d7d5"],"t":["Defesa Caro-Kann!","Peão ao centro.","Pretas preparam uma defesa sólida.","Brancas ocupam o centro.","Pretas desafiam o peão de e4."]},{"n":"👑 Oferta da Dama","m":["d2d4","d7d5","c2c4"],"t":["Gambito da Dama: oferecemos um peão, não a dama!","Peão da dama ao centro.","Pretas respondem.","Brancas oferecem um peão para disputar o centro."]},{"n":"🏯 Fortaleza de Londres","m":["d2d4","d7d5","g1f3","g8f6","c1f4"],"t":["Sistema London!","Peão ao centro.","Pretas respondem.","Cavalo se desenvolve.","Pretas desenvolvem o cavalo.","Bispo sai antes de fechar a estrutura de peões."]},{"n":"⚔ Batalha Escocesa","m":["e2e4","e7e5","g1f3","b8c6","d2d4"],"t":["Abertura Escocesa!","Peão ao centro.","Pretas respondem.","Cavalo sai.","Cavalo defende.","Brancas desafiam o centro imediatamente."]},{"n":"🐴 Quatro Guardiões","m":["e2e4","e7e5","g1f3","b8c6","b1c3","g8f6"],"t":["Abertura dos Quatro Cavalos!","Peão ao centro.","Pretas respondem.","Primeiro cavalo.","Segundo cavalo.","Terceiro cavalo.","Quatro cavalos prontos para a aventura!"]},{"n":"👑 Estratégia do Rei","m":["g1f3","d7d5","g2g3","g8f6","f1g2"],"t":["Preparação do Ataque Índio do Rei!","Cavalo sai.","Pretas ocupam o centro.","Peão abre caminho ao bispo.","Cavalo preto sai.","Bispo protege a grande diagonal."]}]);
 let si=0,st=0,pos={};
 const bd=document.getElementById("board"),say=document.getElementById("say");
 function load(){pos={};START.split("/").forEach((r,y)=>{let x=0;for(const c of r){if(+c)x+=+c;else pos["abcdefgh"[x++]+(8-y)]=c}})}
@@ -51,11 +52,12 @@ function sq(a){return"abcdefgh".indexOf(a[0])+(8-a[1])*8}
 const SB=Board(document.getElementById("board"));
 function sqi(a){return(8-a[1])*8+"abcdefgh".indexOf(a[0])}
 function arr(){const a=Array(64).fill("");for(const k in pos)a[sqi(k)]=pos[k];return a}
-function go(n){load();let hl=null;for(let i=0;i<n;i++){const m=S[si].m[i],f=m.slice(0,2),t=m.slice(2);pos[t]=pos[f];delete pos[f];hl=[f,t]}const fw=n===st+1;st=n;if(fw&&hl){SB.move(sqi(hl[0]),sqi(hl[1]));SB.sync(arr())}else SB.set(arr());SB.mark({last:hl?[sqi(hl[0]),sqi(hl[1])]:null});say.textContent=S[si].t[n];document.getElementById("next").textContent=n>=S[si].m.length?"↺ Ver de novo":"Próxima jogada ➡"}
+function go(n){load();let hl=null;for(let i=0;i<n;i++){const m=S[si].m[i],f=m.slice(0,2),t=m.slice(2);pos[t]=pos[f];delete pos[f];hl=[f,t]}const fw=n===st+1;st=n;if(fw&&hl){SB.move(sqi(hl[0]),sqi(hl[1]));SB.sync(arr())}else SB.set(arr());SB.mark({last:hl?[sqi(hl[0]),sqi(hl[1])]:null});say.textContent=S[si].t[n];document.getElementById("story-progress").textContent="Jogada "+n+" de "+S[si].m.length;document.getElementById("next").textContent=n>=S[si].m.length?"↺ Ver de novo":"Próxima jogada ➡"}
 function tabs(){const t=document.getElementById("tabs");t.innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.className=i===si?"on":"";b.onclick=()=>{si=i;tabs();go(0)};t.appendChild(b)})}
 document.getElementById("next").onclick=()=>{go(st>=S[si].m.length?0:st+1)};
 document.getElementById("prev").onclick=()=>{go(Math.max(st-1,0))};
 tabs();go(0);
+let storyTimer=null;const auto=document.getElementById("story-auto");auto.onclick=()=>{if(storyTimer){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}if(st>=S[si].m.length)go(0);auto.textContent="⏸ Pausar";storyTimer=setInterval(()=>{if(st>=S[si].m.length){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}go(st+1)},2200)};document.getElementById("story-voice").onclick=()=>falar(S[si].t[st],"ia");
 
 const QALL=[
 {q:"Qual peça pula em forma de “L”?",o:["Torre","Cavalo","Bispo"],a:1},
@@ -170,7 +172,7 @@ const B=Board($("pg"),click);
 function fmt(x){x=Math.max(0,Math.ceil(x));return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
 function clocks(){$("clkW").style.visibility=$("clkB").style.visibility=tm?"visible":"hidden";$("clkW").textContent=(local?"⚪ Brancas  ":"⚪ Você  ")+fmt(clk.w);$("clkB").textContent="⚫ "+(local?"Pretas":OPP[oi].n)+"  "+fmt(clk.b)}
 function say(t){$("psay").textContent=t}
-function marks(){B.mark({sel,mv:mv.map(m=>({t:m.t,cap:!!st.b[m.t]||m.x==="e"})),last,hint,chk:inCheck(st)?st.b.indexOf(st.t==="w"?"K":"k"):-1})}
+function marks(){ $("turn-label").textContent=st.t==="w"?"⚪ Vez das brancas":"⚫ Vez das pretas";const init=initial().b;const missing=[..."PPPPPPPPRNBQKBNRpppppppprnbqkbnr"].filter((p,i,a)=>a.slice(0,i+1).filter(x=>x===p).length>st.b.filter(x=>x===p).length);$("captures").textContent="Peças fora do tabuleiro: "+(missing.map(p=>({P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚"})[p]).join(" ")||"nenhuma");B.mark({sel,mv:mv.map(m=>({t:m.t,cap:!!st.b[m.t]||m.x==="e"})),last,hint,chk:inCheck(st)?st.b.indexOf(st.t==="w"?"K":"k"):-1})}
 function apply(m,old){const w=isW(old.b[m.f]);B.move(m.f,m.t);if(m.x==="e")B.remove(m.t+(w?8:-8));if(m.x==="c"){const z=w?56:0;if(m.t===z+6)B.move(z+7,z+5);else B.move(z,z+3)}B.sync(st.b)}
 function click(i){if(over||think||(!local&&st.t!=="w"))return;hint=null;const m=mv.find(x=>x.t===i);
 if(sel!==null&&m){go(m);return}
@@ -188,32 +190,13 @@ $("dois").onclick=()=>{local=true;start()};$("pnew").onclick=()=>start();$("paga
 $("phint").onclick=()=>{if(over||think||(!local&&st.t!=="w"))return;const m=choose(st,2);if(!m)return;hint=[m.f,m.t];sel=null;mv=[];marks();say("Dica: olhe as casas laranja! 💡");setTimeout(()=>{hint=null;marks()},3000)};
 $("pundo").onclick=()=>{if(over||think||!hist.length)return;st=hist.pop();sel=null;mv=[];last=null;hint=null;B.set(st.b);marks();say("Pode jogar de novo! 😊")};
 setInterval(()=>{if(!tm||!run||over)return;const n=Date.now(),c=st.t;clk[c]-=(n-lastT)/1000;lastT=n;clocks();if(clk[c]<=0){clk[c]=0;clocks();finish("time",c)}},250);
-start();
+$("board-theme").onchange=e=>document.documentElement.dataset.board=e.target.value;start();
 })();
 
 
 
-// Player: tenta autoplay na abertura. Navegadores podem bloquear som automático.
-(function(){
-  const audio=document.getElementById("audio-tema"),playButton=document.getElementById("tocar-musica"),
-    heroButton=document.getElementById("musica-hero"),volumeControl=document.getElementById("volume-musica"),
-    status=document.getElementById("estado-musica"),lines=[...document.querySelectorAll(".lyric-line")];
-  if(!audio||!playButton||!volumeControl||!status)return;
-  audio.volume=Number(volumeControl.value);
-  function update(){const playing=!audio.paused;playButton.textContent=playing?"⏸ Pausar música":"▶ Ouvir a música";
-    playButton.setAttribute("aria-pressed",String(playing));if(heroButton)heroButton.textContent=playing?"🎵 Pausar música":"🎵 Ligar música";
-    status.textContent=playing?"A música instrumental está tocando de fundo.":audio.currentTime>0?"Música pausada. Toque para continuar.":"Se o navegador bloquear autoplay, toque em “Ligar música”.";}
-  async function start(){try{await audio.play();update();return true;}catch(e){status.textContent="O navegador bloqueou a música automática. Toque em “Ligar música” para ouvir.";update();return false;}}
-  async function toggle(){if(audio.paused)await start();else{audio.pause();update();}}
-  playButton.addEventListener("click",toggle);if(heroButton)heroButton.addEventListener("click",toggle);
-  volumeControl.addEventListener("input",()=>audio.volume=Number(volumeControl.value));
-  audio.addEventListener("play",update);audio.addEventListener("pause",update);audio.addEventListener("error",()=>status.textContent="Não foi possível carregar musica-mundo-magico.mp3.");
-  audio.addEventListener("timeupdate",()=>{const t=audio.currentTime;lines.forEach((line,i)=>{const begin=+line.dataset.time,next=i+1<lines.length?+lines[i+1].dataset.time:Infinity;line.classList.toggle("active",t>=begin&&t<next);});});
-  start();
-  const gesture=e=>{if(e.target?.closest("#tocar-musica")||e.target?.closest("#musica-hero"))return;if(audio.paused)start();};
-  window.addEventListener("pointerdown",gesture,{once:true});window.addEventListener("keydown",gesture,{once:true});update();
-})();
-
+// Controle musical único, no cabeçalho.
+(function(){const a=document.getElementById("audio-tema"),b=document.getElementById("musica-hero");if(!a||!b)return;a.volume=.35;function update(){b.textContent=a.paused?"🎵 Ligar música":"🎵 Pausar música";b.setAttribute("aria-pressed",String(!a.paused))}b.onclick=async()=>{if(a.paused){try{await a.play()}catch(e){b.textContent="🎵 Tentar novamente"}}else a.pause()};a.addEventListener("play",update);a.addEventListener("pause",update);update()})();
 // Jornada educativa 2.0 — armazenamento exclusivamente local.
 (function(){
 const $=id=>document.getElementById(id);if(!$("niveis"))return;
@@ -230,19 +213,20 @@ const lessons=[
 const missions=[["Floresta dos Peões","P","e2","e4","Avance duas casas no primeiro movimento."],["Castelo das Torres","R","d4","d7","Ande três casas para cima."],["Montanhas dos Bispos","B","d4","g7","Ande três casas na diagonal para cima e à direita."],["Vale dos Cavalos","N","d4","f5","Pule duas casas à direita e uma para cima."],["Palácio da Rainha","Q","d4","h4","Ande quatro casas à direita."],["Reino do Rei","K","d4","e5","Ande uma casa na diagonal para cima e à direita."]];
 let progress={a:[],m:[],days:[]};try{const p=JSON.parse(localStorage.getItem("mmx-jornada-v1"));if(p&&Array.isArray(p.a)&&Array.isArray(p.m)&&Array.isArray(p.days))progress=p}catch(e){}
 function save(){try{localStorage.setItem("mmx-jornada-v1",JSON.stringify(progress))}catch(e){}render()}
-function render(){ $("progresso").textContent=progress.a.length+"/9 aulas concluídas";$("medalhas").textContent=[...progress.a.map(i=>"⭐ "+lessons[i][0]),...progress.m.map(i=>"🏅 "+missions[i][0]),...progress.days.map(d=>"📅 "+d)].join(" · ")||"Complete sua primeira missão!";$("relatorio").textContent=progress.a.length+" aulas e "+progress.m.length+" missões concluídas neste aparelho."; $("certificado").hidden=!(progress.a.length===9&&progress.m.length===6);}
+function render(){ $("lesson-progress").value=progress.a.length; $("progresso").textContent=progress.a.length+"/9 aulas concluídas";$("medalhas").textContent=[...progress.a.map(i=>"⭐ "+lessons[i][0]),...progress.m.map(i=>"🏅 "+missions[i][0]),...progress.days.map(d=>"📅 "+d)].join(" · ")||"Complete sua primeira missão!";$("relatorio").textContent=progress.a.length+" aulas e "+progress.m.length+" missões concluídas neste aparelho."; $("certificado").hidden=!(progress.a.length===9&&progress.m.length===6);}
 function button(parent,label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;parent.appendChild(b);return b}
 let lesson=0,mission=0,daily=false;
-function showLesson(i){lesson=i;const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{const ok=j===a[4];$("aula-retorno").textContent=ok?"Parabéns! Aula concluída.":"Tente novamente!";if(ok&&!progress.a.includes(i)){progress.a.push(i);save()}}).className="opt"})}
+function showLesson(i){lesson=i;$("lesson-guide").src=IMG[["rei","torre","cavalo","peao","rei","rainha","bispo","cavalo","rainha"][i]];Array.from($("niveis").children).forEach((b,j)=>b.classList.toggle("on",i===j));const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{const ok=j===a[4];$("aula-retorno").textContent=ok?"Parabéns! Aula concluída.":"Tente novamente!";if(ok&&!progress.a.includes(i)){progress.a.push(i);save()}}).className="opt"})}
 lessons.forEach((a,i)=>button($("niveis"),(i+1)+". "+a[0],()=>showLesson(i)));
 function narrate(t){if(!window.speechSynthesis){alert("Narração indisponível neste navegador.");return}if(!SOM){alert("Ative a voz no menu.");return}document.getElementById("audio-tema")?.pause();falar(t,"ia")}
 $("aula-voz").onclick=()=>narrate(lessons[lesson].slice(0,3).join(". "));
 $("narrar-historia").onclick=()=>narrate([...document.querySelectorAll("#historia .q")].map(e=>e.querySelector(".leg").textContent+". "+e.querySelector(".bal").textContent).join(". "));
 $("parar-historia").onclick=()=>window.speechSynthesis?.cancel();
-document.querySelectorAll("#historia .q").forEach(e=>{const b=button(e.querySelector(".bal"),"🔊 Ouvir",()=>narrate(e.querySelector(".leg").textContent+". "+e.querySelector(".bal").firstChild.textContent));b.className="btn s"});
+document.querySelectorAll("#historia .q").forEach(e=>{if(!e.querySelector(".bal")||!e.querySelector(".leg"))return;const b=button(e.querySelector(".bal"),"🔊 Ouvir",()=>narrate(e.querySelector(".leg").textContent+". "+e.querySelector(".bal").firstChild.textContent));b.className="btn s"});
+showLesson(0);render();
 const day=()=>new Date().toLocaleDateString("sv-SE");
-const board=Board($("treino-board"),i=>{const m=missions[mission];if(i===sqi(m[3])){const a=Array(64).fill("");a[i]=m[1];board.set(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";if(!progress.m.includes(mission))progress.m.push(mission);if(daily&&!progress.days.includes(day()))progress.days.push(day());save()}else $("treino-retorno").textContent="Tente outra casa!"});
-function showMission(i,d=false){mission=i;daily=d;const m=missions[i];$("missao-titulo").textContent=(d?"Desafio diário: ":"")+m[0];$("missao-texto").textContent=m[4];$("treino-retorno").textContent="";const a=Array(64).fill("");a[sqi(m[2])]=m[1];board.set(a);board.mark({sel:sqi(m[2])})}
+const board=Board($("treino-board"),i=>{const m=missions[mission];if(i===sqi(m[3])){const a=Array(64).fill("");a[i]=m[1];board.move(sqi(m[2]),i);board.sync(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";if(!progress.m.includes(mission))progress.m.push(mission);if(daily&&!progress.days.includes(day()))progress.days.push(day());save()}else $("treino-retorno").textContent="Tente outra casa!"});
+function showMission(i,d=false){mission=i;$("mission-guide").src=IMG[["peao","torre","bispo","cavalo","rainha","rei"][i]];Array.from($("missoes").children).forEach((b,j)=>b.classList.toggle("on",i===j));daily=d;const m=missions[i];$("missao-titulo").textContent=(d?"Desafio diário: ":"")+m[0];$("missao-texto").textContent=m[4];$("treino-retorno").textContent="";const a=Array(64).fill("");a[sqi(m[2])]=m[1];board.set(a);board.mark({sel:sqi(m[2])})}
 missions.forEach((m,i)=>button($("missoes"),m[0],()=>showMission(i)));
 $("treino-dica").onclick=()=>board.mark({hint:[sqi(missions[mission][3])]});
 $("diario").onclick=()=>showMission(Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000)%missions.length,true);
