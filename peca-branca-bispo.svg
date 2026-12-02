@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Peça de xadrez bispo branca">
-<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#fffdf5" stop-opacity=".84"/></linearGradient></defs>
-<g fill="url(#g)" stroke="#29415e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M64 15Q91 37 82 58Q78 70 64 75Q50 70 46 58Q37 37 64 15Z"/><path d="M58 22l18 25" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M48 76h32l7 17H41Z"/><path d="M30 94h68v11H30Z"/><path d="M24 108h80v11H24Z"/></g>
-<path d="M34 113h60" stroke="#e7b84b" stroke-width="3.5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="--edge:#60574a"><defs><linearGradient id="body" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#f4efdf"/><stop offset="1" stop-color="#c8bda6"/></linearGradient></defs><g fill="url(#body)" stroke="var(--edge)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 9Q69 25 65 37Q62 46 55 49L59 59L73 70H27L41 59L45 49Q31 43 35 30Q38 19 50 9Z"/><path d="M53 20L43 36M42 49H58" fill="none"/><path d="M27 70H73L77 78H23Z"/><rect x="18" y="78" width="64" height="11" rx="4"/><path d="M23 81H77" stroke="#fff" stroke-width="1.5"/></g></svg>
