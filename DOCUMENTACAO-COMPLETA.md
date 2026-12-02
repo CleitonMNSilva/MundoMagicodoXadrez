@@ -123,3 +123,6 @@ Novas medalhas de missão e novos desafios diários exibem comemoração de 4,6 
 
 ### v13 — Celebrações de aprendizagem
 Efeitos diferenciados para respostas do quiz, aulas, missões, desafio diário, vitórias, mate, níveis por progresso, conclusão da escolinha e certificado. Mensagens de incentivo em derrotas e empates. Fila de celebrações evita sobreposição. Vozes dos personagens permanecem desativadas. Teste funcional no navegador pendente.
+
+### v14 — Identidade visual
+Peão Valente como favicon e imagem do manifesto PWA, reutilizando personagem-peao.webp. Ícones instalados podem depender de reinstalação; compatibilidade e dimensões do arquivo ainda precisam ser verificadas, especialmente no iOS. Lojas de aplicativos ainda não publicadas.
