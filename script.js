@@ -165,27 +165,27 @@ const OPP=[
 {k:"bispo",n:"Bispo Sorriso",l:"Fácil",hi:"Oi! Eu sou o Bispo Sorriso. Vamos jogar juntos?",win:"Ganhei desta vez! Foi um jogo bem legal. Tente de novo!",lose:"Você ganhou! Parabéns, campeão! 🎉"},
 {k:"cavalo",n:"Cavalo Faísca",l:"Médio",hi:"Opa! Sou o Cavalo Faísca. Prepare-se para pular!",win:"Eu ganhei, mas foi difícil! Quer a revanche?",lose:"Você me venceu! Que pulo bonito! 🎉"},
 {k:"rainha",n:"Rainha Estrela",l:"Difícil",hi:"Olá! Sou a Rainha Estrela. Vamos fazer uma bela partida!",win:"Eu ganhei, mas você é muito corajoso! Vamos de novo?",lose:"Você ganhou da Rainha Estrela! Incrível! 🎉"}];
-let st,hist,oi=0,sel=null,mv=[],last=null,hint=null,over=false,think=false,run=false,lastT=0,clk={w:0,b:0},tm=0,gid=0;
+let local=false;let st,hist,oi=0,sel=null,mv=[],last=null,hint=null,over=false,think=false,run=false,lastT=0,clk={w:0,b:0},tm=0,gid=0;
 const B=Board($("pg"),click);
 function fmt(x){x=Math.max(0,Math.ceil(x));return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
-function clocks(){$("clkW").style.visibility=$("clkB").style.visibility=tm?"visible":"hidden";$("clkW").textContent="⚪ Você  "+fmt(clk.w);$("clkB").textContent="⚫ "+OPP[oi].n+"  "+fmt(clk.b)}
+function clocks(){$("clkW").style.visibility=$("clkB").style.visibility=tm?"visible":"hidden";$("clkW").textContent=(local?"⚪ Brancas  ":"⚪ Você  ")+fmt(clk.w);$("clkB").textContent="⚫ "+(local?"Pretas":OPP[oi].n)+"  "+fmt(clk.b)}
 function say(t){$("psay").textContent=t}
 function marks(){B.mark({sel,mv:mv.map(m=>({t:m.t,cap:!!st.b[m.t]||m.x==="e"})),last,hint,chk:inCheck(st)?st.b.indexOf(st.t==="w"?"K":"k"):-1})}
 function apply(m,old){const w=isW(old.b[m.f]);B.move(m.f,m.t);if(m.x==="e")B.remove(m.t+(w?8:-8));if(m.x==="c"){const z=w?56:0;if(m.t===z+6)B.move(z+7,z+5);else B.move(z,z+3)}B.sync(st.b)}
-function click(i){if(over||think||st.t!=="w")return;hint=null;const m=mv.find(x=>x.t===i);
+function click(i){if(over||think||(!local&&st.t!=="w"))return;hint=null;const m=mv.find(x=>x.t===i);
 if(sel!==null&&m){go(m);return}
-const p=st.b[i];if(p&&isW(p)){sel=i;mv=legal(st).filter(x=>x.f===i)}else{sel=null;mv=[]}marks()}
+const p=st.b[i];if(p&&isW(p)===(st.t==="w")){sel=i;mv=legal(st).filter(x=>x.f===i)}else{sel=null;mv=[]}marks()}
 function go(m){const old=st;hist.push(old);st=make(old,m);last=[m.f,m.t];sel=null;mv=[];hint=null;if(tm&&!run){run=true;lastT=Date.now()}apply(m,old);marks();after()}
 function after(){const r=status(st);if(r){finish(r);return}
-if(st.t==="b"){const g=gid;think=true;say(["Hmm… estou pensando 🤔","Boa jogada! Agora é a minha vez…","Deixa eu pensar…"][Math.floor(Math.random()*3)]);setTimeout(()=>{if(g!==gid)return;const m=choose(st,oi);think=false;if(over||!m)return;const old=st;st=make(old,m);last=[m.f,m.t];apply(m,old);marks();const r2=status(st);if(r2)finish(r2);else say(inCheck(st)?"Xeque! Proteja o seu rei! 👑":"Sua vez!")},450)}}
+if(local){say((st.t==="w"?"Vez das brancas":"Vez das pretas")+(inCheck(st)?" — Xeque!":""));return}if(st.t==="b"){const g=gid;think=true;say(["Hmm… estou pensando 🤔","Boa jogada! Agora é a minha vez…","Deixa eu pensar…"][Math.floor(Math.random()*3)]);setTimeout(()=>{if(g!==gid)return;const m=choose(st,oi);think=false;if(over||!m)return;const old=st;st=make(old,m);last=[m.f,m.t];apply(m,old);marks();const r2=status(st);if(r2)finish(r2);else say(inCheck(st)?"Xeque! Proteja o seu rei! 👑":"Sua vez!")},450)}}
 function finish(r,w){over=true;run=false;think=false;let t;
 if(r==="mate")t=st.t==="b"?OPP[oi].lose:OPP[oi].win;else if(r==="time")t=w==="w"?"O seu tempo acabou! Mas você jogou bem. Vamos de novo?":"O meu tempo acabou! Você ganhou! 🎉";else t="Empatamos! Foi um jogo bem legal.";
-$("ptxt").textContent=t;$("pimg").src=IMG[OPP[oi].k];$("pend").hidden=false;say(t)}
+if(local)t=r==="mate"?(st.t==="w"?"Pretas venceram!":"Brancas venceram!"):r==="time"?(w==="w"?"Pretas venceram pelo tempo!":"Brancas venceram pelo tempo!"):"Empate!";$("ptxt").textContent=t;$("pimg").src=IMG[OPP[oi].k];$("pend").hidden=false;say(t)}
 function start(){gid++;st=initial();hist=[];sel=null;mv=[];last=null;hint=null;over=false;think=false;run=false;tm=+$("ptime").value;clk={w:tm,b:tm};$("pend").hidden=true;
-B.set(st.b);marks();clocks();say(OPP[oi].hi);$("pav").src=IMG[OPP[oi].k];$("pav").alt=OPP[oi].n;document.querySelectorAll(".ob").forEach((b,i)=>b.classList.toggle("on",i===oi))}
-OPP.forEach((o,i)=>{const b=document.createElement("button");b.className="ob";b.innerHTML="<img alt=''><b></b><small></small>";b.querySelector("img").src=IMG[o.k];b.querySelector("b").textContent=o.n;b.querySelector("small").textContent=o.l;b.onclick=()=>{oi=i;start()};$("opp").appendChild(b)});
-$("pnew").onclick=()=>start();$("pagain").onclick=()=>start();$("ptime").onchange=()=>start();
-$("phint").onclick=()=>{if(over||think||st.t!=="w")return;const m=choose(st,2);if(!m)return;hint=[m.f,m.t];sel=null;mv=[];marks();say("Dica: olhe as casas laranja! 💡");setTimeout(()=>{hint=null;marks()},3000)};
+B.set(st.b);marks();clocks();say(local?"Vez das brancas — dois jogadores":OPP[oi].hi);$("pav").src=IMG[OPP[oi].k];$("pav").alt=OPP[oi].n;document.querySelectorAll(".ob").forEach((b,i)=>b.classList.toggle("on",!local&&i===oi))}
+OPP.forEach((o,i)=>{const b=document.createElement("button");b.className="ob";b.innerHTML="<img alt=''><b></b><small></small>";b.querySelector("img").src=IMG[o.k];b.querySelector("b").textContent=o.n;b.querySelector("small").textContent=o.l;b.onclick=()=>{local=false;oi=i;start()};$("opp").appendChild(b)});
+$("dois").onclick=()=>{local=true;start()};$("pnew").onclick=()=>start();$("pagain").onclick=()=>start();$("ptime").onchange=()=>start();
+$("phint").onclick=()=>{if(over||think||(!local&&st.t!=="w"))return;const m=choose(st,2);if(!m)return;hint=[m.f,m.t];sel=null;mv=[];marks();say("Dica: olhe as casas laranja! 💡");setTimeout(()=>{hint=null;marks()},3000)};
 $("pundo").onclick=()=>{if(over||think||!hist.length)return;st=hist.pop();sel=null;mv=[];last=null;hint=null;B.set(st.b);marks();say("Pode jogar de novo! 😊")};
 setInterval(()=>{if(!tm||!run||over)return;const n=Date.now(),c=st.t;clk[c]-=(n-lastT)/1000;lastT=n;clocks();if(clk[c]<=0){clk[c]=0;clocks();finish("time",c)}},250);
 start();
@@ -212,4 +212,40 @@ start();
   start();
   const gesture=e=>{if(e.target?.closest("#tocar-musica")||e.target?.closest("#musica-hero"))return;if(audio.paused)start();};
   window.addEventListener("pointerdown",gesture,{once:true});window.addEventListener("keydown",gesture,{once:true});update();
+})();
+
+// Jornada educativa 2.0 — armazenamento exclusivamente local.
+(function(){
+const $=id=>document.getElementById(id);if(!$("niveis"))return;
+const lessons=[
+["História","O xadrez tem antepassados na Índia antiga.","Onde surgiu o Chaturanga?",["Índia","Lua","Brasil"],0],
+["Tabuleiro","O tabuleiro tem oito linhas e oito colunas.","Quantas casas existem?",["32","64","100"],1],
+["Peças","O cavalo salta em L e pode pular outras peças.","Quem pula em L?",["Torre","Bispo","Cavalo"],2],
+["Captura","O peão anda para frente e captura uma casa na diagonal.","Como o peão captura?",["Diagonal","Para trás","Reto"],0],
+["Xeque e mate","Xeque é uma ameaça ao rei. Mate é xeque sem defesa legal.","Quando acaba a partida por mate?",["Quando há xeque sem defesa","Quando uma torre cai","Quando começa"],0],
+["Regras especiais","No roque, o rei anda duas casas em direção à torre, se as condições permitirem. Na promoção o peão pode virar dama, torre, bispo ou cavalo.","Qual peça pode ser promovida?",["Rei","Peão","Torre"],1],
+["Aberturas","Controle o centro, desenvolva peças e proteja o rei.","Qual região é importante no início?",["Centro","Só cantos","Fora do tabuleiro"],0],
+["Táticas","Um garfo é um ataque simultâneo a duas ou mais peças.","Qual peça é famosa por garfos?",["Cavalo","Nenhuma","Só rei"],0],
+["Partidas","As brancas começam e os jogadores alternam turnos. Respeite o adversário.","Quem começa?",["Pretas","Brancas","Quem gritar"],1]];
+const missions=[["Floresta dos Peões","P","e2","e4","Avance duas casas no primeiro movimento."],["Castelo das Torres","R","d4","d7","Ande três casas para cima."],["Montanhas dos Bispos","B","d4","g7","Ande três casas na diagonal para cima e à direita."],["Vale dos Cavalos","N","d4","f5","Pule duas casas à direita e uma para cima."],["Palácio da Rainha","Q","d4","h4","Ande quatro casas à direita."],["Reino do Rei","K","d4","e5","Ande uma casa na diagonal para cima e à direita."]];
+let progress={a:[],m:[],days:[]};try{const p=JSON.parse(localStorage.getItem("mmx-jornada-v1"));if(p&&Array.isArray(p.a)&&Array.isArray(p.m)&&Array.isArray(p.days))progress=p}catch(e){}
+function save(){try{localStorage.setItem("mmx-jornada-v1",JSON.stringify(progress))}catch(e){}render()}
+function render(){ $("progresso").textContent=progress.a.length+"/9 aulas concluídas";$("medalhas").textContent=[...progress.a.map(i=>"⭐ "+lessons[i][0]),...progress.m.map(i=>"🏅 "+missions[i][0]),...progress.days.map(d=>"📅 "+d)].join(" · ")||"Complete sua primeira missão!";$("relatorio").textContent=progress.a.length+" aulas e "+progress.m.length+" missões concluídas neste aparelho."; $("certificado").hidden=!(progress.a.length===9&&progress.m.length===6);}
+function button(parent,label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;parent.appendChild(b);return b}
+let lesson=0,mission=0,daily=false;
+function showLesson(i){lesson=i;const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{const ok=j===a[4];$("aula-retorno").textContent=ok?"Parabéns! Aula concluída.":"Tente novamente!";if(ok&&!progress.a.includes(i)){progress.a.push(i);save()}}).className="opt"})}
+lessons.forEach((a,i)=>button($("niveis"),(i+1)+". "+a[0],()=>showLesson(i)));
+function narrate(t){if(!window.speechSynthesis){alert("Narração indisponível neste navegador.");return}if(!SOM){alert("Ative a voz no menu.");return}document.getElementById("audio-tema")?.pause();falar(t,"ia")}
+$("aula-voz").onclick=()=>narrate(lessons[lesson].slice(0,3).join(". "));
+$("narrar-historia").onclick=()=>narrate([...document.querySelectorAll("#historia .q")].map(e=>e.querySelector(".leg").textContent+". "+e.querySelector(".bal").textContent).join(". "));
+$("parar-historia").onclick=()=>window.speechSynthesis?.cancel();
+document.querySelectorAll("#historia .q").forEach(e=>{const b=button(e.querySelector(".bal"),"🔊 Ouvir",()=>narrate(e.querySelector(".leg").textContent+". "+e.querySelector(".bal").firstChild.textContent));b.className="btn s"});
+const day=()=>new Date().toLocaleDateString("sv-SE");
+const board=Board($("treino-board"),i=>{const m=missions[mission];if(i===sqi(m[3])){const a=Array(64).fill("");a[i]=m[1];board.set(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";if(!progress.m.includes(mission))progress.m.push(mission);if(daily&&!progress.days.includes(day()))progress.days.push(day());save()}else $("treino-retorno").textContent="Tente outra casa!"});
+function showMission(i,d=false){mission=i;daily=d;const m=missions[i];$("missao-titulo").textContent=(d?"Desafio diário: ":"")+m[0];$("missao-texto").textContent=m[4];$("treino-retorno").textContent="";const a=Array(64).fill("");a[sqi(m[2])]=m[1];board.set(a);board.mark({sel:sqi(m[2])})}
+missions.forEach((m,i)=>button($("missoes"),m[0],()=>showMission(i)));
+$("treino-dica").onclick=()=>board.mark({hint:[sqi(missions[mission][3])]});
+$("diario").onclick=()=>showMission(Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000)%missions.length,true);
+$("limpar-progresso").onclick=()=>{if(confirm("Apagar todas as conquistas deste aparelho?")){progress={a:[],m:[],days:[]};save()}};
+$("imprimir").onclick=()=>window.print();showLesson(0);showMission(0);render();
 })();
