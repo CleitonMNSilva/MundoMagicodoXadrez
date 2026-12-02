@@ -135,3 +135,6 @@ Lenda com tabuleiro de 64 casas, cálculo exato via BigInt, total acumulado, nav
 
 ### v17 — Central pedagógica funcional
 Referência funcional: ChessKid, relatórios e planejador de aulas. Painel local com progresso, recomendação, exportação TXT e planos de 15/30 minutos com checklist persistente. Sem contas, turmas remotas ou dados pessoais. Teste de navegador pendente.
+
+### v18 — Continuidade e mascote móvel
+Memória local da aula, missão selecionada e etapa das historinhas; relógio da partida não desconta tempo com aba oculta. Peão Valente arrastável com mouse/toque e animação durante movimento/fala. Partida e quiz não persistem após recarregar. Testes de navegador pendentes.
