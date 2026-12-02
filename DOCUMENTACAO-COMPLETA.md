@@ -102,3 +102,6 @@ Ordem da página: apresentação, história, peças e movimentos, jogo, escolinh
 
 ## Versão 3.0 — 02/12/2026
 Removidos museu duplicado, bloco de créditos intermediário, faixa promocional de privacidade e seção musical; controle musical único no cabeçalho, créditos no rodapé. Tabuleiros com peças ampliadas, temas e layout responsivo; indicador de turno e peças ausentes; academia com guias, progresso e fases; aventura com guias e movimento animado; nove novas sequências de abertura, reprodução automática e narração sob demanda. Cache v6. Validação em navegador ainda necessária. Música cantada e lojas permanecem pendentes.
+
+## Tutor Peão Valente — revisão
+Tutor local baseado em regras e 16 tópicos, perguntas digitadas, desafios, voz opcional com preferência por voz pt-BR, parada imediata, fechamento e reinício. Removidas aberturas automáticas e dependência do Claude no navegador. Não é IA generativa; não transmite conversas. Qualidade da voz depende do dispositivo. Teste visual pendente.
