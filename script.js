@@ -1,10 +1,10 @@
 // Mundo Mágico do Xadrez - lógica da página. Idealizador: Cleiton M N Silva
 // Partes: imagens, tabuleiro, historinhas, quiz, jogo contra o computador e ajudante.
 const IMG={"peao": "personagem-peao.webp", "rainha": "personagem-rainha.webp", "rei": "personagem-rei.webp", "bispo": "personagem-bispo.webp", "cavalo": "personagem-cavalo.webp", "torre": "personagem-torre.webp"};document.querySelectorAll("img[data-c]").forEach(i=>i.src=IMG[i.dataset.c]);
-var SOM=true;
-const VOZ={ia:[1.4,1],peao:[1.5,1],rainha:[1.4,1],rei:[.6,.9],bispo:[.9,1],cavalo:[1.25,1.15],torre:[.45,.9]};
+var SOM=false;
+
 const FALAS={peao:"Oi! Eu sou o Peão Valente! Ando devagarinho, mas chego bem longe!",rainha:"Olá! Eu sou a Rainha Estrela! Eu ando para todo lado!",rei:"Bem-vindos ao meu reino! Eu sou o Rei Sábio!",bispo:"Oi! Eu sou o Bispo Sorriso! Eu deslizo na diagonal!",cavalo:"Eu sou o Cavalo Faísca! Eu pulo em L! Pula, pula!",torre:"Eu sou a Torre Forte! Eu corro reto como um trem!"};
-function falar(t,k){if(!SOM||!t||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu,""));u.lang="pt-BR";const v=VOZ[k]||VOZ.rei;u.pitch=v[0];u.rate=v[1];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function falar(t,k){} // Narração sintética desativada.
 function Board(el,onClick){const sq=[],pc=Array(64).fill(null);el.innerHTML="";
 for(let i=0;i<64;i++){const d=document.createElement("div"),r=i>>3,f=i&7;d.className=(r+f)%2?"d":"l";coord(d,r,f);if(onClick)d.onclick=()=>onClick(i);el.appendChild(d);sq.push(d)}
 const lay=document.createElement("span");lay.className="pcl";el.appendChild(lay);
@@ -28,7 +28,7 @@ mark(o){sq.forEach(d=>d.classList.remove("sel","mv","cp","last","hint","chk"));i
 function coord(d,r,f){if(f===0){const b=document.createElement("b");b.className="co n";b.textContent=8-r;d.appendChild(b)}if(r===7){const b=document.createElement("b");b.className="co l";b.textContent="abcdefgh"[f];d.appendChild(b)}}
 function slide(el,dx,dy){el.style.transition="none";el.style.transform="translate("+dx+"px,"+dy+"px)";requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition="transform .35s ease";el.style.transform="none"}))}
 
-const somB=document.getElementById("som");somB.onclick=()=>{SOM=!SOM;somB.textContent=SOM?"🔊 Voz":"🔇 Mudo";if(!SOM&&window.speechSynthesis)speechSynthesis.cancel()};
+
 const START="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
 const S=[
 {n:"🐑 Mate do Pastor",m:["e2e4","e7e5","f1c4","b8c6","d1h5","g8f6","h5f7"],
@@ -57,7 +57,7 @@ function tabs(){const t=document.getElementById("tabs");t.innerHTML="";S.forEach
 document.getElementById("next").onclick=()=>{go(st>=S[si].m.length?0:st+1)};
 document.getElementById("prev").onclick=()=>{go(Math.max(st-1,0))};
 tabs();go(0);
-let storyTimer=null;const auto=document.getElementById("story-auto");auto.onclick=()=>{if(storyTimer){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}if(st>=S[si].m.length)go(0);auto.textContent="⏸ Pausar";storyTimer=setInterval(()=>{if(st>=S[si].m.length){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}go(st+1)},2200)};document.getElementById("story-voice").onclick=()=>falar(S[si].t[st],"ia");
+let storyTimer=null;const auto=document.getElementById("story-auto");auto.onclick=()=>{if(storyTimer){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}if(st>=S[si].m.length)go(0);auto.textContent="⏸ Pausar";storyTimer=setInterval(()=>{if(st>=S[si].m.length){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}go(st+1)},2200)};
 
 const QALL=[
 {q:"Qual peça pula em forma de “L”?",o:["Torre","Cavalo","Bispo"],a:1},
@@ -106,17 +106,17 @@ const lessons=[
 ["empate",/\b(empate|afogamento|afogado)\b/,"Se o jogador da vez não tem jogada legal e seu rei não está em xeque, é empate por afogamento. Existem outras formas de empate.","Afogamento é vitória?",["Sim","Não"],1],
 ["vez",/\b(vez|brancas|pretas|primeiro|quem comeca)\b/,"As brancas fazem a primeira jogada. Depois, cada lado joga uma vez.","Quem começa?",["Brancas","Pretas"],0]];
 function stop(){if(utterance&&window.speechSynthesis)speechSynthesis.cancel();utterance=null;box.classList.remove("speaking")}
-function speak(t){stop();if(!voice||!SOM||!window.speechSynthesis||box.hidden)return;const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}]/gu,""));u.lang="pt-BR";const voices=speechSynthesis.getVoices().filter(v=>/^pt[-_]BR$/i.test(v.lang));u.voice=voices.find(v=>/natural|neural|online/i.test(v.name))||voices[0]||null;u.rate=.94;u.pitch=1.06;utterance=u;u.onstart=()=>box.classList.add("speaking");u.onend=u.onerror=()=>{if(utterance===u){utterance=null;box.classList.remove("speaking")}};speechSynthesis.speak(u)}
+function speak(t){}
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d}
 function buttons(items){chips.replaceChildren();items.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;chips.appendChild(b)})}
 function menu(){buttons([["🐴 Peças",()=>ask("Como o cavalo anda?")],["👑 Xeque-mate",()=>ask("O que é xeque-mate?")],["🏰 Aberturas",()=>ask("Como começar?")],["⭐ Desafio",()=>quiz(lessons.find(x=>x[0]===topic)||lessons[0])],["📚 Escolinha",()=>{close();location.hash="escola"}]])}
 function reply(t){add(t,"b");speak(t)}
 function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i)]))}
 function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;reply("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!");menu()}else{reply("Quase! "+l[2]+" Vamos tentar outra vez?");buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
-function ask(raw){const q=normalize(raw);if(!q)return;inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos falar de xadrez!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}add(raw,"u");if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}challenge=null;let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(!l&&/^(como|por que|explique|mais|nao entendi)/.test(q))l=lessons.find(x=>x[0]===topic);if(l){topic=l[0];reply(l[2]);buttons([["⭐ Quero um desafio",()=>quiz(l)],["🔊 Repetir explicação",()=>speak(l[2])],["🎲 Outro assunto",menu]])}else{reply(/^(oi|ola|bom dia|boa tarde|obrigado)/.test(q)?"Olá, pequeno campeão! Vamos descobrir os segredos do xadrez?":"Ainda não conheço essa pergunta. Posso ensinar movimentos, regras, aberturas e história do xadrez. Escolha uma aventura!");menu()}}
+function ask(raw){const q=normalize(raw);if(!q)return;inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos falar de xadrez!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}add(raw,"u");if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}challenge=null;let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(!l&&/^(como|por que|explique|mais|nao entendi)/.test(q))l=lessons.find(x=>x[0]===topic);if(l){topic=l[0];reply(l[2]);buttons([["⭐ Quero um desafio",()=>quiz(l)],["🎲 Outro assunto",menu]])}else{reply(/^(oi|ola|bom dia|boa tarde|obrigado)/.test(q)?"Olá, pequeno campeão! Vamos descobrir os segredos do xadrez?":"Ainda não conheço essa pergunta. Posso ensinar movimentos, regras, aberturas e história do xadrez. Escolha uma aventura!");menu()}}
 function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false")}
 fab.onclick=()=>{if(!box.hidden){close();return}box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length){add("Olá, pequeno campeão! Sou o Peão Valente. O que vamos aprender hoje?","b");menu()}$("tutor-close").focus()};
-$("tutor-close").onclick=close;$("tutor-stop").onclick=stop;$("tutor-voice").onclick=()=>{voice=!voice;$("tutor-voice").textContent=voice?"🔊 Voz ligada":"🔇 Voz desligada";if(!voice)stop();else speak("Vamos aprender xadrez juntos!")};$("tutor-reset").onclick=()=>{stop();topic="";challenge=null;log.replaceChildren();add("Nova aventura! Escolha o que deseja aprender.","b");menu()};$("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value)};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){close();fab.focus()}});
+$("tutor-close").onclick=close;$("tutor-reset").onclick=()=>{stop();topic="";challenge=null;log.replaceChildren();add("Nova aventura! Escolha o que deseja aprender.","b");menu()};$("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value)};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){close();fab.focus()}});
 })();
 
 (function(){
@@ -223,11 +223,11 @@ function button(parent,label,fn){const b=document.createElement("button");b.type
 let lesson=0,mission=0,daily=false;
 function showLesson(i){lesson=i;$("lesson-guide").src=IMG[["rei","torre","cavalo","peao","rei","rainha","bispo","cavalo","rainha"][i]];Array.from($("niveis").children).forEach((b,j)=>b.classList.toggle("on",i===j));const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{const ok=j===a[4];$("aula-retorno").textContent=ok?"Parabéns! Aula concluída.":"Tente novamente!";if(ok&&!progress.a.includes(i)){progress.a.push(i);save()}}).className="opt"})}
 lessons.forEach((a,i)=>button($("niveis"),(i+1)+". "+a[0],()=>showLesson(i)));
-function narrate(t){if(!window.speechSynthesis){alert("Narração indisponível neste navegador.");return}if(!SOM){alert("Ative a voz no menu.");return}document.getElementById("audio-tema")?.pause();falar(t,"ia")}
-$("aula-voz").onclick=()=>narrate(lessons[lesson].slice(0,3).join(". "));
-$("narrar-historia").onclick=()=>narrate([...document.querySelectorAll("#historia .q")].map(e=>e.querySelector(".leg").textContent+". "+e.querySelector(".bal").textContent).join(". "));
-$("parar-historia").onclick=()=>window.speechSynthesis?.cancel();
-document.querySelectorAll("#historia .q").forEach(e=>{if(!e.querySelector(".bal")||!e.querySelector(".leg"))return;const b=button(e.querySelector(".bal"),"🔊 Ouvir",()=>narrate(e.querySelector(".leg").textContent+". "+e.querySelector(".bal").firstChild.textContent));b.className="btn s"});
+
+
+
+
+
 showLesson(0);render();
 const day=()=>new Date().toLocaleDateString("sv-SE");
 const board=Board($("treino-board"),i=>{const m=missions[mission];if(i===sqi(m[3])){const a=Array(64).fill("");a[i]=m[1];board.move(sqi(m[2]),i);board.sync(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";if(!progress.m.includes(mission))progress.m.push(mission);if(daily&&!progress.days.includes(day()))progress.days.push(day());save()}else $("treino-retorno").textContent="Tente outra casa!"});
