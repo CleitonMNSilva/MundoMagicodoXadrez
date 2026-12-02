@@ -138,3 +138,6 @@ Referência funcional: ChessKid, relatórios e planejador de aulas. Painel local
 
 ### v18 — Continuidade e mascote móvel
 Memória local da aula, missão selecionada e etapa das historinhas; relógio da partida não desconta tempo com aba oculta. Peão Valente arrastável com mouse/toque e animação durante movimento/fala. Partida e quiz não persistem após recarregar. Testes de navegador pendentes.
+
+### v19 — Avanço automático pedagógico
+Academia, missões regulares, quiz geral, laboratório do trigo e desafios do tutor avançam após acerto; erros permitem nova tentativa na mesma pergunta. Aulas e missões usam proteção contra temporizadores antigos e cliques repetidos. Quiz geral salva perguntas e pontuação localmente. Desafio diário termina sem avançar para outro. Testes no navegador pendentes.
