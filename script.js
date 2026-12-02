@@ -61,6 +61,36 @@ document.getElementById("prev").onclick=()=>{go(Math.max(st-1,0))};
 si=bounded(resumeData.story?.si,S.length-1);tabs();go(bounded(resumeData.story?.st,S[si].m.length));
 let storyTimer=null;const auto=document.getElementById("story-auto");auto.onclick=()=>{if(storyTimer){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}if(st>=S[si].m.length)go(0);auto.textContent="⏸ Pausar";storyTimer=setInterval(()=>{if(st>=S[si].m.length){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}go(st+1)},2200)};
 
+
+const questionBank=[];
+function addQuestion(topic,q,correct,wrong,explain){const o=[String(correct),...wrong.map(String)].filter((v,i,a)=>a.indexOf(v)===i);if(o.length<3)return;const shift=questionBank.length%o.length;const opts=o.slice(shift).concat(o.slice(0,shift));questionBank.push({id:"b"+questionBank.length,topic,q,o:opts,a:opts.indexOf(String(correct)),explain})}
+const files="abcdefgh",names=["rei","dama","torre","bispo","cavalo","peão"];
+for(let y=1;y<=8;y++)for(let x=0;x<8;x++){const sq=files[x]+y;
+addQuestion(1,"Qual é a coluna da casa "+sq+"?",files[x],[files[(x+1)%8],files[(x+3)%8]],"A letra identifica a coluna.");
+addQuestion(1,"Qual é a linha da casa "+sq+"?",y,[y%8+1,(y+2)%8+1],"O número identifica a linha.");
+addQuestion(1,"Qual é a cor da casa "+sq+"?",(x+y)%2?"Escura":"Clara",[(x+y)%2?"Clara":"Escura","Azul"],"As cores se alternam; a1 é escura.");
+for(const [piece,dx,dy] of [["torre",1,0],["bispo",1,1],["cavalo",2,1],["rei",0,1],["dama",0,1]]){for(const sign of [-1,1]){const xx=x+dx*sign,yy=y+dy*sign;if(xx<0||xx>7||yy<1||yy>8)continue;const dest=files[xx]+yy;addQuestion(2,"Em um tabuleiro vazio, "+piece+" em "+sq+" pode ir para qual casa?",dest,[sq,files[(x+4)%8]+y],"Observe o movimento da peça e imagine o caminho livre.")}}
+for(const sign of [-1,1]){const yy=y+sign;if(yy<1||yy>8)continue;for(const dx of [-1,1]){if(x+dx<0||x+dx>7)continue;addQuestion(3,"Um peão "+(sign===1?"branco":"preto")+" em "+sq+" pode capturar uma peça inimiga em qual casa?",files[x+dx]+yy,[sq,files[x]+yy],"O peão captura uma casa na diagonal para frente.")}}
+}
+const facts=[
+[0,"Qual jogo antigo é associado às origens do xadrez?","Chaturanga",["Dominó","Boliche"],"O Chaturanga é um antepassado do xadrez."],
+[0,"Em qual região surgiu o Chaturanga?","Índia",["Canadá","Austrália"],"As origens são associadas à Índia."],
+[0,"Qual máquina venceu Kasparov em um confronto em 1997?","Deep Blue",["Telescópio","Impressora"],"Deep Blue era um computador de xadrez."],
+[4,"O rei está em xeque. O que é obrigatório?","Eliminar o xeque",["Ignorar o ataque","Capturar qualquer peão"],"O rei não pode permanecer em xeque."],
+[4,"Sem jogadas legais e sem xeque, qual é o resultado?","Empate por afogamento",["Vitória","Promoção"],"Afogamento é empate."],
+[5,"No roque curto das brancas, para onde vai o rei?","g1",["a1","e8"],"O rei vai de e1 para g1."],
+[5,"O peão pode ser promovido a cavalo?","Sim",["Não","Só se for preto"],"Dama, torre, bispo e cavalo são opções."],
+[6,"Qual é um objetivo da abertura?","Desenvolver peças",["Perder o rei","Mover só a dama"],"Desenvolva peças e proteja o rei."],
+[6,"Quais casas formam o centro principal?","d4, e4, d5, e5",["a1, a8, h1, h8","a2, a3, a4, a5"],"O centro ajuda a controlar o tabuleiro."],
+[7,"O que é um garfo?","Ataque simultâneo a dois ou mais alvos",["Um empate","Um tipo de roque"],"Garfo cria ameaças simultâneas."],
+[7,"O que é uma cravada absoluta?","Peça não pode mover sem expor o rei",["Peão promovido","Troca de cor"],"Não se pode expor o próprio rei."],
+[8,"Como agir após perder uma partida?","Cumprimentar e aprender",["Insultar","Esconder peças"],"Respeito faz parte do jogo."],
+[8,"Quem joga primeiro?","Brancas",["Pretas","Quem capturar primeiro"],"As brancas iniciam a partida."]];
+for(const q of facts)addQuestion(...q);
+for(let y=2;y<=7;y++)for(let x=0;x<8;x++){const sq=files[x]+y;for(const white of [true,false]){const end=white?8:1;addQuestion(5,"Quantas casas de avanço simples faltam para um peão "+(white?"branco":"preto")+" em "+sq+" chegar à promoção?",Math.abs(end-y),[Math.abs(end-y)+1,Math.abs(end-y)+2],"Conte as casas até a última linha, sem considerar avanço duplo.")}}
+function bankPick(topic){const used=new Set(resumeData.bankUsed||[]);let pool=questionBank.filter(q=>(topic==null||q.topic===topic)&&!used.has(q.id));if(!pool.length)pool=questionBank.filter(q=>!used.has(q.id));if(!pool.length){remember("bankUsed",[]);pool=questionBank}return pool[Math.floor(Math.random()*pool.length)]}
+function bankDone(q){if(q?.id){const used=new Set(resumeData.bankUsed||[]);used.add(q.id);remember("bankUsed",[...used])}}
+
 const QALL=[
 {q:"Qual peça pula em forma de “L”?",o:["Torre","Cavalo","Bispo"],a:1},
 {q:"O que acontece quando o rei não tem como escapar?",o:["Empate","Xeque-mate","Recomeça o jogo"],a:1},
@@ -77,12 +107,12 @@ const QALL=[
 {q:"Quem pula por cima dos outros?",o:["Bispo","Rei","Cavalo"],a:2},
 {q:"Com o que a gente brinca no xadrez?",o:["Bola","Corda","Tabuleiro"],a:2}
 ];
-function sorteia(){return QALL.slice().sort(()=>Math.random()-.5).slice(0,5)}
+function sorteia(){if(!resumeData.quizStarted){remember("quizStarted",true);return QALL.slice(0,5)}const used=new Set(resumeData.bankUsed||[]);let pool=questionBank.filter(q=>!used.has(q.id));if(pool.length<5){remember("bankUsed",[]);pool=questionBank.slice()}return Array.from({length:5},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
 let Q=Array.isArray(resumeData.quiz?.Q)&&resumeData.quiz.Q.length===5?resumeData.quiz.Q:sorteia();
 let qi=Number.isInteger(resumeData.quiz?.qi)&&resumeData.quiz.qi>=-1&&resumeData.quiz.qi<5?resumeData.quiz.qi:0,pts=bounded(resumeData.quiz?.pts,5),quizLocked=false;
 const qq=document.getElementById("qq"),qo=document.getElementById("qo"),qn=document.getElementById("qn"),qs=document.getElementById("qscore");
 function ask(){quizLocked=false;qn.hidden=true;remember("quiz",{Q,qi,pts});qs.textContent="⭐ ".repeat(pts)||"Responda e ganhe estrelas!";if(qi===-1||qi>=Q.length){qi=-1;remember("quiz",{Q,qi,pts});qq.textContent="🏆 Você fez "+pts+" de "+Q.length+" estrelas!";qo.replaceChildren();qn.hidden=false;qn.textContent="Jogar de novo";return}
-const c=Q[qi];qq.textContent=c.q;qo.replaceChildren();c.o.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{if(quizLocked)return;if(i!==c.a){b.classList.add("no");qs.textContent="Quase! Tente novamente. "+"⭐ ".repeat(pts);return}quizLocked=true;b.classList.add("ok");pts++;const final=qi===Q.length-1;remember("quiz",{Q,qi:final?-1:qi+1,pts});qs.textContent="Muito bem! "+"⭐ ".repeat(pts);celebrateVictory(final?"Quiz concluído!":"Resposta correta!",final?"trophy":"star");setTimeout(()=>{qi=final?-1:qi+1;ask()},1000)};qo.appendChild(b)})}
+const c=Q[qi];qq.textContent=c.q;qo.replaceChildren();c.o.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{if(quizLocked)return;if(i!==c.a){b.classList.add("no");qs.textContent="Quase! Tente novamente. "+"⭐ ".repeat(pts);return}quizLocked=true;b.classList.add("ok");bankDone(c);pts++;const final=qi===Q.length-1;remember("quiz",{Q,qi:final?-1:qi+1,pts});qs.textContent="Muito bem! "+"⭐ ".repeat(pts);celebrateVictory(final?"Quiz concluído!":"Resposta correta!",final?"trophy":"star");setTimeout(()=>{qi=final?-1:qi+1;ask()},1000)};qo.appendChild(b)})}
 qn.onclick=()=>{if(qi===-1){Q=sorteia();qi=0;pts=0;ask()}};ask();
 
 (function(){
@@ -225,7 +255,7 @@ function button(parent,label,fn){const b=document.createElement("button");b.type
 let lesson=0,mission=0,daily=false,solved=false;
 let lessonEpoch=0;
 function initialLesson(){const i=bounded(resumeData.lesson,lessons.length-1);return progress.a.includes(i)&&progress.a.length<lessons.length?lessons.findIndex((_,k)=>!progress.a.includes(k)):i}
-function showLesson(i){++lessonEpoch;let locked=false;lesson=i;remember("lesson",i);$("lesson-guide").src=IMG[["rei","torre","cavalo","peao","rei","rainha","bispo","cavalo","rainha"][i]];Array.from($("niveis").children).forEach((b,j)=>{b.classList.toggle("on",i===j);b.setAttribute("aria-current",i===j?"step":"false")});const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{if(locked)return;if(j!==a[4]){$("aula-retorno").textContent="Quase! Tente novamente!";return}locked=true;const before=progress.a.length+progress.m.length;const fresh=!progress.a.includes(i);if(fresh)progress.a.push(i);const next=i+1<lessons.length?i+1:lessons.findIndex((_,k)=>!progress.a.includes(k));if(next>=0){showLesson(next);$("aula-retorno").textContent="Muito bem! Próxima aula."}else{$("aula-retorno").textContent="Parabéns! Academia concluída!";Array.from($("aula-opcoes").children).forEach(b=>b.disabled=true)}if(fresh){save();rewardProgress(before,a[0],"lesson")}else celebrateVictory("Resposta correta!","star")}).className="opt"})}
+function showLesson(i){++lessonEpoch;let locked=false;lesson=i;remember("lesson",i);$("lesson-guide").src=IMG[["rei","torre","cavalo","peao","rei","rainha","bispo","cavalo","rainha"][i]];Array.from($("niveis").children).forEach((b,j)=>{b.classList.toggle("on",i===j);b.setAttribute("aria-current",i===j?"step":"false")});const base=lessons[i];const pending=resumeData.lessonQuestion;const q=progress.a.includes(i)?(pending?.topic===i?questionBank.find(x=>x.id===pending.id):null)||bankPick(i):null;if(q)remember("lessonQuestion",{topic:i,id:q.id});const a=q?[base[0],q.explain,q.q,q.o,q.a]:base;$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{if(locked)return;if(j!==a[4]){$("aula-retorno").textContent="Quase! Tente novamente!";return}locked=true;bankDone(q);remember("lessonQuestion",null);const before=progress.a.length+progress.m.length;const fresh=!progress.a.includes(i);if(fresh)progress.a.push(i);const next=i+1<lessons.length?i+1:lessons.findIndex((_,k)=>!progress.a.includes(k));if(next>=0){showLesson(next);$("aula-retorno").textContent="Muito bem! Próxima aula."}else{$("aula-retorno").textContent="Parabéns! Academia concluída!";Array.from($("aula-opcoes").children).forEach(b=>b.disabled=true)}if(fresh){save();rewardProgress(before,a[0],"lesson")}else celebrateVictory("Resposta correta!","star")}).className="opt"})}
 lessons.forEach((a,i)=>button($("niveis"),(i+1)+". "+a[0],()=>showLesson(i)));
 
 
@@ -248,13 +278,14 @@ $("imprimir").onclick=()=>window.print();showLesson(initialLesson());showMission
 
 /* v15: 50 composições visuais, sem dependências externas */
 const victoryMotifs=["🏅","🥇","🎖️","🏵️","🥈","🏆","👑","💎","🏰","🛡️","⭐","🌟","✨","☀️","🌈","🎁","🎉","🎊","🎈","🪄","♟️","♞","♜","♛","♚","🚀","🦄","🐉","🦁","🦋","🎓","📚","📜","🧠","🔑","🍀","🌻","🌺","🌙","☄️","🎯","⚡","🔥","🧩","🗝️","💫","🎀","🔔","🪙","🧸"];
-let victoryDeck=[],lastVictory=-1;
+let victoryDeck=Array.isArray(resumeData.artDeck)?resumeData.artDeck.slice():[],lastVictory=-1;
 function victoryArt(type){
  if(type==="effort")return {symbol:"💪",side:"🌱",hue:145};
  if(!victoryDeck.length){victoryDeck=Array.from({length:50},(_,i)=>i);for(let i=49;i>0;i--){const j=Math.floor(Math.random()*(i+1));[victoryDeck[i],victoryDeck[j]]=[victoryDeck[j],victoryDeck[i]]}if(victoryDeck[49]===lastVictory)[victoryDeck[49],victoryDeck[0]]=[victoryDeck[0],victoryDeck[49]]}
- const i=victoryDeck.pop();lastVictory=i;return {symbol:victoryMotifs[i],side:({star:"⭐",lesson:"📚",medal:"🏅",daily:"🎁",trophy:"🏆",mate:"♚",level:"👑",school:"🏰",certificate:"🎓"})[type]||"✨",hue:i*137.508%360};
+ const i=victoryDeck.pop();lastVictory=i;remember("artDeck",victoryDeck);return {symbol:victoryMotifs[i],side:({star:"⭐",lesson:"📚",medal:"🏅",daily:"🎁",trophy:"🏆",mate:"♚",level:"👑",school:"🏰",certificate:"🎓"})[type]||"✨",hue:i*137.508%360};
 }
 const victoryPhrases=["Parabéns, campeão!","Você brilhou!","Que conquista incrível!","O reino está em festa!","Muito bem, estrategista!","Você está evoluindo!","Que jogada fantástica!","Continue brilhando!","Uma aventura vencida!","Viva sua conquista!"];
+function nextSoundVariant(){let deck=Array.isArray(resumeData.soundDeck)?resumeData.soundDeck.slice():[];if(!deck.length){deck=Array.from({length:50},(_,i)=>i);for(let i=49;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}if(deck[49]===resumeData.lastSound)[deck[49],deck[0]]=[deck[0],deck[49]]}const v=deck.pop();remember("soundDeck",deck);remember("lastSound",v);return v}
 let victoryAudio=null;
 function unlockVictoryAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!victoryAudio||victoryAudio.state==="closed")victoryAudio=new AC();if(victoryAudio.state==="suspended")victoryAudio.resume().catch(()=>{});}catch(e){}}
 document.addEventListener("pointerdown",unlockVictoryAudio,{capture:true,passive:true});document.addEventListener("keydown",unlockVictoryAudio,true);
@@ -263,9 +294,9 @@ function victorySound(type,volume=.65){
  unlockVictoryAudio();const ac=victoryAudio;if(!ac)return;
  const play=()=>{try{
  const start=ac.currentTime+.025,master=ac.createGain(),limiter=ac.createDynamicsCompressor();master.gain.value=volume;master.connect(limiter);limiter.connect(ac.destination);
- const bursts=type==="star"?1:3;
- for(let k=0;k<bursts;k++){const t=start+k*.52,len=.45,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.095));const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;filter.type="lowpass";filter.frequency.setValueAtTime(2200,t);filter.frequency.exponentialRampToValueAtTime(350,t+.4);g.gain.value=.32;src.connect(filter);filter.connect(g);g.connect(master);src.start(t);const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(48,t+.24);og.gain.setValueAtTime(.13,t);og.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(og);og.connect(master);o.start(t);o.stop(t+.31)}
- const notes=type==="star"?[784,1047]:[523,659,784,1047,1319];notes.forEach((hz,i)=>{const t=start+.16+i*.14,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)});setTimeout(()=>{master.disconnect();limiter.disconnect()},2300);
+ const variant=nextSoundVariant();const bursts=1+variant%3;
+ for(let k=0;k<bursts;k++){const t=start+k*(.38+(variant%5)*.055),len=.45,buf=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate),data=buf.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.095));const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;filter.type="lowpass";filter.frequency.setValueAtTime((1300+variant*47),t);filter.frequency.exponentialRampToValueAtTime(350,t+.4);g.gain.value=.32;src.connect(filter);filter.connect(g);g.connect(master);src.start(t);const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime((85+variant*3),t);o.frequency.exponentialRampToValueAtTime(48,t+.24);og.gain.setValueAtTime(.13,t);og.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(og);og.connect(master);o.start(t);o.stop(t+.31)}
+ const root=440*Math.pow(2,(variant%12)/12);const patterns=[[0,4,7],[0,7,12],[0,3,7,12],[0,5,9,12],[0,4,7,11,12]];const notes=patterns[Math.floor(variant/10)].map(n=>root*Math.pow(2,n/12));notes.forEach((hz,i)=>{const t=start+.16+i*.14,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)});setTimeout(()=>{master.disconnect();limiter.disconnect()},2300);
  }catch(e){}};if(ac.state==="running")play();else ac.resume().then(play).catch(()=>{});
 }
 (function(){const music=document.getElementById("musica-hero");if(!music)return;const btn=document.createElement("button");btn.type="button";btn.id="victory-sound";btn.className=music.className;let enabled=resumeData.effects!==false;function render(){btn.textContent=enabled?"🎆 Efeitos ligados":"🔇 Efeitos desligados";btn.setAttribute("aria-pressed",String(enabled))}btn.onclick=()=>{enabled=!enabled;remember("effects",enabled);render();if(enabled)victorySound("star")};render();music.insertAdjacentElement("afterend",btn)})();
