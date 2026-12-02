@@ -75,3 +75,6 @@ Removidos museu duplicado, bloco de créditos intermediário, faixa promocional 
 
 ## Tutor Peão Valente — revisão
 Tutor local baseado em regras e 16 tópicos, perguntas digitadas, desafios, voz opcional com preferência por voz pt-BR, parada imediata, fechamento e reinício. Removidas aberturas automáticas e dependência do Claude no navegador. Não é IA generativa; não transmite conversas. Qualidade da voz depende do dispositivo. Teste visual pendente.
+
+### Revisão v8 — áudio e atualização
+Removidos controles de narração sintética e desativada a síntese de voz em toda a página. Música instrumental preservada. Tutor local textual permanece. Cache v8 e atualização explícita do service worker; falha de um recurso opcional não impede instalação. Vozes individuais gravadas ficam para etapa futura. Publicação e testes no navegador ainda precisam ser confirmados.
