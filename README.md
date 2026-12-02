@@ -84,3 +84,6 @@ Voz opcional apenas no tutor local, sem Claude em execução; demais personagens
 
 ### v10 — Tabuleiros clássicos
 Doze desenhos vetoriais originais de peças, estilo Staunton, verde e creme como padrão, temas alternativos preservados, coordenadas, destaques, transições e acionamento por teclado no componente Board compartilhado. Recursos versionados para cache. Teste visual e de partidas pendente.
+
+### v11 — Central pedagógica
+Painel responsivo de progresso local, contadores de aulas, missões e desafios, roteiros de família e sala de aula, estado do certificado e gerenciamento de dados recolhido. Sem cadastro, sincronização ou relatório individual de turma. Testes no navegador pendentes.
