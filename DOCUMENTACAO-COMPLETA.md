@@ -129,3 +129,6 @@ Peão Valente como favicon e imagem do manifesto PWA, reutilizando personagem-pe
 
 ### v15 — Variedade de celebrações
 50 composições visuais com símbolos ilustrados (emoji), brilho colorido e símbolo da categoria; sorteio sem repetição até completar o ciclo na sessão. Dez mensagens positivas e nove fanfarras sintetizadas por categoria, respeitando o controle de música existente. Sem gravações de voz ou arquivos de imagem novos. Teste no navegador pendente.
+
+### v16 — Laboratório do trigo
+Lenda com tabuleiro de 64 casas, cálculo exato via BigInt, total acumulado, navegação e quatro perguntas interativas com feedback e celebrações existentes. Sem novas vozes. Teste no navegador pendente.
