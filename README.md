@@ -81,3 +81,6 @@ Removidos controles de narração sintética e desativada a síntese de voz em t
 
 ### v9 — revisão do tutor e atividades
 Voz opcional apenas no tutor local, sem Claude em execução; demais personagens silenciosos, música instrumental mantida. Menu de seis peças, prevenção de repetição da missão concluída, ajustes visuais e cache alinhado v9. Sem IA generativa externa; teste em navegador pendente.
+
+### v10 — Tabuleiros clássicos
+Doze desenhos vetoriais originais de peças, estilo Staunton, verde e creme como padrão, temas alternativos preservados, coordenadas, destaques, transições e acionamento por teclado no componente Board compartilhado. Recursos versionados para cache. Teste visual e de partidas pendente.
