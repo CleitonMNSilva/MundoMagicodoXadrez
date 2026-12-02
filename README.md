@@ -96,3 +96,6 @@ Efeitos diferenciados para respostas do quiz, aulas, missões, desafio diário, 
 
 ### v14 — Identidade visual
 Peão Valente como favicon e imagem do manifesto PWA, reutilizando personagem-peao.webp. Ícones instalados podem depender de reinstalação; compatibilidade e dimensões do arquivo ainda precisam ser verificadas, especialmente no iOS. Lojas de aplicativos ainda não publicadas.
+
+### v15 — Variedade de celebrações
+50 composições visuais com símbolos ilustrados (emoji), brilho colorido e símbolo da categoria; sorteio sem repetição até completar o ciclo na sessão. Dez mensagens positivas e nove fanfarras sintetizadas por categoria, respeitando o controle de música existente. Sem gravações de voz ou arquivos de imagem novos. Teste no navegador pendente.
