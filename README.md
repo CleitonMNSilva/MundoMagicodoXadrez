@@ -60,3 +60,9 @@ Se o player não aparecer depois do commit, atualize a página com `Ctrl + F5`. 
 ## Autoplay, letra e fundo musical
 
 A página tenta iniciar o instrumental ao abrir e mantém a reprodução ao navegar. A letra é exibida com destaque em tempos aproximados. Autoplay com som não é garantido; browsers podem exigir interação.
+
+## Atualização 2.0 — 01/12/2026
+- Escolinha introdutória: nove aulas com questões e feedback; seis missões de movimento em tabuleiro; medalhas e progresso local; desafio diário rotativo de seis posições; certificado educativo imprimível após conclusão; área de pais e professores; museu textual; narração por síntese de voz do navegador; modo local para dois jogadores usando motor existente.
+- Limitações: promoção automática para dama e regras de empate do motor original; sem multiplayer online; exercícios introdutórios de destino único; voz depende do navegador; certificado não é oficial. Testes de interface e dispositivos ainda pendentes.
+- Música: instrumental existente mantido. Álbum planejado de 12 faixas, cantores fictícios e letras originais. Candidatas Suno (plano gratuito, sem licença comercial confirmada e sem MP3 disponível): https://suno.com/s/Sh79qvVglr3kG3SC ; https://suno.com/s/t5XNM4wwef3ITCKr ; https://suno.com/s/VHlzPIVwvR8uBg4D . Não incorporadas. Lojas oficiais pendentes.
+- Equipe de funções assistidas por IA (não profissionais contratados): idealizador e diretor Cleiton M N Silva; liderança IA, gestão de projetos, arquitetura, desenvolvimento front-end, back-end e mobile, engenharia IA, liderança e criação de Skills, UX/UI, game design, xadrez, pedagogia, design gráfico, áudio, acessibilidade, segurança, QA, DevOps, marketing, redação técnica; direção musical, composição/letras, produção, arranjo, direção vocal, engenharia de áudio e licenciamento. Claude e ChatGPT como colaboradores de IA.
