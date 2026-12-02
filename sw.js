@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v9';
+const CACHE_NAME = 'mundo-magico-xadrez-v10';
 const APP_FILES = [
   "./",
   "./index.html",
@@ -21,18 +21,18 @@ const APP_FILES = [
   "./cenario-castelo-reino.svg",
   "./cenario-floresta-magica.svg",
   "./cenario-salao-trono.svg",
-  "./peca-branca-rei.svg",
-  "./peca-branca-rainha.svg",
-  "./peca-branca-torre.svg",
-  "./peca-branca-bispo.svg",
-  "./peca-branca-cavalo.svg",
-  "./peca-branca-peao.svg",
-  "./peca-preta-rei.svg",
-  "./peca-preta-rainha.svg",
-  "./peca-preta-torre.svg",
-  "./peca-preta-bispo.svg",
-  "./peca-preta-cavalo.svg",
-  "./peca-preta-peao.svg"
+  "./peca-branca-rei.svg?v=10",
+  "./peca-branca-rainha.svg?v=10",
+  "./peca-branca-torre.svg?v=10",
+  "./peca-branca-bispo.svg?v=10",
+  "./peca-branca-cavalo.svg?v=10",
+  "./peca-branca-peao.svg?v=10",
+  "./peca-preta-rei.svg?v=10",
+  "./peca-preta-rainha.svg?v=10",
+  "./peca-preta-torre.svg?v=10",
+  "./peca-preta-bispo.svg?v=10",
+  "./peca-preta-cavalo.svg?v=10",
+  "./peca-preta-peao.svg?v=10"
 ];
 
 self.addEventListener('install', (event) => {
