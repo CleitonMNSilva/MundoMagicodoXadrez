@@ -16,10 +16,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="referrer" content="no-referrer">
 <title>Mundo Mágico do Xadrez</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
-<nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
+<nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a></nav>
 
 <header class="hero">
 
@@ -37,7 +37,7 @@
 <section id="historia">
 <h2>📜 A história do xadrez: uma viagem no tempo</h2>
 <p class="sub">Embarque com os personagens do reino numa aventura de mais de mil anos!</p>
-<p class="sub"><button class="btn s" id="narrar-historia">🔊 Ouvir história completa</button> <button class="btn s" id="parar-historia">⏹ Parar narração</button></p><div class="hq">
+<p class="sub"> </p><div class="hq">
 <article class="q" data-c="rei" style="--bg:linear-gradient(#b9f0a8,#5bbf5b);min-height:310px;height:auto"><span class="n">1</span><div class="leg">Índia · século VI</div><div class="dec" aria-hidden="true">🐘🌴</div><img class="qi" data-c="rei" alt=""><div class="bal">Muito antes dos celulares, surgiu na Índia um antepassado do xadrez chamado Chaturanga. Ninguém sabe ao certo quem o inventou.</div></article>
 <article class="q" data-c="cavalo" style="--bg:linear-gradient(#ffe9b0,#f2b45c);min-height:310px;height:auto"><span class="n">2</span><div class="leg">O exército do tabuleiro</div><div class="dec" aria-hidden="true">🐎🐘</div><img class="qi" data-c="cavalo" alt=""><div class="bal">Chaturanga significa quatro divisões do exército: soldados, cavalos, elefantes e carros de guerra. Eles inspiraram nossos peões, cavalos, bispos e torres!</div></article>
 <article class="q" data-c="bispo" style="--bg:linear-gradient(#cfe3ff,#8fb8e8);min-height:310px;height:auto"><span class="n">3</span><div class="leg">Pérsia · séculos VI e VII</div><div class="dec" aria-hidden="true">🐪🌙</div><img class="qi" data-c="bispo" alt=""><div class="bal">O jogo viajou até a Pérsia, atual Irã, e ganhou o nome Chatrang. Xá era a palavra para rei; dessa tradição vieram as expressões xeque e xeque-mate.</div></article>
@@ -82,7 +82,7 @@
 <p class="note">Toque numa peça sua e depois na casa para onde quer ir. Se o peão chegar ao outro lado, ele vira rainha!</p></div>
 </div></section>
 
-<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><div class="lesson-guide"><img id="lesson-guide" data-c="peao" alt="Guia da aula"><div><h3>Academia dos pequenos campeões</h3><p>Ganhe estrelas e avance pelo reino!</p></div></div><progress id="lesson-progress" max="9" value="0"></progress><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><button class="btn s" id="aula-voz">🔊 Ouvir aula</button><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
+<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><div class="lesson-guide"><img id="lesson-guide" data-c="peao" alt="Guia da aula"><div><h3>Academia dos pequenos campeões</h3><p>Ganhe estrelas e avance pelo reino!</p></div></div><progress id="lesson-progress" max="9" value="0"></progress><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
 
 <section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div class="lesson-guide"><img id="mission-guide" data-c="cavalo" alt="Guia da missão"><div><h3>Caça ao tesouro</h3><p>Encontre a casa certa para ganhar uma medalha!</p></div></div><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
 
@@ -104,7 +104,7 @@
 <div>
 <div class="tabs" id="tabs"></div>
 <div id="say" aria-live="polite"></div>
-<p id="story-progress"></p><button class="btn s" id="story-auto">▶ Assistir</button> <button class="btn s" id="story-voice">🔊 Ouvir</button> <button class="btn s" id="prev">⬅ Voltar</button> <button class="btn s" id="next">Próxima jogada ➡</button>
+<p id="story-progress"></p><button class="btn s" id="story-auto">▶ Assistir</button>  <button class="btn s" id="prev">⬅ Voltar</button> <button class="btn s" id="next">Próxima jogada ➡</button>
 </div>
 </div>
 <div class="card" style="margin-top:22px"><h3>🏆 A Partida Imortal</h3><p>Um jogador deu de presente quase todas as peças. Mas com um plano esperto, deu xeque-mate! Lição: pensar bem vale mais que ter muitas peças.</p></div>
@@ -153,8 +153,8 @@
 <footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento assistido por Claude (Anthropic) e ChatGPT (OpenAI) · Feito com carinho para pequenos campeões</footer>
 
 <button id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
-<div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor de xadrez"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small>Seu amigo de xadrez</small></div><button id="tutor-close" aria-label="Fechar">✕</button></div><div class="tutor-tools"><button id="tutor-voice">🔇 Voz desligada</button><button id="tutor-stop">⏹ Parar fala</button><button id="tutor-reset">↻ Reiniciar</button></div><div id="pl" aria-live="polite"></div><div id="pc"></div><form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" placeholder="Pergunte sobre xadrez" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar">➤</button></form><small class="tutor-note">Tutor educativo local. Não informe dados pessoais.</small></div>
-<script src="script.js?v=7"></script>
-<script src="pwa.js"></script>
+<div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor de xadrez"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small>Seu amigo de xadrez</small></div><button id="tutor-close" aria-label="Fechar">✕</button></div><div class="tutor-tools"><button id="tutor-reset">↻ Reiniciar</button></div><div id="pl" aria-live="polite"></div><div id="pc"></div><form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" placeholder="Pergunte sobre xadrez" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar">➤</button></form><small class="tutor-note">Tutor educativo local. Não informe dados pessoais.</small></div>
+<script src="script.js?v=8"></script>
+<script src="pwa.js?v=8"></script>
 </body>
 </html>
