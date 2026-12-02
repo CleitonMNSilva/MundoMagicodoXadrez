@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="#jogar">Jogar</a><a href="#historia">História</a><a href="#reino">Reino</a><a href="#musica">Canção</a><a href="#pecas">Peças</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
+<nav><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#jogar">Jogar</a><a href="#museu">Museu</a><a href="#adultos">Pais e professores</a><a href="#historia">História</a><a href="#reino">Reino</a><a href="#musica">Canção</a><a href="#pecas">Peças</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
 
 <header class="hero">
 
@@ -34,10 +34,12 @@
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
 </header>
 
+<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><button class="btn s" id="aula-voz">🔊 Ouvir aula</button><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
+<section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
 <section id="jogar">
-<h2>♟ Jogue contra o computador</h2>
+<h2>♟ Jogue xadrez</h2>
 <p class="sub">Escolha um amigo para jogar com você. Você joga com as peças brancas e começa!</p>
-<div class="opp" id="opp"></div>
+<div class="opp" id="opp"></div><p class="sub"><button class="btn s" id="dois">👥 Dois jogadores no mesmo aparelho</button></p>
 <div class="play">
 <div class="pwrap"><div class="clk" id="clkB" style="visibility:hidden">⚫</div><div id="pg" class="bd" aria-label="Tabuleiro para jogar"></div><div class="clk" id="clkW" style="visibility:hidden">⚪</div>
 <div id="pend" hidden><img id="pimg" alt=""><h3 id="ptxt"></h3><button class="btn" id="pagain">Jogar de novo</button></div></div>
@@ -49,7 +51,7 @@
 <section id="historia">
 <h2>📜 A história do xadrez: uma viagem no tempo</h2>
 <p class="sub">Embarque com os personagens do reino numa aventura de mais de mil anos!</p>
-<div class="hq">
+<p class="sub"><button class="btn s" id="narrar-historia">🔊 Ouvir história completa</button> <button class="btn s" id="parar-historia">⏹ Parar narração</button></p><div class="hq">
 <article class="q" data-c="rei" style="--bg:linear-gradient(#b9f0a8,#5bbf5b);min-height:310px;height:auto"><span class="n">1</span><div class="leg">Índia · século VI</div><div class="dec" aria-hidden="true">🐘🌴</div><img class="qi" data-c="rei" alt=""><div class="bal">Muito antes dos celulares, surgiu na Índia um antepassado do xadrez chamado Chaturanga. Ninguém sabe ao certo quem o inventou.</div></article>
 <article class="q" data-c="cavalo" style="--bg:linear-gradient(#ffe9b0,#f2b45c);min-height:310px;height:auto"><span class="n">2</span><div class="leg">O exército do tabuleiro</div><div class="dec" aria-hidden="true">🐎🐘</div><img class="qi" data-c="cavalo" alt=""><div class="bal">Chaturanga significa quatro divisões do exército: soldados, cavalos, elefantes e carros de guerra. Eles inspiraram nossos peões, cavalos, bispos e torres!</div></article>
 <article class="q" data-c="bispo" style="--bg:linear-gradient(#cfe3ff,#8fb8e8);min-height:310px;height:auto"><span class="n">3</span><div class="leg">Pérsia · séculos VI e VII</div><div class="dec" aria-hidden="true">🐪🌙</div><img class="qi" data-c="bispo" alt=""><div class="bal">O jogo viajou até a Pérsia, atual Irã, e ganhou o nome Chatrang. Xá era a palavra para rei; dessa tradição vieram as expressões xeque e xeque-mate.</div></article>
@@ -78,7 +80,7 @@
 </section>
 <section id="musica" class="song-section" aria-labelledby="titulo-musica">
   <h2 id="titulo-musica">🎵 A canção do reino mágico</h2>
-  <p class="sub">Uma música original para cantar junto e aprender os movimentos das peças!</p>
+  <p class="sub">Trilha instrumental original com letra para cantar junto. As gravações com cantores estão em preparação.</p>
   <div class="song-card">
     <div class="song-note" aria-hidden="true">🎶 ♟️ 🎶</div>
     <div class="song-actions">
@@ -140,12 +142,14 @@
 </section>
 
 
+<section id="museu"><h2>🏛️ Museu histórico</h2><div class="grid"><article class="card"><h3>🐘 Chaturanga</h3><p>Na Índia antiga, peças representavam tropas, cavalos, elefantes e carros de guerra.</p></article><article class="card"><h3>🏺 Shatranj</h3><p>Na Pérsia e no mundo islâmico, o jogo se espalhou e ganhou estudos e problemas.</p></article><article class="card"><h3>👑 Europa medieval</h3><p>No fim do século XV, a dama e o bispo ganharam movimentos mais poderosos.</p></article><article class="card"><h3>🏆 Campeões</h3><p>Wilhelm Steinitz foi campeão mundial em 1886. Vera Menchik tornou-se campeã mundial feminina em 1927.</p></article><article class="card"><h3>🇧🇷 Brasil</h3><p>Henrique Mecking, conhecido como Mequinho, tornou-se grande mestre em 1972.</p></article><article class="card"><h3>💻 Era digital</h3><p>Em 1997, Deep Blue venceu um confronto contra Garry Kasparov.</p></article></div><p><a class="btn s" href="#historia">Voltar à história completa</a></p></section>
+<section id="adultos"><h2>👨‍👩‍👧 Pais e professores</h2><div class="card"><h3>Plano de aula</h3><p>Reserve 15 minutos: leia uma história, pratique uma peça e converse sobre respeito ao adversário. Repita as atividades sem pressão.</p><p id="relatorio"></p><button class="btn s" id="limpar-progresso">Apagar progresso deste aparelho</button><h3>Certificado educativo</h3><p>Conclua as nove aulas e as seis missões para liberar o certificado. Não é uma titulação oficial.</p><div id="certificado" hidden><h2>🏆 Certificado de Pequeno Enxadrista</h2><p>Parabéns pela conclusão da jornada introdutória do Mundo Mágico do Xadrez!</p><p>Nome: __________________________________</p><p>Idealizador: Cleiton M N Silva</p><button class="btn s" id="imprimir">Imprimir certificado</button></div></div></section>
 <section id="privacidade" style="padding-top:0">
 <h2>🔒 Privacidade e segurança</h2>
 <p class="sub">Um recado para mães, pais e responsáveis.</p>
 <div class="grid">
 <div class="card"><div class="e">🚫</div><h3>Sem cadastro</h3><p>A criança não precisa informar nome, e-mail, idade ou foto para brincar.</p></div>
-<div class="card"><div class="e">🍪</div><h3>Sem anúncios e rastreio</h3><p>Esta página não usa anúncios, cookies de propaganda nem guarda o que a criança faz. O jogo contra o computador acontece no próprio aparelho.</p></div>
+<div class="card"><div class="e">🍪</div><h3>Sem anúncios e rastreio</h3><p>Esta página não usa anúncios, cookies de propaganda nem envia o progresso das aulas a um servidor; as conquistas ficam no armazenamento local do navegador. O jogo contra o computador acontece no próprio aparelho.</p></div>
 <div class="card"><div class="e">💬</div><h3>Conversa com o Peão Valente</h3><p>As perguntas prontas ficam só na página. Para digitar ou falar, um adulto precisa autorizar, e o texto vai para uma IA gerar a resposta. Peça à criança para nunca escrever dados pessoais.</p></div>
 <div class="card"><div class="e">👨‍👩‍👧</div><h3>Fique por perto</h3><p>Acompanhe a criança enquanto ela usa a página. Dúvidas ou problemas? Fale com o responsável pelo projeto, indicado no final da página. Este é um projeto acadêmico.</p></div>
 </div>
@@ -156,7 +160,7 @@
 <span>🤖 Desenvolvimento inicial assistido por Claude (Anthropic)</span>
 <span>🧩 Apoio técnico adicional, revisão de código, acessibilidade e preparação para celular/PWA: ChatGPT (OpenAI)</span>
 <span>✨ Ferramentas de IA são colaboradoras de apoio; a concepção e as decisões finais do projeto pertencem ao idealizador.</span>
-</aside>
+<span>Equipe funcional: desenvolvimento front-end, back-end, mobile, UX/UI, pedagogia, xadrez, QA, DevOps, direção musical e demais funções assistidas por IA. Consulte a documentação do projeto.</span></aside>
 <footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento assistido por Claude (Anthropic) e ChatGPT (OpenAI) · Feito com carinho para pequenos campeões</footer>
 
 <button id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
