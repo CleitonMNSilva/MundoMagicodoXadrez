@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="referrer" content="no-referrer">
 <title>Mundo Mágico do Xadrez</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
@@ -128,7 +128,7 @@
 <div class="grid">
 <div class="card"><div class="e">🚫</div><h3>Sem cadastro</h3><p>A criança não precisa informar nome, e-mail, idade ou foto para brincar.</p></div>
 <div class="card"><div class="e">🍪</div><h3>Sem anúncios e rastreio</h3><p>Esta página não usa anúncios, cookies de propaganda nem envia o progresso das aulas a um servidor; as conquistas ficam no armazenamento local do navegador. O jogo contra o computador acontece no próprio aparelho.</p></div>
-<div class="card"><div class="e">💬</div><h3>Conversa com o Peão Valente</h3><p>As perguntas prontas ficam só na página. Para digitar ou falar, um adulto precisa autorizar, e o texto vai para uma IA gerar a resposta. Peça à criança para nunca escrever dados pessoais.</p></div>
+<div class="card"><div class="e">💬</div><h3>Conversa com o Peão Valente</h3><p>As conversas ficam somente na memória da página. As perguntas digitadas são interpretadas por regras educativas no próprio navegador, sem envio a uma IA externa. Peça à criança para nunca escrever dados pessoais.</p></div>
 <div class="card"><div class="e">👨‍👩‍👧</div><h3>Fique por perto</h3><p>Acompanhe a criança enquanto ela usa a página. Dúvidas ou problemas? Fale com o responsável pelo projeto, indicado no final da página. Este é um projeto acadêmico.</p></div>
 </div>
 </section>
@@ -153,8 +153,8 @@
 <footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento assistido por Claude (Anthropic) e ChatGPT (OpenAI) · Feito com carinho para pequenos campeões</footer>
 
 <button id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
-<div id="pb" hidden role="dialog" aria-label="Chat com o Peão Valente"><h3>♟ Peão Valente ajuda você</h3><div id="pl" aria-live="polite"></div><div id="pc"></div><div id="pa"><p>👨‍👩‍👧 Para digitar ou falar, um adulto precisa autorizar. O que for escrito vai para o Claude (uma IA) só para gerar a resposta. Não escreva nome, endereço nem telefone. As perguntas prontas funcionam sem isso.</p><button class="btn s" id="pok">Sou o adulto responsável e autorizo</button></div><div id="pr" hidden><input id="pi" maxlength="200" placeholder="Digite sua pergunta" aria-label="Sua pergunta"><button id="pm" hidden aria-label="Falar">🎤</button><button id="ps" aria-label="Enviar">➡</button></div></div>
-<script src="script.js?v=6"></script>
+<div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor de xadrez"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small>Seu amigo de xadrez</small></div><button id="tutor-close" aria-label="Fechar">✕</button></div><div class="tutor-tools"><button id="tutor-voice">🔇 Voz desligada</button><button id="tutor-stop">⏹ Parar fala</button><button id="tutor-reset">↻ Reiniciar</button></div><div id="pl" aria-live="polite"></div><div id="pc"></div><form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" placeholder="Pergunte sobre xadrez" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar">➤</button></form><small class="tutor-note">Tutor educativo local. Não informe dados pessoais.</small></div>
+<script src="script.js?v=7"></script>
 <script src="pwa.js"></script>
 </body>
 </html>
