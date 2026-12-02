@@ -85,33 +85,38 @@ qn.onclick=()=>{if(qi===-1){Q=sorteia();qi=0;pts=0;qs.textContent="Responda e ga
 ask();
 
 (function(){
-const $=id=>document.getElementById(id),fab=$("pf"),box=$("pb"),log=$("pl"),inp=$("pi"),snd=$("ps"),mic=$("pm"),chips=$("pc");
-const FAQ={"Como o cavalo anda?":"O Cavalo Faísca pula em “L”: duas casinhas reto e uma de lado! Ele pula por cima de todo mundo! 🐴","O que é xeque-mate?":"É quando o rei não tem mais para onde fugir. Aí o jogo acaba e quem deu o xeque-mate ganha! 🎉","Como o peão vira rainha?":"O peão anda para frente, devagarinho. Se ele chegar ao outro lado do tabuleiro, vira rainha! 👸","Qual peça é a mais forte?":"A Rainha Estrela! Ela anda bem longe, para todo lado. 💪","Como o bispo anda?":"O Bispo Sorriso desliza de lado, na diagonal, como um escorregador! 🛝","Por onde começo o jogo?":"Pelo meio do tabuleiro! Mexa os peões do centro e depois tire os cavalos e bispos para passear. ♟","O que é o roque?":"É um pulo mágico: o rei anda duas casinhas e a torre pula por cima dele. Os dois ficam seguros! 🏰","Quem começa o jogo?":"As peças brancas! Depois cada um mexe uma peça de cada vez. ⚪⚫","O que é comer uma peça?":"É quando sua peça vai para a casa da peça do amigo, e ela sai do tabuleiro. 😊"};
-const SYS="Você é o Peão Valente, um peãozinho simpático que ajuda crianças de 4 a 6 anos a aprender xadrez. Responda em português do Brasil, com no máximo 3 frases curtas e palavras bem simples, de forma animada e com 1 emoji. Fale só de xadrez e do Mundo Mágico do Xadrez (Rei Sábio, Rainha Estrela, Bispo Sorriso, Cavalo Faísca, Torre Forte). Se o assunto for outro, convide a criança de volta ao xadrez com carinho. Nunca peça nome, endereço ou dados pessoais. Se a criança falar de algo triste ou perigoso, diga com carinho para contar a um adulto de confiança.";
-let okA=false,hist=[],busy=false,smp=null,tried=false,dic=null;
-function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-async function getS(){if(!tried){tried=true;try{smp=window.claude?await claude.use("sample"):null}catch(e){smp=null}}return smp}
-async function pergunta(q){q=q.trim();if(!okA||busy||!q)return;add(q,"u");inp.value="";busy=true;snd.disabled=true;const el=add("…","b");
- const s=await getS();
- if(!s){el.textContent="Eu só consigo conversar quando esta página está aberta no Claude. Toque em uma pergunta pronta! ♟";busy=false;snd.disabled=false;return}
- hist.push({role:"user",content:q});
- const m=hist.slice(-5).map((x,i)=>i===0?{role:"user",content:SYS+"\n\nCriança: "+x.content}:x);
- try{const r=await s(m,{modelTier:"quick",cache:false,onText:({text})=>{el.textContent=text}});el.textContent=r.text;falar(r.text,"ia");hist.push({role:"assistant",content:r.text})}
- catch(e){hist.pop();el.textContent=e&&e.code==="not_granted"?"Preciso da sua permissão para responder. Peça para um adulto ajudar!":"Ops, não consegui agora. Tente uma pergunta pronta!"}
- busy=false;snd.disabled=false}
-fab.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden&&!log.children.length)add("Oi! Eu sou o Peão Valente! Toque em uma pergunta ou escreva a sua. ♟","b")};
-Object.keys(FAQ).forEach(q=>{const b=document.createElement("button");b.textContent=q;b.onclick=()=>{add(q,"u");add(FAQ[q],"b");falar(FAQ[q],"ia")};chips.appendChild(b)});
-snd.onclick=()=>pergunta(inp.value);inp.onkeydown=e=>{if(e.key==="Enter")pergunta(inp.value)};
-if(window.claude)claude.use("dictation").then(d=>{if(!d)return;dic=d;mic.hidden=false;d.onPartial(({text})=>{inp.value=text});d.onFinal(({text})=>{pergunta(text)});d.onState(({state})=>mic.classList.toggle("on",state==="listening"))}).catch(()=>{});
-mic.onclick=()=>{if(dic)dic.start().catch(()=>{})};
-$("pok").onclick=()=>{okA=true;$("pa").hidden=true;$("pr").hidden=false};
-function offer(txt,yes,no){box.hidden=false;const d=add(txt,"b"),w=document.createElement("div");w.style.cssText="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap";
-[["Sim!",yes],["Agora não",no]].forEach(([l,fn])=>{const b=document.createElement("button");b.className="btn s";b.textContent=l;b.onclick=()=>{w.remove();fn()};w.appendChild(b)});d.appendChild(w);falar(txt,"ia")}
-function dizer(t,fecha){add(t,"b");falar(t,"ia");if(fecha)setTimeout(()=>{box.hidden=true},3000)}
-let idleT,naoMais=false,oferta=false;
-function resetIdle(){clearTimeout(idleT);if(naoMais)return;idleT=setTimeout(()=>{if(oferta)return;oferta=true;offer("Ainda está aí? Quer continuar brincando?",()=>{oferta=false;dizer("Que legal! Se precisar de ajuda, é só me chamar!",true);resetIdle()},()=>{oferta=false;naoMais=true;dizer("Tudo bem! Até a próxima!",true)})},30000)}
-["pointerdown","keydown","scroll","touchstart"].forEach(e=>addEventListener(e,resetIdle,{passive:true}));resetIdle();
-setTimeout(()=>{if(box.hidden&&!log.children.length)offer("Oi! Eu sou o Peão Valente! Quer que eu explique como se joga?",()=>dizer("Escolha um amigo e toque na peça branca. Depois toque na casa para onde quer ir! Pode me perguntar o que quiser."),()=>{box.hidden=true})},5000);
+const $=id=>document.getElementById(id),fab=$("pf"),box=$("pb"),log=$("pl"),inp=$("pi"),chips=$("pc");
+let voice=false,topic="",challenge=null,utterance=null;
+const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim();
+const lessons=[
+["cavalo",/\b(cavalo|cavalos|faisca)\b/,"O Cavalo Faísca é nosso saltador! Ele anda duas casas numa direção e uma de lado, formando um L. Pode pular outras peças.","O cavalo pode pular peças?",["Sim","Não"],0],
+["torre",/\b(torre|torres)\b/,"A Torre Forte corre em linhas retas: para frente, para trás ou para os lados. Ela não pula peças.","A torre anda na diagonal?",["Sim","Não"],1],
+["bispo",/\b(bispo|bispos)\b/,"O Bispo Sorriso desliza pelas diagonais! Ele permanece sempre em casas da mesma cor.","O bispo muda a cor da casa?",["Sim","Não"],1],
+["rainha",/\b(rainha|dama)\b/,"A Rainha Estrela anda quantas casas livres quiser, em linha reta ou diagonal. Mas não pode pular peças.","A dama pode andar na diagonal?",["Sim","Não"],0],
+["rei",/\b(rei)\b/,"O Rei Sábio anda uma casa em qualquer direção, desde que ela seja segura. Protegê-lo é a missão de todos!","O rei pode entrar em xeque?",["Sim","Não"],1],
+["peao",/\b(peao|peoes)\b/,"O Peão Valente anda uma casa para frente. No primeiro movimento pode andar duas, se livres. Captura uma casa na diagonal para frente.","O peão captura reto ou na diagonal?",["Reto","Diagonal"],1],
+["mate",/\b(mate|xeque mate|checkmate)\b/,"Xeque-mate acontece quando o rei está ameaçado e nenhuma jogada legal pode salvá-lo. A partida termina!","No xeque-mate existe defesa legal?",["Sim","Não"],1],
+["xeque",/\b(xeque|check)\b/,"Xeque é um alerta: o rei está ameaçado! Você precisa fugir, bloquear o ataque ou capturar a peça atacante, quando isso for possível.","Pode ignorar um xeque?",["Sim","Não"],1],
+["roque",/\b(roque)\b/,"O roque protege o rei: ele anda duas casas em direção à torre, e a torre passa para o outro lado. Ambos devem estar sem movimentos anteriores, o caminho livre e o rei não pode estar, passar ou terminar em xeque.","Pode fazer roque estando em xeque?",["Sim","Não"],1],
+["promocao",/\b(promocao|promover|vira|transforma)\b/,"Quando um peão chega à última fileira, ele vira dama, torre, bispo ou cavalo. No nosso jogo a promoção é automática para dama.","O peão pode virar rei?",["Sim","Não"],1],
+["abertura",/\b(abertura|comeco|comecar|inicio|italiana|siciliana|estrategia)\b/,"Comece disputando o centro, desenvolva cavalos e bispos e proteja seu rei. Não precisa correr para atacar!","Qual região é importante na abertura?",["Centro","Só os cantos"],0],
+["captura",/\b(captura|capturar|comer|come|capturas)\b/,"Capturar é ocupar a casa de uma peça adversária, seguindo o movimento da sua peça. O rei nunca é capturado.","Podemos capturar uma peça da nossa equipe?",["Sim","Não"],1],
+["tabuleiro",/\b(tabuleiro|casas|colunas|fileiras)\b/,"O tabuleiro tem 8 linhas e 8 colunas, com 64 casas. As letras vão de a até h e os números de 1 até 8.","Quantas casas existem?",["32","64"],1],
+["historia",/\b(historia|origem|inventou|chaturanga)\b/,"Um antepassado do xadrez surgiu na Índia antiga, chamado Chaturanga. O jogo viajou por muitos reinos até chegar ao xadrez moderno.","Onde surgiu o Chaturanga?",["Índia","Brasil"],0],
+["empate",/\b(empate|afogamento|afogado)\b/,"Se o jogador da vez não tem jogada legal e seu rei não está em xeque, é empate por afogamento. Existem outras formas de empate.","Afogamento é vitória?",["Sim","Não"],1],
+["vez",/\b(vez|brancas|pretas|primeiro|quem comeca)\b/,"As brancas fazem a primeira jogada. Depois, cada lado joga uma vez.","Quem começa?",["Brancas","Pretas"],0]];
+function stop(){if(utterance&&window.speechSynthesis)speechSynthesis.cancel();utterance=null;box.classList.remove("speaking")}
+function speak(t){stop();if(!voice||!SOM||!window.speechSynthesis||box.hidden)return;const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}]/gu,""));u.lang="pt-BR";const voices=speechSynthesis.getVoices().filter(v=>/^pt[-_]BR$/i.test(v.lang));u.voice=voices.find(v=>/natural|neural|online/i.test(v.name))||voices[0]||null;u.rate=.94;u.pitch=1.06;utterance=u;u.onstart=()=>box.classList.add("speaking");u.onend=u.onerror=()=>{if(utterance===u){utterance=null;box.classList.remove("speaking")}};speechSynthesis.speak(u)}
+function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d}
+function buttons(items){chips.replaceChildren();items.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;chips.appendChild(b)})}
+function menu(){buttons([["🐴 Peças",()=>ask("Como o cavalo anda?")],["👑 Xeque-mate",()=>ask("O que é xeque-mate?")],["🏰 Aberturas",()=>ask("Como começar?")],["⭐ Desafio",()=>quiz(lessons.find(x=>x[0]===topic)||lessons[0])],["📚 Escolinha",()=>{close();location.hash="escola"}]])}
+function reply(t){add(t,"b");speak(t)}
+function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i)]))}
+function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;reply("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!");menu()}else{reply("Quase! "+l[2]+" Vamos tentar outra vez?");buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
+function ask(raw){const q=normalize(raw);if(!q)return;inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos falar de xadrez!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}add(raw,"u");if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}challenge=null;let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(!l&&/^(como|por que|explique|mais|nao entendi)/.test(q))l=lessons.find(x=>x[0]===topic);if(l){topic=l[0];reply(l[2]);buttons([["⭐ Quero um desafio",()=>quiz(l)],["🔊 Repetir explicação",()=>speak(l[2])],["🎲 Outro assunto",menu]])}else{reply(/^(oi|ola|bom dia|boa tarde|obrigado)/.test(q)?"Olá, pequeno campeão! Vamos descobrir os segredos do xadrez?":"Ainda não conheço essa pergunta. Posso ensinar movimentos, regras, aberturas e história do xadrez. Escolha uma aventura!");menu()}}
+function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false")}
+fab.onclick=()=>{if(!box.hidden){close();return}box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length){add("Olá, pequeno campeão! Sou o Peão Valente. O que vamos aprender hoje?","b");menu()}$("tutor-close").focus()};
+$("tutor-close").onclick=close;$("tutor-stop").onclick=stop;$("tutor-voice").onclick=()=>{voice=!voice;$("tutor-voice").textContent=voice?"🔊 Voz ligada":"🔇 Voz desligada";if(!voice)stop();else speak("Vamos aprender xadrez juntos!")};$("tutor-reset").onclick=()=>{stop();topic="";challenge=null;log.replaceChildren();add("Nova aventura! Escolha o que deseja aprender.","b");menu()};$("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value)};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){close();fab.focus()}});
 })();
 
 (function(){
