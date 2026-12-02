@@ -108,3 +108,6 @@ Tutor local baseado em regras e 16 tópicos, perguntas digitadas, desafios, voz 
 
 ### Revisão v8 — áudio e atualização
 Removidos controles de narração sintética e desativada a síntese de voz em toda a página. Música instrumental preservada. Tutor local textual permanece. Cache v8 e atualização explícita do service worker; falha de um recurso opcional não impede instalação. Vozes individuais gravadas ficam para etapa futura. Publicação e testes no navegador ainda precisam ser confirmados.
+
+### v9 — revisão do tutor e atividades
+Voz opcional apenas no tutor local, sem Claude em execução; demais personagens silenciosos, música instrumental mantida. Menu de seis peças, prevenção de repetição da missão concluída, ajustes visuais e cache alinhado v9. Sem IA generativa externa; teste em navegador pendente.
