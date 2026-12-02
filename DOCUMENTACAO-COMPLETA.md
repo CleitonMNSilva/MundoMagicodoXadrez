@@ -120,3 +120,6 @@ Painel responsivo de progresso local, contadores de aulas, missões e desafios, 
 
 ### v12 — Celebração de conquistas
 Novas medalhas de missão e novos desafios diários exibem comemoração de 4,6 segundos com confetes, fogos virtuais, medalha animada e nome da conquista. Som sintetizado original somente quando a música está ligada; opção Continuar e Escape; respeita preferência por movimento reduzido. Progresso local preservado. Teste em navegador pendente.
+
+### v13 — Celebrações de aprendizagem
+Efeitos diferenciados para respostas do quiz, aulas, missões, desafio diário, vitórias, mate, níveis por progresso, conclusão da escolinha e certificado. Mensagens de incentivo em derrotas e empates. Fila de celebrações evita sobreposição. Vozes dos personagens permanecem desativadas. Teste funcional no navegador pendente.
