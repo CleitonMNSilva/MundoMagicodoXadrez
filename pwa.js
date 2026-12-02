@@ -25,8 +25,8 @@
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' })
-        .catch((error) => console.warn('Não foi possível ativar o modo offline:', error));
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .then(registration => registration.update()).catch((error) => console.warn('Não foi possível ativar o modo offline:', error));
     });
   }
 })();
