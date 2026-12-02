@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#jogar">Jogar</a><a href="#museu">Museu</a><a href="#adultos">Pais e professores</a><a href="#historia">História</a><a href="#reino">Reino</a><a href="#musica">Canção</a><a href="#pecas">Peças</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
+<nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#museu">Museu</a><a href="#musica">Música</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
 
 <header class="hero">
 
@@ -34,20 +34,6 @@
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
 </header>
 
-<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><button class="btn s" id="aula-voz">🔊 Ouvir aula</button><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
-<section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
-<section id="jogar">
-<h2>♟ Jogue xadrez</h2>
-<p class="sub">Escolha um amigo para jogar com você. Você joga com as peças brancas e começa!</p>
-<div class="opp" id="opp"></div><p class="sub"><button class="btn s" id="dois">👥 Dois jogadores no mesmo aparelho</button></p>
-<div class="play">
-<div class="pwrap"><div class="clk" id="clkB" style="visibility:hidden">⚫</div><div id="pg" class="bd" aria-label="Tabuleiro para jogar"></div><div class="clk" id="clkW" style="visibility:hidden">⚪</div>
-<div id="pend" hidden><img id="pimg" alt=""><h3 id="ptxt"></h3><button class="btn" id="pagain">Jogar de novo</button></div></div>
-<div class="pside"><div class="bub"><img id="pav" alt=""><div id="psay" aria-live="polite"></div></div>
-<label>⏱ Tempo: <select id="ptime"><option value="0">Sem tempo</option><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
-<div class="pbt"><button class="btn s" id="pnew">🔄 Novo jogo</button> <button class="btn s" id="phint">💡 Dica</button> <button class="btn s" id="pundo">↩ Voltar jogada</button></div>
-<p class="note">Toque numa peça sua e depois na casa para onde quer ir. Se o peão chegar ao outro lado, ele vira rainha!</p></div>
-</div></section>
 <section id="historia">
 <h2>📜 A história do xadrez: uma viagem no tempo</h2>
 <p class="sub">Embarque com os personagens do reino numa aventura de mais de mil anos!</p>
@@ -69,44 +55,6 @@
 <p style="text-align:center;margin-top:20px"><a class="btn" href="#jogar">Jogar agora!</a></p>
 </section>
 
-<section id="reino" style="padding-top:0">
-<h2>📖 O reino bagunçado</h2>
-<p class="sub">Uma historinha do Xadrez Encantado.</p>
-<div class="hq">
-<article class="q" data-c="rei" style="--bg:linear-gradient(#d8c3a5,#8c6b4a)"><span class="n">1</span><div class="leg">O salão do trono</div><div class="dec" aria-hidden="true">🏰🌀</div><img class="qi" data-c="rei" alt=""><div class="bal">Que bagunça! As torres tombam, os cavalos pulam e os peões rolam!</div></article>
-<article class="q" data-c="rainha" style="--bg:linear-gradient(#b497ff,#6c4bff)"><span class="n">2</span><div class="leg">A ideia da rainha</div><div class="dec" aria-hidden="true">💡✨</div><img class="qi" data-c="rainha" alt=""><div class="bal">Tenho uma ideia! Cada um tem um talento. Vamos juntar todos!</div></article>
-<article class="q" data-c="peao" style="--bg:linear-gradient(#ffe680,#ffb347)"><span class="n">3</span><div class="leg">Nasceu o xadrez!</div><div class="dec" aria-hidden="true">🎉♟️</div><img class="qi" data-c="peao" alt=""><div class="bal">Cada peça achou seu lugar e seu jeito de andar. Agora é só brincar!</div></article>
-</div>
-</section>
-<section id="musica" class="song-section" aria-labelledby="titulo-musica">
-  <h2 id="titulo-musica">🎵 A canção do reino mágico</h2>
-  <p class="sub">Trilha instrumental original com letra para cantar junto. As gravações com cantores estão em preparação.</p>
-  <div class="song-card">
-    <div class="song-note" aria-hidden="true">🎶 ♟️ 🎶</div>
-    <div class="song-actions">
-      <button class="btn" id="tocar-musica" type="button" aria-pressed="false" aria-controls="audio-tema">▶ Ouvir a música</button>
-      <label class="song-volume" for="volume-musica">🔉 Volume
-        <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.7">
-      </label>
-    </div>
-    <audio id="audio-tema" preload="auto" autoplay loop>
-      <source src="./musica-mundo-magico.mp3" type="audio/mpeg">
-      Seu navegador não conseguiu carregar o áudio. Confira se o arquivo musica-mundo-magico.mp3 está na raiz do site.
-    </audio>
-    <p id="estado-musica" class="song-status" role="status" aria-live="polite">Carregando a canção... Toque em “Ouvir a música” para começar.</p>
-    <details class="song-lyrics" open>
-      <summary>🎤 Letra para acompanhar a música</summary>
-      <div class="lyrics-text" id="letra-sincronizada">
-        <p><strong>Verso 1</strong><br><span class="lyric-line" data-time="0">No reino encantado, vamos brincar,</span><br><span class="lyric-line" data-time="4">No tabuleiro, aprender e pensar.</span><br><span class="lyric-line" data-time="8">Rei dá um passo, a torre vai reto,</span><br><span class="lyric-line" data-time="12">Cavalo pula — que jeito esperto!</span></p>
-        <p><strong>Refrão</strong><br><span class="lyric-line" data-time="16">Xadrez, xadrez, vem jogar!</span><br><span class="lyric-line" data-time="20">Pensa com carinho antes de mexer.</span><br><span class="lyric-line" data-time="24">Peão vai em frente, rainha faz magia,</span><br><span class="lyric-line" data-time="28">Juntos no tabuleiro, que alegria!</span></p>
-        <p><strong>Ponte</strong><br><span class="lyric-line" data-time="32">Bispo passeia na diagonal,</span><br><span class="lyric-line" data-time="36">Cuide do rei, isso é essencial.</span><br><span class="lyric-line" data-time="40">Ganha ou aprende, tudo bem,</span><br><span class="lyric-line" data-time="44">No reino do xadrez cabe todo mundo também!</span></p>
-        <p><strong>Refrão final</strong><br><span class="lyric-line" data-time="49">Xadrez, xadrez, vem jogar!</span><br><span class="lyric-line" data-time="52">Juntos no tabuleiro, que alegria!</span></p>
-      </div>
-    </details>
-    <p class="song-credit">🎼 Canção instrumental original criada para o Mundo Mágico do Xadrez. Letra para cantar junto. Idealização: Cleiton M N Silva · Apoio musical com ChatGPT (OpenAI).</p>
-  </div>
-</section>
-
 <section id="pecas" style="padding-top:0">
 <h2>♟️ Conheça as peças</h2>
 <p class="sub">No reino do xadrez, o Rei Sábio e a Rainha Estrela chamaram todo mundo. Cada peça tem seu jeitinho de andar!</p>
@@ -119,6 +67,33 @@
 <div class="card"><img class="pc" data-c="peao" alt="Peão"><h3>Peão Valente</h3><p>Anda para frente, devagarinho. Se chegar ao outro lado, vira rainha! 👸</p></div>
 </div>
 <div class="card" style="margin-top:20px"><h3>⭐ 3 regras de ouro</h3><ul><li>Comece pelo <b>centro</b> do tabuleiro.</li><li>Leve cavalos e bispos para passear.</li><li>Antes de mexer, olhe: <b>minha peça está segura?</b></li></ul></div>
+</section>
+
+<section id="jogar">
+<h2>♟ Jogue xadrez</h2>
+<p class="sub">Escolha um amigo do reino ou jogue com outra pessoa no mesmo aparelho. As brancas começam!</p>
+<div class="opp" id="opp"></div><p class="sub"><button class="btn s" id="dois">👥 Dois jogadores no mesmo aparelho</button></p>
+<div class="play">
+<div class="pwrap"><div class="clk" id="clkB" style="visibility:hidden">⚫</div><div id="pg" class="bd" aria-label="Tabuleiro para jogar"></div><div class="clk" id="clkW" style="visibility:hidden">⚪</div>
+<div id="pend" hidden><img id="pimg" alt=""><h3 id="ptxt"></h3><button class="btn" id="pagain">Jogar de novo</button></div></div>
+<div class="pside"><div class="bub"><img id="pav" alt=""><div id="psay" aria-live="polite"></div></div>
+<label>⏱ Tempo: <select id="ptime"><option value="0">Sem tempo</option><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
+<div class="pbt"><button class="btn s" id="pnew">🔄 Novo jogo</button> <button class="btn s" id="phint">💡 Dica</button> <button class="btn s" id="pundo">↩ Voltar jogada</button></div>
+<p class="note">Toque numa peça sua e depois na casa para onde quer ir. Se o peão chegar ao outro lado, ele vira rainha!</p></div>
+</div></section>
+
+<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><button class="btn s" id="aula-voz">🔊 Ouvir aula</button><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
+
+<section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
+
+<section id="reino" style="padding-top:0">
+<h2>📖 O reino bagunçado</h2>
+<p class="sub">Uma historinha do Xadrez Encantado.</p>
+<div class="hq">
+<article class="q" data-c="rei" style="--bg:linear-gradient(#d8c3a5,#8c6b4a)"><span class="n">1</span><div class="leg">O salão do trono</div><div class="dec" aria-hidden="true">🏰🌀</div><img class="qi" data-c="rei" alt=""><div class="bal">Que bagunça! As torres tombam, os cavalos pulam e os peões rolam!</div></article>
+<article class="q" data-c="rainha" style="--bg:linear-gradient(#b497ff,#6c4bff)"><span class="n">2</span><div class="leg">A ideia da rainha</div><div class="dec" aria-hidden="true">💡✨</div><img class="qi" data-c="rainha" alt=""><div class="bal">Tenho uma ideia! Cada um tem um talento. Vamos juntar todos!</div></article>
+<article class="q" data-c="peao" style="--bg:linear-gradient(#ffe680,#ffb347)"><span class="n">3</span><div class="leg">Nasceu o xadrez!</div><div class="dec" aria-hidden="true">🎉♟️</div><img class="qi" data-c="peao" alt=""><div class="bal">Cada peça achou seu lugar e seu jeito de andar. Agora é só brincar!</div></article>
+</div>
 </section>
 
 <section id="historias" style="padding-top:0">
@@ -141,9 +116,31 @@
 <div class="card" style="max-width:640px;margin:auto"><h3 id="qq"></h3><div id="qo"></div><div style="text-align:center;margin-top:10px"><button class="btn s" id="qn" hidden>Próxima ➡</button></div></div>
 </section>
 
-
 <section id="museu"><h2>🏛️ Museu histórico</h2><div class="grid"><article class="card"><h3>🐘 Chaturanga</h3><p>Na Índia antiga, peças representavam tropas, cavalos, elefantes e carros de guerra.</p></article><article class="card"><h3>🏺 Shatranj</h3><p>Na Pérsia e no mundo islâmico, o jogo se espalhou e ganhou estudos e problemas.</p></article><article class="card"><h3>👑 Europa medieval</h3><p>No fim do século XV, a dama e o bispo ganharam movimentos mais poderosos.</p></article><article class="card"><h3>🏆 Campeões</h3><p>Wilhelm Steinitz foi campeão mundial em 1886. Vera Menchik tornou-se campeã mundial feminina em 1927.</p></article><article class="card"><h3>🇧🇷 Brasil</h3><p>Henrique Mecking, conhecido como Mequinho, tornou-se grande mestre em 1972.</p></article><article class="card"><h3>💻 Era digital</h3><p>Em 1997, Deep Blue venceu um confronto contra Garry Kasparov.</p></article></div><p><a class="btn s" href="#historia">Voltar à história completa</a></p></section>
+
+<section id="musica" class="song-section" aria-labelledby="titulo-musica">
+  <h2 id="titulo-musica">🎵 Música de fundo</h2>
+  <p class="sub">Trilha instrumental original do reino mágico.</p>
+  <div class="song-card">
+    <div class="song-note" aria-hidden="true">🎶 ♟️ 🎶</div>
+    <div class="song-actions">
+      <button class="btn" id="tocar-musica" type="button" aria-pressed="false" aria-controls="audio-tema">▶ Ouvir a música</button>
+      <label class="song-volume" for="volume-musica">🔉 Volume
+        <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.7">
+      </label>
+    </div>
+    <audio id="audio-tema" preload="auto" autoplay loop>
+      <source src="./musica-mundo-magico.mp3" type="audio/mpeg">
+      Seu navegador não conseguiu carregar o áudio. Confira se o arquivo musica-mundo-magico.mp3 está na raiz do site.
+    </audio>
+    <p id="estado-musica" class="song-status" role="status" aria-live="polite">Carregando a canção... Toque em “Ouvir a música” para começar.</p>
+    
+    <p class="song-credit">🎼 Canção instrumental original criada para o Mundo Mágico do Xadrez. Idealização: Cleiton M N Silva · Apoio musical com ChatGPT (OpenAI).</p>
+  </div>
+</section>
+
 <section id="adultos"><h2>👨‍👩‍👧 Pais e professores</h2><div class="card"><h3>Plano de aula</h3><p>Reserve 15 minutos: leia uma história, pratique uma peça e converse sobre respeito ao adversário. Repita as atividades sem pressão.</p><p id="relatorio"></p><button class="btn s" id="limpar-progresso">Apagar progresso deste aparelho</button><h3>Certificado educativo</h3><p>Conclua as nove aulas e as seis missões para liberar o certificado. Não é uma titulação oficial.</p><div id="certificado" hidden><h2>🏆 Certificado de Pequeno Enxadrista</h2><p>Parabéns pela conclusão da jornada introdutória do Mundo Mágico do Xadrez!</p><p>Nome: __________________________________</p><p>Idealizador: Cleiton M N Silva</p><button class="btn s" id="imprimir">Imprimir certificado</button></div></div></section>
+
 <section id="privacidade" style="padding-top:0">
 <h2>🔒 Privacidade e segurança</h2>
 <p class="sub">Um recado para mães, pais e responsáveis.</p>
@@ -154,6 +151,23 @@
 <div class="card"><div class="e">👨‍👩‍👧</div><h3>Fique por perto</h3><p>Acompanhe a criança enquanto ela usa a página. Dúvidas ou problemas? Fale com o responsável pelo projeto, indicado no final da página. Este é um projeto acadêmico.</p></div>
 </div>
 </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <aside id="equipe" class="eq">
 <b>🤝 Créditos e equipe do projeto:</b>
 <span>💡 Idealização, direção e validação do projeto: Cleiton M N Silva</span>
