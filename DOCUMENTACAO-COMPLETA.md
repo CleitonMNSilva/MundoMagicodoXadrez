@@ -141,3 +141,6 @@ Memória local da aula, missão selecionada e etapa das historinhas; relógio da
 
 ### v19 — Avanço automático pedagógico
 Academia, missões regulares, quiz geral, laboratório do trigo e desafios do tutor avançam após acerto; erros permitem nova tentativa na mesma pergunta. Aulas e missões usam proteção contra temporizadores antigos e cliques repetidos. Quiz geral salva perguntas e pontuação localmente. Desafio diário termina sem avançar para outro. Testes no navegador pendentes.
+
+### v20 — Academia: avanço síncrono
+A resposta correta muda imediatamente a aba ativa e a pergunta antes da celebração, sem depender de temporizador. Ao abrir, recupera aula pendente se a salva já estiver concluída. Teste de navegador pendente.
