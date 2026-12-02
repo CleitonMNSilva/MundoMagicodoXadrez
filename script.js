@@ -202,7 +202,7 @@ start();
   audio.volume=Number(volumeControl.value);
   function update(){const playing=!audio.paused;playButton.textContent=playing?"⏸ Pausar música":"▶ Ouvir a música";
     playButton.setAttribute("aria-pressed",String(playing));if(heroButton)heroButton.textContent=playing?"🎵 Pausar música":"🎵 Ligar música";
-    status.textContent=playing?"A música está tocando de fundo. A letra acompanha a faixa.":audio.currentTime>0?"Música pausada. Toque para continuar.":"Se o navegador bloquear autoplay, toque em “Ligar música”.";}
+    status.textContent=playing?"A música instrumental está tocando de fundo.":audio.currentTime>0?"Música pausada. Toque para continuar.":"Se o navegador bloquear autoplay, toque em “Ligar música”.";}
   async function start(){try{await audio.play();update();return true;}catch(e){status.textContent="O navegador bloqueou a música automática. Toque em “Ligar música” para ouvir.";update();return false;}}
   async function toggle(){if(audio.paused)await start();else{audio.pause();update();}}
   playButton.addEventListener("click",toggle);if(heroButton)heroButton.addEventListener("click",toggle);
