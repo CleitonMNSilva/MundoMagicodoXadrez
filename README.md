@@ -69,3 +69,6 @@ A página tenta iniciar o instrumental ao abrir e mantém a reprodução ao nave
 
 ## Ajuste de organização — 02/12/2026
 Ordem da página: apresentação, história, peças e movimentos, jogo, escolinha, aventura e demais atividades. Letra retirada da interface pública e preservada em LETRA-E-MUSICA-ORIGINAL.md; controles de música instrumental mantidos em seção compacta posterior. Menu reorganizado. Cache v5.
+
+## Versão 3.0 — 02/12/2026
+Removidos museu duplicado, bloco de créditos intermediário, faixa promocional de privacidade e seção musical; controle musical único no cabeçalho, créditos no rodapé. Tabuleiros com peças ampliadas, temas e layout responsivo; indicador de turno e peças ausentes; academia com guias, progresso e fases; aventura com guias e movimento animado; nove novas sequências de abertura, reprodução automática e narração sob demanda. Cache v6. Validação em navegador ainda necessária. Música cantada e lojas permanecem pendentes.
