@@ -147,3 +147,6 @@ A resposta correta muda imediatamente a aba ativa e a pergunta antes da celebra�
 
 ### v21 — Efeitos sonoros independentes
 Fogos festivos sintetizados e fanfarra de acerto via Web Audio, contexto reutilizado e ativado por interação, controle independente da música com preferência local. Teste auditivo no navegador pendente.
+
+### v22 — Variedade de desafios e sons
+Banco procedural de questões de coordenadas, movimentos, captura, promoção e perguntas conceituais; academia e quiz geral usam histórico local de acertos. 50 variantes sintetizadas de celebração com baralho persistente. Não equivale a mil questões autorais revisadas; tutor, missões e trigo ainda não usam banco geral. Testes pendentes.
