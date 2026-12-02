@@ -296,3 +296,16 @@ function rewardProgress(before,name,type){
  if(type==="lesson"&&a===9)celebrateVictory("Escolinha concluída!","school");
  if(before<15&&a===9&&m===6)celebrateVictory("Certificado desbloqueado!","certificate");
 }
+
+/* v16 — laboratório da lenda do trigo */
+(function initWheatLab(){
+ const root=document.getElementById("wheat-lab");if(!root)return;
+ const el=id=>document.getElementById("wheat-"+id),fmt=n=>n.toLocaleString("pt-BR");
+ let pos=1,qi=0,answered=false;
+ const cells=Array.from({length:64},(_,i)=>{const b=document.createElement("button");b.type="button";b.textContent=i+1;b.setAttribute("aria-label","Casa "+(i+1));b.className=((Math.floor(i/8)+i%8)%2?"dark":"light");b.onclick=()=>render(i+1);el("board").append(b);return b});
+ function render(n){pos=Math.max(1,Math.min(64,n));const count=2n**BigInt(pos-1);cells.forEach((b,i)=>{b.classList.toggle("chosen",i===pos-1);b.classList.toggle("visited",i<pos-1);b.setAttribute("aria-pressed",String(i===pos-1))});el("position").textContent="Casa "+pos+" de 64";el("count").textContent=fmt(count);el("total").textContent=fmt(count*2n-1n);el("grains").textContent="🌾".repeat(Number(count>16n?16n:count))+(count>16n?" + muito mais!":"");el("story").textContent=pos===1?"O sábio pediu apenas um grão. Parece pouco, não é?":pos===64?"Uau! O rei descobriu que a recompensa era gigantesca!":pos<6?"Agora temos o dobro da casa anterior!": "A cada casa, a quantidade dobra. Veja como cresce!";el("prev").disabled=pos===1;el("next").disabled=pos===64}
+ el("prev").onclick=()=>render(pos-1);el("next").onclick=()=>render(pos+1);el("end").onclick=()=>render(64);el("reset").onclick=()=>render(1);
+ const questions=[["Quantos grãos existem na quinta casa?",["8","16","32"],1,"1, 2, 4, 8, 16!"],["Se uma casa tem 8 grãos, quantos terá a próxima?",["9","12","16"],2,"Dobrar é somar 8 + 8."],["Onde surgiu o Chaturanga?",["Índia","Brasil","Itália"],0,"O Chaturanga surgiu na Índia."],["Qual peça ganhou movimentos mais poderosos no fim do século XV?",["Peão","Dama","Cavalo"],1,"A dama ganhou grande alcance. O bispo também mudou."]];
+ function quiz(){answered=false;const q=questions[qi];el("question").textContent=(qi+1)+"/"+questions.length+" — "+q[0];el("options").replaceChildren();el("feedback").textContent="";el("quiz-next").hidden=true;q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=v;b.onclick=()=>{if(answered)return;if(i!==q[2]){el("feedback").textContent="Quase! Tente outra vez.";return}answered=true;el("feedback").textContent="Muito bem! "+q[3];el("quiz-next").hidden=false;el("quiz-next").textContent=qi===questions.length-1?"Jogar novamente":"Próximo desafio →";if(typeof celebrateVictory==="function")celebrateVictory(qi===questions.length-1?"Desafio do trigo concluído!":"Resposta correta!",qi===questions.length-1?"trophy":"star")};el("options").append(b)})}
+ el("quiz-next").onclick=()=>{qi=(qi+1)%questions.length;quiz()};render(1);quiz();
+})();
