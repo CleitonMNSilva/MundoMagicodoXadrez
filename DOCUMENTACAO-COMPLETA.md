@@ -117,3 +117,6 @@ Doze desenhos vetoriais originais de peças, estilo Staunton, verde e creme como
 
 ### v11 — Central pedagógica
 Painel responsivo de progresso local, contadores de aulas, missões e desafios, roteiros de família e sala de aula, estado do certificado e gerenciamento de dados recolhido. Sem cadastro, sincronização ou relatório individual de turma. Testes no navegador pendentes.
+
+### v12 — Celebração de conquistas
+Novas medalhas de missão e novos desafios diários exibem comemoração de 4,6 segundos com confetes, fogos virtuais, medalha animada e nome da conquista. Som sintetizado original somente quando a música está ligada; opção Continuar e Escape; respeita preferência por movimento reduzido. Progresso local preservado. Teste em navegador pendente.
