@@ -1,9 +1,9 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v10';
+const CACHE_NAME = 'mundo-magico-xadrez-v11';
 const APP_FILES = [
   "./",
   "./index.html",
-  "./style.css?v=9",
-  "./script.js?v=9",
+  "./style.css?v=11",
+  "./script.js?v=11",
   "./pwa.js?v=8",
   "./manifest.webmanifest",
   "./icon-192.png",
