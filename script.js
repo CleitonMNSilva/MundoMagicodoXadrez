@@ -224,14 +224,15 @@ function render(){ $("lesson-progress").value=progress.a.length; $("progresso").
 function button(parent,label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;parent.appendChild(b);return b}
 let lesson=0,mission=0,daily=false,solved=false;
 let lessonEpoch=0;
-function showLesson(i){const epoch=++lessonEpoch;let locked=false;lesson=i;remember("lesson",i);$("lesson-guide").src=IMG[["rei","torre","cavalo","peao","rei","rainha","bispo","cavalo","rainha"][i]];Array.from($("niveis").children).forEach((b,j)=>b.classList.toggle("on",i===j));const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{if(locked)return;const ok=j===a[4];$("aula-retorno").textContent=ok?"Parabéns! Aula concluída.":"Quase! Tente novamente!";if(!ok)return;locked=true;Array.from($("aula-opcoes").children).forEach(b=>b.disabled=true);if(ok&&!progress.a.includes(i)){const before=progress.a.length+progress.m.length;progress.a.push(i);save();rewardProgress(before,a[0],"lesson")}else if(ok)celebrateVictory("Resposta correta!","star");const next=i+1<lessons.length?i+1:lessons.findIndex((_,k)=>!progress.a.includes(k));if(next>=0){remember("lesson",next);setTimeout(()=>{if(epoch===lessonEpoch)showLesson(next)},1000)}else $("aula-retorno").textContent="Parabéns! Academia concluída!"}).className="opt"})}
+function initialLesson(){const i=bounded(resumeData.lesson,lessons.length-1);return progress.a.includes(i)&&progress.a.length<lessons.length?lessons.findIndex((_,k)=>!progress.a.includes(k)):i}
+function showLesson(i){++lessonEpoch;let locked=false;lesson=i;remember("lesson",i);$("lesson-guide").src=IMG[["rei","torre","cavalo","peao","rei","rainha","bispo","cavalo","rainha"][i]];Array.from($("niveis").children).forEach((b,j)=>{b.classList.toggle("on",i===j);b.setAttribute("aria-current",i===j?"step":"false")});const a=lessons[i];$("aula-titulo").textContent=a[0];$("aula-texto").textContent=a[1];$("aula-pergunta").textContent=a[2];$("aula-retorno").textContent="";$("aula-opcoes").replaceChildren();a[3].forEach((o,j)=>{button($("aula-opcoes"),o,()=>{if(locked)return;if(j!==a[4]){$("aula-retorno").textContent="Quase! Tente novamente!";return}locked=true;const before=progress.a.length+progress.m.length;const fresh=!progress.a.includes(i);if(fresh)progress.a.push(i);const next=i+1<lessons.length?i+1:lessons.findIndex((_,k)=>!progress.a.includes(k));if(next>=0){showLesson(next);$("aula-retorno").textContent="Muito bem! Próxima aula."}else{$("aula-retorno").textContent="Parabéns! Academia concluída!";Array.from($("aula-opcoes").children).forEach(b=>b.disabled=true)}if(fresh){save();rewardProgress(before,a[0],"lesson")}else celebrateVictory("Resposta correta!","star")}).className="opt"})}
 lessons.forEach((a,i)=>button($("niveis"),(i+1)+". "+a[0],()=>showLesson(i)));
 
 
 
 
 
-showLesson(bounded(resumeData.lesson,lessons.length-1));render();
+showLesson(initialLesson());render();
 const day=()=>new Date().toLocaleDateString("sv-SE");
 let missionEpoch=0;
 const board=Board($("treino-board"),i=>{if(solved)return;const m=missions[mission];if(i===sqi(m[3])){solved=true;const a=Array(64).fill("");a[i]=m[1];board.move(sqi(m[2]),i);board.sync(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";const before=progress.a.length+progress.m.length;const fresh=!progress.m.includes(mission), freshDay=daily&&!progress.days.includes(day());if(fresh)progress.m.push(mission);if(freshDay)progress.days.push(day());save();if(fresh||freshDay){rewardProgress(before,fresh?m[0]:"Desafio diário",fresh?"medal":"daily");if(fresh&&freshDay)celebrateVictory("Desafio diário","daily")}else $("treino-retorno").textContent="Muito bem! Missão concluída novamente!";if(!daily){const epoch=missionEpoch,next=mission+1<missions.length?mission+1:missions.findIndex((_,k)=>!progress.m.includes(k));if(next>=0){remember("mission",{i:next,d:false,date:day()});setTimeout(()=>{if(epoch===missionEpoch)showMission(next)},1000)}else $("treino-retorno").textContent="Parabéns! Todas as missões concluídas!"}}else $("treino-retorno").textContent="Tente outra casa!"});
@@ -240,7 +241,7 @@ missions.forEach((m,i)=>button($("missoes"),m[0],()=>showMission(i)));
 $("treino-dica").onclick=()=>board.mark({hint:[sqi(missions[mission][3])]});
 $("diario").onclick=()=>showMission(Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000)%missions.length,true);
 $("limpar-progresso").onclick=()=>{if(confirm("Apagar todas as conquistas deste aparelho?")){progress={a:[],m:[],days:[]};save()}};
-$("imprimir").onclick=()=>window.print();showLesson(bounded(resumeData.lesson,lessons.length-1));showMission(bounded(resumeData.mission?.i,missions.length-1),!!resumeData.mission?.d&&resumeData.mission?.date===day());render();
+$("imprimir").onclick=()=>window.print();showLesson(initialLesson());showMission(bounded(resumeData.mission?.i,missions.length-1),!!resumeData.mission?.d&&resumeData.mission?.date===day());render();
 })();
 
 /* Celebração de conquistas v12 */
