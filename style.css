@@ -154,3 +154,6 @@ img{max-width:100%}
 .lyric-line{border-radius:7px;padding:2px 4px;transition:background-color .15s,color .15s}.lyric-line.active{background:var(--y);color:#3b2e00;font-weight:900}
 .song-credit{font-size:13px;color:var(--mut);margin:16px auto 0;max-width:620px}
 @media(max-width:560px){.song-actions{flex-direction:column;gap:12px}.song-actions .btn{width:100%;max-width:300px;min-height:48px}.song-volume input{width:160px}.lyrics-text{font-size:16px}}
+
+/* Jornada educativa */
+#escola .card,#aventura .card,#adultos .card{max-width:760px;margin:16px auto}#treino-board{margin:16px auto}#treino-board div{cursor:pointer}#aula-pergunta{margin-top:18px}#historia .bal .btn{display:block;margin-top:8px;font-size:14px}#historia .q{padding-top:145px}#certificado{border:4px double #b28a30;padding:24px;text-align:center;margin-top:20px}#certificado[hidden]{display:none}@media print{body *{visibility:hidden}#certificado:not([hidden]),#certificado:not([hidden]) *{visibility:visible}#certificado:not([hidden]){position:absolute;inset:0;background:white;color:black}#imprimir{display:none}}
