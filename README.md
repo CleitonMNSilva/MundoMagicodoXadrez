@@ -102,3 +102,6 @@ Peão Valente como favicon e imagem do manifesto PWA, reutilizando personagem-pe
 
 ### v16 — Laboratório do trigo
 Lenda com tabuleiro de 64 casas, cálculo exato via BigInt, total acumulado, navegação e quatro perguntas interativas com feedback e celebrações existentes. Sem novas vozes. Teste no navegador pendente.
+
+### v17 — Central pedagógica funcional
+Referência funcional: ChessKid, relatórios e planejador de aulas. Painel local com progresso, recomendação, exportação TXT e planos de 15/30 minutos com checklist persistente. Sem contas, turmas remotas ou dados pessoais. Teste de navegador pendente.
