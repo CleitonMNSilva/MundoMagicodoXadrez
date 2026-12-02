@@ -230,7 +230,7 @@ lessons.forEach((a,i)=>button($("niveis"),(i+1)+". "+a[0],()=>showLesson(i)));
 
 showLesson(0);render();
 const day=()=>new Date().toLocaleDateString("sv-SE");
-const board=Board($("treino-board"),i=>{if(solved)return;const m=missions[mission];if(i===sqi(m[3])){solved=true;const a=Array(64).fill("");a[i]=m[1];board.move(sqi(m[2]),i);board.sync(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";if(!progress.m.includes(mission))progress.m.push(mission);if(daily&&!progress.days.includes(day()))progress.days.push(day());save()}else $("treino-retorno").textContent="Tente outra casa!"});
+const board=Board($("treino-board"),i=>{if(solved)return;const m=missions[mission];if(i===sqi(m[3])){solved=true;const a=Array(64).fill("");a[i]=m[1];board.move(sqi(m[2]),i);board.sync(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";const fresh=!progress.m.includes(mission), freshDay=daily&&!progress.days.includes(day());if(fresh)progress.m.push(mission);if(freshDay)progress.days.push(day());save();if(fresh||freshDay)celebrateVictory(fresh?m[0]:"Desafio diário");else $("treino-retorno").textContent="Muito bem! Missão concluída novamente!"}else $("treino-retorno").textContent="Tente outra casa!"});
 function showMission(i,d=false){mission=i;solved=false;$("mission-guide").src=IMG[["peao","torre","bispo","cavalo","rainha","rei"][i]];Array.from($("missoes").children).forEach((b,j)=>b.classList.toggle("on",i===j));daily=d;const m=missions[i];$("missao-titulo").textContent=(d?"Desafio diário: ":"")+m[0];$("missao-texto").textContent=m[4];$("treino-retorno").textContent="";const a=Array(64).fill("");a[sqi(m[2])]=m[1];board.set(a);board.mark({sel:sqi(m[2])})}
 missions.forEach((m,i)=>button($("missoes"),m[0],()=>showMission(i)));
 $("treino-dica").onclick=()=>board.mark({hint:[sqi(missions[mission][3])]});
@@ -238,3 +238,33 @@ $("diario").onclick=()=>showMission(Math.floor(Date.UTC(new Date().getFullYear()
 $("limpar-progresso").onclick=()=>{if(confirm("Apagar todas as conquistas deste aparelho?")){progress={a:[],m:[],days:[]};save()}};
 $("imprimir").onclick=()=>window.print();showLesson(0);showMission(0);render();
 })();
+
+/* Celebração de conquistas v12 */
+function celebrateVictory(name){
+ document.getElementById("victory-overlay")?.remove();
+ const overlay=document.createElement("div");overlay.id="victory-overlay";overlay.className="victory-overlay";overlay.setAttribute("role","status");
+ const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");overlay.append(canvas);
+ const panel=document.createElement("div");panel.className="victory-panel";
+ const medal=document.createElement("div");medal.className="victory-medal";medal.textContent="🏅";medal.setAttribute("aria-hidden","true");
+ const title=document.createElement("strong");title.textContent="Parabéns, campeão!";
+ const label=document.createElement("p");label.textContent=name;
+ const close=document.createElement("button");close.className="btn";close.textContent="Continuar";
+ panel.append(medal,title,label,close);overlay.append(panel);document.body.append(overlay);
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let frame=0,timer=0,finished=false,ctx=canvas.getContext("2d");
+ function finish(){if(finished)return;finished=true;cancelAnimationFrame(frame);clearTimeout(timer);document.removeEventListener("keydown",key);overlay.remove()}
+ function key(e){if(e.key==="Escape")finish()}
+ close.onclick=finish;document.addEventListener("keydown",key);timer=setTimeout(finish,4600);
+ if(!reduced&&ctx){
+ const w=canvas.width=Math.min(innerWidth,1600),h=canvas.height=Math.min(innerHeight,1200);
+ const colors=["#ffd34e","#ff64ad","#43d8ff","#9b7cff","#70e39a","#ff9955"];
+ const particles=[];let start=performance.now(),burst=0;
+ function fire(x,y){for(let i=0;i<45;i++){const a=i*Math.PI*2/45,s=1.5+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:colors[i%6],spark:true})}}
+ for(let i=0;i<110;i++)particles.push({x:Math.random()*w,y:-Math.random()*h*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,life:1,c:colors[i%6],spark:false});
+ function draw(now){if(finished)return;const t=now-start;ctx.clearRect(0,0,w,h);if(burst<5&&t>burst*520){fire(w*(burst%2?.78:.22),h*(.18+Math.random()*.48));burst++}
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=p.spark?.025:.012;if(p.spark)p.life-=.014;else if(t>3200)p.life-=.025;if(p.life<=0)continue;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;if(p.spark){ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill()}else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(t*.003+p.x);ctx.fillRect(-4,-6,8,12);ctx.restore()}}ctx.globalAlpha=1;if(t<4400)frame=requestAnimationFrame(draw)}
+ frame=requestAnimationFrame(draw);
+ }
+ const audio=document.getElementById("audio-tema");
+ if(audio&&!audio.paused&&!audio.muted&&audio.volume>0){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const ac=new AC();ac.resume().catch(()=>{});[523.25,659.25,783.99,1046.5].forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type="sine";o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07*audio.volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.3)});setTimeout(()=>ac.close().catch(()=>{}),1000)}}catch(e){}}
+}
