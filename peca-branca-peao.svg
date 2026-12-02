@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Peça de xadrez peao branca">
-<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#fffdf5" stop-opacity=".84"/></linearGradient></defs>
-<g fill="url(#g)" stroke="#29415e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="64" cy="32" r="19"/><path d="M50 55Q64 48 78 55L83 91H45Z"/><path d="M30 94h68v11H30Z"/><path d="M24 108h80v11H24Z"/></g>
-<path d="M34 113h60" stroke="#e7b84b" stroke-width="3.5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="--edge:#60574a"><defs><linearGradient id="body" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#f4efdf"/><stop offset="1" stop-color="#c8bda6"/></linearGradient></defs><g fill="url(#body)" stroke="var(--edge)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="25" r="12"/><path d="M43 37H57L59 51Q61 62 72 70H28Q39 62 41 51Z"/><path d="M27 70H73L77 78H23Z"/><rect x="18" y="78" width="64" height="11" rx="4"/><path d="M23 81H77" stroke="#fff" stroke-width="1.5"/></g></svg>
