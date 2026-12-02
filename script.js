@@ -6,7 +6,7 @@ var SOM=false;
 const FALAS={peao:"Oi! Eu sou o Peão Valente! Ando devagarinho, mas chego bem longe!",rainha:"Olá! Eu sou a Rainha Estrela! Eu ando para todo lado!",rei:"Bem-vindos ao meu reino! Eu sou o Rei Sábio!",bispo:"Oi! Eu sou o Bispo Sorriso! Eu deslizo na diagonal!",cavalo:"Eu sou o Cavalo Faísca! Eu pulo em L! Pula, pula!",torre:"Eu sou a Torre Forte! Eu corro reto como um trem!"};
 function falar(t,k){} // Narração sintética desativada.
 function Board(el,onClick){const sq=[],pc=Array(64).fill(null);el.innerHTML="";
-for(let i=0;i<64;i++){const d=document.createElement("div"),r=i>>3,f=i&7;d.className=(r+f)%2?"d":"l";coord(d,r,f);if(onClick)d.onclick=()=>onClick(i);el.appendChild(d);sq.push(d)}
+for(let i=0;i<64;i++){const d=document.createElement("div"),r=i>>3,f=i&7;d.className=(r+f)%2?"d":"l";coord(d,r,f);if(onClick){d.tabIndex=0;d.setAttribute("role","button");d.setAttribute("aria-label","Casa "+"abcdefgh"[f]+(8-r));d.onclick=()=>onClick(i);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick(i)}};}el.appendChild(d);sq.push(d)}
 const lay=document.createElement("span");lay.className="pcl";el.appendChild(lay);
 const pos=(i,e)=>{e.style.left=(i&7)*12.5+"%";e.style.top=(i>>3)*12.5+"%"};
 const NOME_PECA={k:"rei",q:"rainha",r:"torre",b:"bispo",n:"cavalo",p:"peao"};
@@ -14,7 +14,7 @@ const ROTULO_PECA={k:"Rei",q:"Rainha",r:"Torre",b:"Bispo",n:"Cavalo",p:"Peão"};
 const mk=(i,p)=>{
  const branca=p===p.toUpperCase(),cor=branca?"branca":"preta",nome=NOME_PECA[p.toLowerCase()];
  const e=document.createElement("img");
- e.src=`peca-${cor}-${nome}.svg`;
+ e.src=`peca-${cor}-${nome}.svg?v=10`;
  e.alt=`Peça ${branca?"branca":"preta"}: ${ROTULO_PECA[p.toLowerCase()]}`;
  e.className=branca?"pw":"pb";
  e.dataset.p=p;
