@@ -16,10 +16,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="referrer" content="no-referrer">
 <title>Mundo Mágico do Xadrez</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#museu">Museu</a><a href="#musica">Música</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
+<nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#escola">Escolinha</a><a href="#aventura">Aventura</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#quiz">Quiz</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a><button id="som" aria-label="Ligar ou desligar a voz do ajudante">🔊 Voz</button></nav>
 
 <header class="hero">
 
@@ -28,11 +28,11 @@
 <a class="btn" href="#jogar">Quero jogar!</a>
 <button id="musica-hero" class="btn music-hero" type="button">🎵 Ligar música</button>
 <p class="store-note">📱 Instalação no celular pelo navegador · Google Play e App Store em preparação</p>
-<div class="trust">✅ Sem cadastro · ✅ Sem anúncios</div>
+
 <div class="app-actions">
   <button id="installApp" class="btn s" type="button" hidden>📲 Instalar aplicativo</button></div>
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
-</header>
+<audio id="audio-tema" preload="none" loop src="musica-mundo-magico.mp3"></audio></header>
 
 <section id="historia">
 <h2>📜 A história do xadrez: uma viagem no tempo</h2>
@@ -76,15 +76,15 @@
 <div class="play">
 <div class="pwrap"><div class="clk" id="clkB" style="visibility:hidden">⚫</div><div id="pg" class="bd" aria-label="Tabuleiro para jogar"></div><div class="clk" id="clkW" style="visibility:hidden">⚪</div>
 <div id="pend" hidden><img id="pimg" alt=""><h3 id="ptxt"></h3><button class="btn" id="pagain">Jogar de novo</button></div></div>
-<div class="pside"><div class="bub"><img id="pav" alt=""><div id="psay" aria-live="polite"></div></div>
+<div class="pside"><div class="game-tools"><label>🎨 Tabuleiro <select id="board-theme"><option value="gold">Castelo dourado</option><option value="forest">Floresta</option><option value="ocean">Oceano</option></select></label><p id="turn-label" aria-live="polite"></p><p id="captures"></p></div><div class="bub"><img id="pav" alt=""><div id="psay" aria-live="polite"></div></div>
 <label>⏱ Tempo: <select id="ptime"><option value="0">Sem tempo</option><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
 <div class="pbt"><button class="btn s" id="pnew">🔄 Novo jogo</button> <button class="btn s" id="phint">💡 Dica</button> <button class="btn s" id="pundo">↩ Voltar jogada</button></div>
 <p class="note">Toque numa peça sua e depois na casa para onde quer ir. Se o peão chegar ao outro lado, ele vira rainha!</p></div>
 </div></section>
 
-<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><button class="btn s" id="aula-voz">🔊 Ouvir aula</button><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
+<section id="escola"><h2>🎓 Escolinha de xadrez</h2><p class="sub">Aprenda uma missão de cada vez e ganhe medalhas!</p><div class="card"><div class="lesson-guide"><img id="lesson-guide" data-c="peao" alt="Guia da aula"><div><h3>Academia dos pequenos campeões</h3><p>Ganhe estrelas e avance pelo reino!</p></div></div><progress id="lesson-progress" max="9" value="0"></progress><p id="progresso" aria-live="polite"></p><div id="niveis" class="tabs"></div><h3 id="aula-titulo"></h3><p id="aula-texto"></p><button class="btn s" id="aula-voz">🔊 Ouvir aula</button><h3 id="aula-pergunta"></h3><div id="aula-opcoes"></div><p id="aula-retorno" aria-live="polite"></p></div></section>
 
-<section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
+<section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div class="lesson-guide"><img id="mission-guide" data-c="cavalo" alt="Guia da missão"><div><h3>Caça ao tesouro</h3><p>Encontre a casa certa para ganhar uma medalha!</p></div></div><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
 
 <section id="reino" style="padding-top:0">
 <h2>📖 O reino bagunçado</h2>
@@ -104,7 +104,7 @@
 <div>
 <div class="tabs" id="tabs"></div>
 <div id="say" aria-live="polite"></div>
-<button class="btn s" id="prev">⬅ Voltar</button> <button class="btn s" id="next">Próxima jogada ➡</button>
+<p id="story-progress"></p><button class="btn s" id="story-auto">▶ Assistir</button> <button class="btn s" id="story-voice">🔊 Ouvir</button> <button class="btn s" id="prev">⬅ Voltar</button> <button class="btn s" id="next">Próxima jogada ➡</button>
 </div>
 </div>
 <div class="card" style="margin-top:22px"><h3>🏆 A Partida Imortal</h3><p>Um jogador deu de presente quase todas as peças. Mas com um plano esperto, deu xeque-mate! Lição: pensar bem vale mais que ter muitas peças.</p></div>
@@ -116,28 +116,9 @@
 <div class="card" style="max-width:640px;margin:auto"><h3 id="qq"></h3><div id="qo"></div><div style="text-align:center;margin-top:10px"><button class="btn s" id="qn" hidden>Próxima ➡</button></div></div>
 </section>
 
-<section id="museu"><h2>🏛️ Museu histórico</h2><div class="grid"><article class="card"><h3>🐘 Chaturanga</h3><p>Na Índia antiga, peças representavam tropas, cavalos, elefantes e carros de guerra.</p></article><article class="card"><h3>🏺 Shatranj</h3><p>Na Pérsia e no mundo islâmico, o jogo se espalhou e ganhou estudos e problemas.</p></article><article class="card"><h3>👑 Europa medieval</h3><p>No fim do século XV, a dama e o bispo ganharam movimentos mais poderosos.</p></article><article class="card"><h3>🏆 Campeões</h3><p>Wilhelm Steinitz foi campeão mundial em 1886. Vera Menchik tornou-se campeã mundial feminina em 1927.</p></article><article class="card"><h3>🇧🇷 Brasil</h3><p>Henrique Mecking, conhecido como Mequinho, tornou-se grande mestre em 1972.</p></article><article class="card"><h3>💻 Era digital</h3><p>Em 1997, Deep Blue venceu um confronto contra Garry Kasparov.</p></article></div><p><a class="btn s" href="#historia">Voltar à história completa</a></p></section>
 
-<section id="musica" class="song-section" aria-labelledby="titulo-musica">
-  <h2 id="titulo-musica">🎵 Música de fundo</h2>
-  <p class="sub">Trilha instrumental original do reino mágico.</p>
-  <div class="song-card">
-    <div class="song-note" aria-hidden="true">🎶 ♟️ 🎶</div>
-    <div class="song-actions">
-      <button class="btn" id="tocar-musica" type="button" aria-pressed="false" aria-controls="audio-tema">▶ Ouvir a música</button>
-      <label class="song-volume" for="volume-musica">🔉 Volume
-        <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.7">
-      </label>
-    </div>
-    <audio id="audio-tema" preload="auto" autoplay loop>
-      <source src="./musica-mundo-magico.mp3" type="audio/mpeg">
-      Seu navegador não conseguiu carregar o áudio. Confira se o arquivo musica-mundo-magico.mp3 está na raiz do site.
-    </audio>
-    <p id="estado-musica" class="song-status" role="status" aria-live="polite">Carregando a canção... Toque em “Ouvir a música” para começar.</p>
-    
-    <p class="song-credit">🎼 Canção instrumental original criada para o Mundo Mágico do Xadrez. Idealização: Cleiton M N Silva · Apoio musical com ChatGPT (OpenAI).</p>
-  </div>
-</section>
+
+
 
 <section id="adultos"><h2>👨‍👩‍👧 Pais e professores</h2><div class="card"><h3>Plano de aula</h3><p>Reserve 15 minutos: leia uma história, pratique uma peça e converse sobre respeito ao adversário. Repita as atividades sem pressão.</p><p id="relatorio"></p><button class="btn s" id="limpar-progresso">Apagar progresso deste aparelho</button><h3>Certificado educativo</h3><p>Conclua as nove aulas e as seis missões para liberar o certificado. Não é uma titulação oficial.</p><div id="certificado" hidden><h2>🏆 Certificado de Pequeno Enxadrista</h2><p>Parabéns pela conclusão da jornada introdutória do Mundo Mágico do Xadrez!</p><p>Nome: __________________________________</p><p>Idealizador: Cleiton M N Silva</p><button class="btn s" id="imprimir">Imprimir certificado</button></div></div></section>
 
@@ -168,18 +149,12 @@
 
 
 
-<aside id="equipe" class="eq">
-<b>🤝 Créditos e equipe do projeto:</b>
-<span>💡 Idealização, direção e validação do projeto: Cleiton M N Silva</span>
-<span>🤖 Desenvolvimento inicial assistido por Claude (Anthropic)</span>
-<span>🧩 Apoio técnico adicional, revisão de código, acessibilidade e preparação para celular/PWA: ChatGPT (OpenAI)</span>
-<span>✨ Ferramentas de IA são colaboradoras de apoio; a concepção e as decisões finais do projeto pertencem ao idealizador.</span>
-<span>Equipe funcional: desenvolvimento front-end, back-end, mobile, UX/UI, pedagogia, xadrez, QA, DevOps, direção musical e demais funções assistidas por IA. Consulte a documentação do projeto.</span></aside>
+
 <footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento assistido por Claude (Anthropic) e ChatGPT (OpenAI) · Feito com carinho para pequenos campeões</footer>
 
 <button id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
 <div id="pb" hidden role="dialog" aria-label="Chat com o Peão Valente"><h3>♟ Peão Valente ajuda você</h3><div id="pl" aria-live="polite"></div><div id="pc"></div><div id="pa"><p>👨‍👩‍👧 Para digitar ou falar, um adulto precisa autorizar. O que for escrito vai para o Claude (uma IA) só para gerar a resposta. Não escreva nome, endereço nem telefone. As perguntas prontas funcionam sem isso.</p><button class="btn s" id="pok">Sou o adulto responsável e autorizo</button></div><div id="pr" hidden><input id="pi" maxlength="200" placeholder="Digite sua pergunta" aria-label="Sua pergunta"><button id="pm" hidden aria-label="Falar">🎤</button><button id="ps" aria-label="Enviar">➡</button></div></div>
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 <script src="pwa.js"></script>
 </body>
 </html>
