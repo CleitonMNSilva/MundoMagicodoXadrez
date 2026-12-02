@@ -240,12 +240,28 @@ $("imprimir").onclick=()=>window.print();showLesson(0);showMission(0);render();
 })();
 
 /* Celebração de conquistas v12 */
+
+/* v15: 50 composições visuais, sem dependências externas */
+const victoryMotifs=["🏅","🥇","🎖️","🏵️","🥈","🏆","👑","💎","🏰","🛡️","⭐","🌟","✨","☀️","🌈","🎁","🎉","🎊","🎈","🪄","♟️","♞","♜","♛","♚","🚀","🦄","🐉","🦁","🦋","🎓","📚","📜","🧠","🔑","🍀","🌻","🌺","🌙","☄️","🎯","⚡","🔥","🧩","🗝️","💫","🎀","🔔","🪙","🧸"];
+let victoryDeck=[],lastVictory=-1;
+function victoryArt(type){
+ if(type==="effort")return {symbol:"💪",side:"🌱",hue:145};
+ if(!victoryDeck.length){victoryDeck=Array.from({length:50},(_,i)=>i);for(let i=49;i>0;i--){const j=Math.floor(Math.random()*(i+1));[victoryDeck[i],victoryDeck[j]]=[victoryDeck[j],victoryDeck[i]]}if(victoryDeck[49]===lastVictory)[victoryDeck[49],victoryDeck[0]]=[victoryDeck[0],victoryDeck[49]]}
+ const i=victoryDeck.pop();lastVictory=i;return {symbol:victoryMotifs[i],side:({star:"⭐",lesson:"📚",medal:"🏅",daily:"🎁",trophy:"🏆",mate:"♚",level:"👑",school:"🏰",certificate:"🎓"})[type]||"✨",hue:i*137.508%360};
+}
+const victoryPhrases=["Parabéns, campeão!","Você brilhou!","Que conquista incrível!","O reino está em festa!","Muito bem, estrategista!","Você está evoluindo!","Que jogada fantástica!","Continue brilhando!","Uma aventura vencida!","Viva sua conquista!"];
+function victorySound(type,volume){
+ const melodies={star:[784,1047],lesson:[523,659,784,1047],medal:[523,784,659,1047,1319],daily:[659,880,988,1319],trophy:[392,523,659,784,1047],mate:[523,523,784,1047,1319],level:[440,554,659,880,1109],school:[392,523,659,784,1047,1319],certificate:[523,659,784,1047,784,1047]};
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC();ac.resume().catch(()=>{});const notes=melodies[type]||melodies.medal;notes.forEach((hz,i)=>{const t=ac.currentTime+i*.15;for(const [ratio,amp] of [[1,.055],[2,.012]]){const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=hz*ratio;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp*volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.36)}});setTimeout(()=>ac.close().catch(()=>{}),notes.length*150+500)}catch(e){}
+}
+
 function showVictory(name,type,done){
+ const art=victoryArt(type);
  const overlay=document.createElement("div");overlay.id="victory-overlay";overlay.className="victory-overlay";overlay.setAttribute("role","status");
  const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");overlay.append(canvas);
  const panel=document.createElement("div");panel.className="victory-panel";
- const medal=document.createElement("div");medal.className="victory-medal";medal.textContent=({star:"⭐",lesson:"📚",medal:"🏅",daily:"🎁",trophy:"🏆",mate:"🏆",level:"👑",school:"🏰",certificate:"🎓",effort:"💪"})[type]||"🏅";medal.setAttribute("aria-hidden","true");
- const title=document.createElement("strong");title.textContent=type==="effort"?"Continue aprendendo!":"Parabéns, campeão!";
+ const medal=document.createElement("div");medal.className="victory-medal";medal.textContent=art.symbol;medal.style.setProperty("--award-hue",art.hue);const side=document.createElement("span");side.className="victory-side";side.textContent=art.side;medal.append(side);medal.setAttribute("aria-hidden","true");
+ const title=document.createElement("strong");title.textContent=type==="effort"?"Continue aprendendo!":victoryPhrases[Math.floor(Math.random()*victoryPhrases.length)];
  const label=document.createElement("p");label.textContent=name;
  const close=document.createElement("button");close.className="btn";close.textContent="Continuar";
  panel.append(medal,title,label,close);overlay.append(panel);document.body.append(overlay);
@@ -265,7 +281,7 @@ function showVictory(name,type,done){
  frame=requestAnimationFrame(draw);
  }
  const audio=document.getElementById("audio-tema");
- if(type!=="effort"&&audio&&!audio.paused&&!audio.muted&&audio.volume>0){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const ac=new AC();ac.resume().catch(()=>{});[523.25,659.25,783.99,1046.5].forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.type="sine";o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07*audio.volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.3)});setTimeout(()=>ac.close().catch(()=>{}),1000)}}catch(e){}}
+ if(type!=="effort"&&audio&&!audio.paused&&!audio.muted&&audio.volume>0)victorySound(type,audio.volume);
 }
 
 const victoryQueue=[];let victoryBusy=false;
