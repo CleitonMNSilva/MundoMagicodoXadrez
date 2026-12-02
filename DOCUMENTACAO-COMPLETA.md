@@ -144,3 +144,6 @@ Academia, missões regulares, quiz geral, laboratório do trigo e desafios do tu
 
 ### v20 — Academia: avanço síncrono
 A resposta correta muda imediatamente a aba ativa e a pergunta antes da celebração, sem depender de temporizador. Ao abrir, recupera aula pendente se a salva já estiver concluída. Teste de navegador pendente.
+
+### v21 — Efeitos sonoros independentes
+Fogos festivos sintetizados e fanfarra de acerto via Web Audio, contexto reutilizado e ativado por interação, controle independente da música com preferência local. Teste auditivo no navegador pendente.
