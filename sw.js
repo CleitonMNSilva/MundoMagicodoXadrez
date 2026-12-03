@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v43';
+const CACHE_NAME = 'mundo-magico-xadrez-v44';
 const APP_FILES = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const APP_FILES = [
   "./aventuras40.js?v=41",
   
   "./style.css?v=40",
-  "./script.js?v=39",
+  "./script.js?v=44",
   "./pwa.js?v=10",
   "./manifest.webmanifest?v=26",
   "./personagem-peao.webp",
@@ -21,6 +21,7 @@ const APP_FILES = [
   "./personagem-torre.webp",
   "./fundo-xadrez.webp",
   "./musica-mundo-magico.mp3",
+  "./ElevenLabs_audio_elevenlabs-v4_Ol%C3%A1%2C%20pequeno%20ca_2026-12-03T05_22_23.mp3",
   "./cenario-castelo-reino.svg",
   "./cenario-floresta-magica.svg",
   "./cenario-salao-trono.svg",
@@ -51,6 +52,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Let the browser handle media byte-range requests normally.
+  if (request.headers.has('range')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request,{cache:'no-cache'}).then((response) => {
