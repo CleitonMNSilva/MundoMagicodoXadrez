@@ -159,3 +159,6 @@ Peões somente nas fileiras 2–7; retirado gerador inicial de movimentos com al
 
 ### v25 — Coordenadas visuais
 Perguntas de linha, coluna e cor apresentam casa destacada em tabuleiro com coordenadas, sem revelar a casa no enunciado. Academia e quiz geral atualizados. Teste de navegador pendente.
+
+### v26 — Identidade Peão Valente
+Ícones SVG quadrados 192 e 512 e variante maskable com a imagem original incorporada; favicon e metadados sociais atualizados, cache alinhado. Instalação real, compatibilidade iOS e indexação externa não verificadas.
