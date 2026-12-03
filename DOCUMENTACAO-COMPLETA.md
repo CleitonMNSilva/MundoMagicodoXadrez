@@ -186,3 +186,6 @@ Desenvolvimento atual assistido por ChatGPT. Tutor local ampliado com dez tópic
 
 ### v34 — Organização da navegação
 Reino e historinhas imediatamente após Jogar; matrizes, lógica e finanças após Aventura. Menu na mesma ordem. IDs preservados; teste visual pendente.
+
+### v35 — Quiz educativo
+Quiz movido para depois da Academia e antes da Aventura, inclusive no menu. Teste visual pendente.
