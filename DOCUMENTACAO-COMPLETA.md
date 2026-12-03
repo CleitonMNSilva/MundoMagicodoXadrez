@@ -174,3 +174,6 @@ Mapa interativo 4 × 4 com desafios de linha e coluna, avanço após acerto e no
 
 ### v30 — Lógica e finanças
 Duas áreas com oito desafios cada, avanço automático, repetição após erro, explicação após acerto e progresso local. Valores fictícios em reais. Menu e cache atualizados. Sintaxe e estrutura das alternativas verificadas; navegador pendente.
+
+### v31 — Matrizes e recompensas
+Mapas 3x3, 4x4 e 8x8, progresso local, alvo sem repetição imediata, layout responsivo. Matrizes, lógica e finanças chamam celebrateVictory após acerto. Padrão para novas atividades: recompensa compartilhada, nova tentativa após erro, avanço automático, persistência e revisão pedagógica. Sintaxe dos dois módulos verificada; navegador e áudio pendentes.
