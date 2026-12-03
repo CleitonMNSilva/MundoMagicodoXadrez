@@ -153,3 +153,6 @@ Banco procedural de questões de coordenadas, movimentos, captura, promoção e 
 
 ### v23 — Jornada da Academia
 Trilha sequencial de 10 fases de 100 desafios gerados, contador persistente, avanço automático e encerramento. Explicações somente após acerto. Questões procedurais ainda exigem revisão pedagógica e balanceamento de dificuldade; teste no navegador pendente.
+
+### v24 — Correção pedagógica
+Peões somente nas fileiras 2–7; retirado gerador inicial de movimentos com alternativas ambíguas; explicação do acerto na celebração. Enumeração independente de 168 casos de captura sem erros. Execução integral, revisão humana e navegador pendentes. Ordem do banco mudou; contador anterior preservado.
