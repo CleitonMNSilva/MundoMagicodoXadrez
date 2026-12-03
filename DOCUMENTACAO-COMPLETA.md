@@ -162,3 +162,6 @@ Perguntas de linha, coluna e cor apresentam casa destacada em tabuleiro com coor
 
 ### v26 — Identidade Peão Valente
 Ícones SVG quadrados 192 e 512 e variante maskable com a imagem original incorporada; favicon e metadados sociais atualizados, cache alinhado. Instalação real, compatibilidade iOS e indexação externa não verificadas.
+
+### v27 — Guia pedagógico do trigo
+Explicação da lenda, tabela de duplicação, fórmulas, total exato, atividades em família e escola e leituras complementares. Layout responsivo. Sem alterações no jogo. Teste visual no navegador pendente.
