@@ -126,7 +126,7 @@ qn.onclick=()=>{if(qi===-1){Q=sorteia();qi=0;pts=0;ask()}};ask();
 
 (function(){
 const $=id=>document.getElementById(id),fab=$("pf"),box=$("pb"),log=$("pl"),inp=$("pi"),chips=$("pc");
-let voice=false,topic="",challenge=null,utterance=null;
+let voice=true,topic="",challenge=null,utterance=null;
 const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim();
 const lessons=[
 ["cavalo",/\b(cavalo|cavalos|faisca)\b/,"O Cavalo Faísca é nosso saltador! Ele anda duas casas numa direção e uma de lado, formando um L. Pode pular outras peças.","O cavalo pode pular peças?",["Sim","Não"],0],
@@ -158,7 +158,7 @@ lessons.push(["matrizes",/\b(matriz|matrizes)\b/,"Uma matriz organiza elementos 
 const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false, voiceRun=0;
 function stop(){voiceRun++;if(recordedVoice){recordedVoice.pause();recordedVoice.currentTime=0;}if(utterance&&window.speechSynthesis)speechSynthesis.cancel();utterance=null;box.classList.remove("speaking");if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}}
-function speak(t){stop();if(!voice||box.hidden||!recordedVoice)return;const run=voiceRun;if(!/^Olá, pequeno campeão!/.test(t))return;restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();recordedVoice.play().then(()=>{if(run!==voiceRun||box.hidden||!voice){recordedVoice.pause();return;}box.classList.add("speaking");}).catch(()=>{if(run===voiceRun)stop();});}
+function speak(t){stop();if(!voice||box.hidden||!recordedVoice)return;const run=voiceRun;if(!/^Olá, pequeno campeão!/.test(t))return;restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();recordedVoice.play().then(()=>{if(run!==voiceRun||box.hidden||!voice){recordedVoice.pause();return;}box.classList.add("speaking");}).catch(()=>{if(run===voiceRun){stop();add("Não consegui reproduzir a gravação. Use o controle de voz para tentar novamente.","b");}});}
 if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",stop);}
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d}
 function buttons(items){chips.replaceChildren();items.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;chips.appendChild(b)})}
