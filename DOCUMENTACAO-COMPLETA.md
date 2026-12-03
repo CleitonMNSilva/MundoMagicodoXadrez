@@ -168,3 +168,6 @@ Explicação da lenda, tabela de duplicação, fórmulas, total exato, atividade
 
 ### v28 — Acabamento visual
 Removido parágrafo vazio da história que criava faixa branca. Espaçamentos, cartões, navegação, foco de teclado e telas pequenas ajustados. Sem alterações na lógica, música ou vozes. Validação visual no navegador pendente.
+
+### v29 — Introdução às matrizes
+Mapa interativo 4 × 4 com desafios de linha e coluna, avanço após acerto e nova tentativa após erro. Sintaxe do módulo verificada; navegador e funcionamento offline pendentes.
