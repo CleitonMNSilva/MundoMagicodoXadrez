@@ -156,3 +156,6 @@ Trilha sequencial de 10 fases de 100 desafios gerados, contador persistente, ava
 
 ### v24 — Correção pedagógica
 Peões somente nas fileiras 2–7; retirado gerador inicial de movimentos com alternativas ambíguas; explicação do acerto na celebração. Enumeração independente de 168 casos de captura sem erros. Execução integral, revisão humana e navegador pendentes. Ordem do banco mudou; contador anterior preservado.
+
+### v25 — Coordenadas visuais
+Perguntas de linha, coluna e cor apresentam casa destacada em tabuleiro com coordenadas, sem revelar a casa no enunciado. Academia e quiz geral atualizados. Teste de navegador pendente.
