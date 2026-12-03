@@ -165,3 +165,6 @@ Perguntas de linha, coluna e cor apresentam casa destacada em tabuleiro com coor
 
 ### v27 — Guia pedagógico do trigo
 Explicação da lenda, tabela de duplicação, fórmulas, total exato, atividades em família e escola e leituras complementares. Layout responsivo. Sem alterações no jogo. Teste visual no navegador pendente.
+
+### v28 — Acabamento visual
+Removido parágrafo vazio da história que criava faixa branca. Espaçamentos, cartões, navegação, foco de teclado e telas pequenas ajustados. Sem alterações na lógica, música ou vozes. Validação visual no navegador pendente.
