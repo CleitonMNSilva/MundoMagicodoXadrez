@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v22';
+const CACHE_NAME = 'mundo-magico-xadrez-v23';
 const APP_FILES = [
   "./",
   "./index.html",
