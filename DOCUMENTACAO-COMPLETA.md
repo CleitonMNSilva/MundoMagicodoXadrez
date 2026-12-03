@@ -171,3 +171,6 @@ Removido parágrafo vazio da história que criava faixa branca. Espaçamentos, c
 
 ### v29 — Introdução às matrizes
 Mapa interativo 4 × 4 com desafios de linha e coluna, avanço após acerto e nova tentativa após erro. Sintaxe do módulo verificada; navegador e funcionamento offline pendentes.
+
+### v30 — Lógica e finanças
+Duas áreas com oito desafios cada, avanço automático, repetição após erro, explicação após acerto e progresso local. Valores fictícios em reais. Menu e cache atualizados. Sintaxe e estrutura das alternativas verificadas; navegador pendente.
