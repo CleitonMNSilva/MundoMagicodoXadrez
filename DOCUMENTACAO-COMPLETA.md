@@ -183,3 +183,6 @@ Banco compartilhado de dez mensagens sem repetição imediata, aplicado a quiz, 
 
 ### v33 — Peão Valente, tutor de descobertas
 Desenvolvimento atual assistido por ChatGPT. Tutor local ampliado com dez tópicos, recompensas compartilhadas, incentivo e orientações de segurança. Créditos históricos preservados como registro da origem. Não é IA generativa; perguntas abertas universais exigem servidor seguro, controles infantis e autorização adequada. Sintaxe verificada; teste no navegador pendente.
+
+### v34 — Organização da navegação
+Reino e historinhas imediatamente após Jogar; matrizes, lógica e finanças após Aventura. Menu na mesma ordem. IDs preservados; teste visual pendente.
