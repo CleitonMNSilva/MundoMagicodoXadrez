@@ -177,3 +177,6 @@ Duas áreas com oito desafios cada, avanço automático, repetição após erro,
 
 ### v31 — Matrizes e recompensas
 Mapas 3x3, 4x4 e 8x8, progresso local, alvo sem repetição imediata, layout responsivo. Matrizes, lógica e finanças chamam celebrateVictory após acerto. Padrão para novas atividades: recompensa compartilhada, nova tentativa após erro, avanço automático, persistência e revisão pedagógica. Sintaxe dos dois módulos verificada; navegador e áudio pendentes.
+
+### v32 — Incentivo e perseverança
+Banco compartilhado de dez mensagens sem repetição imediata, aplicado a quiz, tutor, academia, missões, trigo, matrizes, lógica e finanças. Incentivar dedicação, superação pessoal, novas estratégias e pausas quando necessário, sem humilhação ou perda de progresso por erro nessas atividades. Não revelar respostas antes do acerto. Sintaxe verificada; teste no navegador pendente.
