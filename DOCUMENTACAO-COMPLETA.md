@@ -189,3 +189,29 @@ Reino e historinhas imediatamente após Jogar; matrizes, lógica e finanças ap�
 
 ### v35 — Quiz educativo
 Quiz movido para depois da Academia e antes da Aventura, inclusive no menu. Teste visual pendente.
+
+### v36 — Revisão local
+Números por extenso em português, totais, botão de leitura e classes numéricas. Teste DOM Chromium das 64 casas com valores exatos. Áudio real, idiomas e auditoria geral pendentes.
+
+### v37 — revisão local
+Leitura dos números em português, inglês americano e espanhol (escala longa), retomada da casa e idioma, mercadinho fictício com orçamento e meta de economia. Testes Chromium com HTML e scripts injetados: 192 combinações de casa/idioma, valores exatos e presença de texto; compra, economia e reinício. Auditoria estrutural inicial: 1.000 perguntas, alternativas válidas; revisão pedagógica integral, áudio audível, persistência real e publicação pendentes. IA generativa depende de infraestrutura externa.
+
+## v39 — Jornada de desafios surpresa
+- Total de perguntas e fases oculto na interface infantil da Escolinha; caixa verde apresenta somente a etapa e incentivo.
+- Banco de 1.000 enunciados distintos, com 20 novos desafios factuais e sequência determinística intercalada. Auditoria Node: no máximo dois desafios consecutivos do mesmo assunto; cada fase contém de seis a nove assuntos. Ainda há predominância de movimentos (576); diversidade semântica e dificuldade progressiva não estão integralmente auditadas.
+- Teste Chromium com HTML e scripts carregados diretamente: erro mantém pergunta, acerto avança, total oculto e abas ocultas; sem erros JS no cenário testado.
+- A mudança de sequência arquiva a posição anterior e reinicia a Academia uma vez; demais dados locais preservados. Publicação e teste offline pendentes.
+
+## v40 — protótipos de aventuras e proteção intelectual
+- Guia do trigo: soma acumulada explicitada; valores mantidos.
+- Promoção: regra oficial e comportamento automático do jogo distinguidos.
+- Quatro modos de matrizes, seis de lógica e quatro de finanças em protótipo funcional, com armazenamento local separado; dados antigos não apagados.
+- Central jurídica preliminar; não representa registro ou revisão jurídica. Repositório e hospedagem não alterados. Auditar licenças, pesquisar marcas no INPI e revisar termos antes de comercializar.
+- Limitações: modos ainda simples, pixel art sem figuras completas, gestão sem tabuleiro dedicado, desafios podem repetir; integração de recompensas, painel adulto, persistência real, offline e navegação completa precisam de testes. Servidor externo continua desativado.
+
+## v41 — Identidade das aventuras
+Os 14 títulos foram substituídos por nomes temáticos próprios do universo do reino. Mecânicas, índices de modos e chaves de armazenamento mantidos. Nomes criativos propostos, sem pesquisa de disponibilidade de marca.
+
+
+## v42 — Apresentação acadêmica
+Área pública de responsáveis simplificada, sem ofertas comerciais ou contratos preliminares. Aviso autoral e privacidade mantidos. Explicação do trigo revisada. IA externa permanece desativada. Não houve publicação nem registro oficial.
