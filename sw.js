@@ -1,12 +1,15 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v25';
+const CACHE_NAME = 'mundo-magico-xadrez-v26';
 const APP_FILES = [
   "./",
   "./index.html",
-  "./style.css?v=18",
-  "./script.js?v=18",
+  "./style.css?v=25",
+  "./script.js?v=25",
   "./pwa.js?v=10",
-  "./manifest.webmanifest?v=14",
+  "./manifest.webmanifest?v=26",
   "./personagem-peao.webp",
+  "./icone-peao-192.svg",
+  "./icone-peao-512.svg",
+  "./icone-peao-maskable.svg",
   "./personagem-rainha.webp",
   "./personagem-rei.webp",
   "./personagem-bispo.webp",
