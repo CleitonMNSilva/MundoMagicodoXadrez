@@ -453,3 +453,29 @@ function end(){if(!drag)return;drag=null;fab.classList.remove("pawn-moving");if(
 fab.addEventListener("pointerup",end);fab.addEventListener("pointercancel",()=>{end();moved=false});fab.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return}requestAnimationFrame(()=>{if(fab.style.left){const r=fab.getBoundingClientRect();place(r.left,r.top)}})},true);
 window.addEventListener("resize",()=>{if(fab.style.left){const r=fab.getBoundingClientRect();place(r.left,r.top)}});
 })();
+
+
+/* v44: fala gravada de boas-vindas, iniciada por gesto do usuário. */
+(function(){
+ const a=document.getElementById("audio-peao"), b=document.getElementById("voz-peao"), music=document.getElementById("audio-tema");
+ if(!a||!b)return;
+ let resumeMusic=false, pending=false;
+ function update(){b.textContent=a.paused?"🔊 Ouvir Peão Valente":"⏹ Parar Peão Valente";b.setAttribute("aria-pressed",String(!a.paused));}
+ function restore(){if(resumeMusic&&music){resumeMusic=false;music.play().catch(()=>{});}}
+ b.addEventListener("click",async()=>{
+  if(pending)return;
+  if(!a.paused){a.pause();a.currentTime=0;return;}
+  pending=true;
+  resumeMusic=!!music&&!music.paused;
+  if(resumeMusic)music.pause();
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();a.currentTime=0;await a.play();}
+  catch(e){restore();b.textContent="🔊 Tentar ouvir novamente";}
+  finally{pending=false;}
+ });
+ a.addEventListener("play",update);
+ a.addEventListener("pause",()=>{update();restore();});
+ a.addEventListener("ended",()=>{update();restore();});
+ a.addEventListener("error",()=>{restore();b.textContent="🔊 Áudio indisponível — tentar novamente";});
+ if(music)music.addEventListener("play",()=>{if(!a.paused){resumeMusic=false;a.pause();a.currentTime=0;}});
+ update();
+})();
