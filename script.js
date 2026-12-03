@@ -155,8 +155,11 @@ lessons.push(["matrizes",/\b(matriz|matrizes)\b/,"Uma matriz organiza elementos 
 ["portugues",/\b(portugues|leitura|alfabeto|vogais)\b/,"Ler ajuda a descobrir histórias e ideias. As vogais do alfabeto português são A, E, I, O e U.","Qual destas letras é uma vogal?",["B","E","T"],1],
 ["seguranca",/\b(internet|privacidade|desconhecido)\b/,"Na internet, proteja seus dados pessoais e peça ajuda a um adulto de confiança se algo parecer estranho. Não compartilhe senhas.","Devemos compartilhar senhas com desconhecidos?",["Sim","Não"],1],
 ["perseveranca",/\b(desistir|superar|perseveranca|aprender)\b/,"Aprender exige prática. Experimente outra estratégia, faça pausas quando precisar e valorize seu progresso.","Quando uma atividade é difícil, o que ajuda?",["Praticar com calma","Insultar alguém"],0]);
-function stop(){if(utterance&&window.speechSynthesis)speechSynthesis.cancel();utterance=null;box.classList.remove("speaking")}
-function speak(t){stop();if(!voice||box.hidden||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";const v=speechSynthesis.getVoices().filter(v=>/^pt[-_]BR$/i.test(v.lang));u.voice=v.find(v=>/natural|neural/i.test(v.name))||v[0]||null;u.rate=.93;utterance=u;u.onstart=()=>box.classList.add("speaking");u.onend=u.onerror=()=>{if(utterance===u){utterance=null;box.classList.remove("speaking")}};speechSynthesis.speak(u)}catch(e){stop()}}
+const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
+let restoreMusic=false, voiceRun=0;
+function stop(){voiceRun++;if(recordedVoice){recordedVoice.pause();recordedVoice.currentTime=0;}if(utterance&&window.speechSynthesis)speechSynthesis.cancel();utterance=null;box.classList.remove("speaking");if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}}
+function speak(t){stop();if(!voice||box.hidden||!recordedVoice)return;const run=voiceRun;if(!/^Olá, pequeno campeão!/.test(t))return;restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();recordedVoice.play().then(()=>{if(run!==voiceRun||box.hidden||!voice){recordedVoice.pause();return;}box.classList.add("speaking");}).catch(()=>{if(run===voiceRun)stop();});}
+if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",stop);}
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d}
 function buttons(items){chips.replaceChildren();items.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;chips.appendChild(b)})}
 function menu(){buttons([["🧩 Matemática",()=>ask("matrizes")],["💰 Finanças",()=>ask("dinheiro")],["🧠 Lógica",()=>ask("logica")],["🌍 Descobertas",()=>buttons(lessons.slice(16).map(l=>[l[0],()=>ask(l[0])]))],["🐴 Peças",()=>buttons(lessons.slice(0,6).map(l=>[l[0],()=>ask(l[0])]))],["👑 Xeque-mate",()=>ask("O que é xeque-mate?")],["🏰 Aberturas",()=>ask("Como começar?")],["⭐ Desafio",()=>quiz(lessons.find(x=>x[0]===topic)||lessons[0])],["📚 Escolinha",()=>{close();location.hash="escola"}]])}
@@ -165,8 +168,8 @@ function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i
 function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;reply("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!");if(typeof celebrateVictory==="function")celebrateVictory("Desafio do Peão Valente!","star");const next=lessons.indexOf(l)+1;if(next<lessons.length){topic=lessons[next][0];quiz(lessons[next])}else menu()}else{reply(mmxIncentivo());buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
 function ask(raw){const q=normalize(raw);if(!q)return;if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.test(q)){inp.value="";reply("Se você ou alguém estiver em perigo, procure agora um adulto de confiança. Se houver perigo imediato, peça ajuda ao serviço de emergência da sua região. Você merece cuidado e segurança.");menu();return}inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(!l&&/^(como|por que|explique|mais|nao entendi)/.test(q))l=lessons.find(x=>x[0]===topic);if(l){topic=l[0];reply(l[2]);buttons([["⭐ Quero um desafio",()=>quiz(l)],["🎲 Outro assunto",menu]])}else{reply(/^(oi|ola|bom dia|boa tarde|obrigado)/.test(q)?"Olá, pequeno campeão! Vamos descobrir os segredos do xadrez?":"Ainda não tenho uma resposta confiável para essa pergunta. Podemos investigar com um adulto de confiança. Posso ajudar com xadrez, matemática, lógica, finanças, ciências e outros temas do meu menu.");menu()}}
 function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false")}
-fab.onclick=()=>{if(!box.hidden){close();return}box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length){add("Olá, pequeno campeão! Sou o Peão Valente. O que vamos aprender hoje?","b");menu()}$("tutor-close").focus()};
-$("tutor-close").onclick=close;$("tutor-stop").onclick=stop;$("tutor-voice").onclick=()=>{if(!window.speechSynthesis){add("A voz não está disponível neste navegador.","b");return}voice=!voice;$("tutor-voice").setAttribute("aria-pressed",String(voice));$("tutor-voice").textContent=voice?"🔇 Desligar voz":"🔊 Ouvir tutor";if(voice)speak(log.querySelector(".b:last-of-type")?.textContent||"Vamos aprender xadrez!");else stop()};$("tutor-reset").onclick=()=>{stop();topic="";challenge=null;log.replaceChildren();add("Nova aventura! Escolha o que deseja aprender.","b");menu()};$("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value)};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){close();fab.focus()}});
+fab.onclick=()=>{if(!box.hidden){close();return}box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length){add("Olá, pequeno campeão! Eu sou o Peão Valente, seu companheiro de aventuras! Seja bem-vindo ao Mundo Mágico do Xadrez! Aqui vamos brincar, aprender e superar desafios juntos. Nunca deixe de acreditar na sua capacidade. Cada tentativa é um passo para uma nova conquista. Vamos nessa?","b");menu()}if(voice)speak("Olá, pequeno campeão!");$("tutor-close").focus()};
+$("tutor-close").onclick=close;$("tutor-stop").onclick=stop;$("tutor-voice").onclick=()=>{if(!recordedVoice){add("A gravação não está disponível.","b");return}voice=!voice;$("tutor-voice").setAttribute("aria-pressed",String(voice));$("tutor-voice").textContent=voice?"🔇 Desligar voz":"🔊 Ouvir tutor";if(voice)speak("Olá, pequeno campeão!");else stop()};$("tutor-reset").onclick=()=>{stop();topic="";challenge=null;log.replaceChildren();add("Nova aventura! Escolha o que deseja aprender.","b");menu()};$("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value)};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){close();fab.focus()}});
 })();
 
 (function(){
@@ -455,27 +458,3 @@ window.addEventListener("resize",()=>{if(fab.style.left){const r=fab.getBounding
 })();
 
 
-/* v44: fala gravada de boas-vindas, iniciada por gesto do usuário. */
-(function(){
- const a=document.getElementById("audio-peao"), b=document.getElementById("voz-peao"), music=document.getElementById("audio-tema");
- if(!a||!b)return;
- let resumeMusic=false, pending=false;
- function update(){b.textContent=a.paused?"🔊 Ouvir Peão Valente":"⏹ Parar Peão Valente";b.setAttribute("aria-pressed",String(!a.paused));}
- function restore(){if(resumeMusic&&music){resumeMusic=false;music.play().catch(()=>{});}}
- b.addEventListener("click",async()=>{
-  if(pending)return;
-  if(!a.paused){a.pause();a.currentTime=0;return;}
-  pending=true;
-  resumeMusic=!!music&&!music.paused;
-  if(resumeMusic)music.pause();
-  try{if(window.speechSynthesis)window.speechSynthesis.cancel();a.currentTime=0;await a.play();}
-  catch(e){restore();b.textContent="🔊 Tentar ouvir novamente";}
-  finally{pending=false;}
- });
- a.addEventListener("play",update);
- a.addEventListener("pause",()=>{update();restore();});
- a.addEventListener("ended",()=>{update();restore();});
- a.addEventListener("error",()=>{restore();b.textContent="🔊 Áudio indisponível — tentar novamente";});
- if(music)music.addEventListener("play",()=>{if(!a.paused){resumeMusic=false;a.pause();a.currentTime=0;}});
- update();
-})();
