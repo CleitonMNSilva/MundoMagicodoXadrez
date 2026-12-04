@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" sizes="any" href="icone-peao-192.svg">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,7 +18,7 @@
 <title>Mundo Mágico do Xadrez</title>
 <link rel="stylesheet" href="style.css?v=40">
 <meta property="og:title" content="Mundo Mágico do Xadrez"><meta property="og:description" content="Aprenda xadrez com o Peão Valente!"><meta property="og:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp"><meta property="og:url" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp">
-<style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style></head>
+<style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style><style>nav .route-music{font-size:14px;padding:5px 12px;box-shadow:none;background:#234e35;border:1px solid #ffffff80}nav .route-music:disabled{opacity:.6;cursor:default}</style></head>
 <body>
 <nav aria-label="Navegação principal"><a href="#inicio">🏠 Início</a><a href="#jogar">♟ Jogar</a><a href="#escola">🎓 Aprender</a><a href="#mundos">🗺️ Mundos</a></nav>
 
@@ -158,7 +158,7 @@
 <button aria-expanded="false" aria-controls="pb" id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
 <div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor educativo"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small>Seu tutor de descobertas</small></div><button id="tutor-close" aria-label="Fechar">✕</button></div><audio id="audio-peao" preload="none" src="ElevenLabs_audio_elevenlabs-v4_Ol%C3%A1%2C%20pequeno%20ca_2026-12-03T05_22_23.mp3"></audio>
 <div class="tutor-tools"><button id="tutor-voice" aria-pressed="true">🔇 Desligar voz</button><button id="tutor-stop">⏹ Parar fala</button><button id="tutor-reset">↻ Reiniciar</button></div><div id="pl" aria-live="polite"></div><div id="pc"></div><form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" placeholder="Pergunte sobre xadrez" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar">➤</button></form><small class="tutor-note">Tutor educativo local. Não informe dados pessoais.</small></div>
-<script src="numeros.js?v=37"></script><script src="script.js?v=47"></script>
+<script src="numeros.js?v=37"></script><script src="script.js?v=48"></script>
 <script src="pwa.js?v=10"></script>
 <script src="aventuras40.js?v=41" defer></script>
 
