@@ -533,3 +533,17 @@ document.addEventListener("mmx-stop-character",stop);window.addEventListener("ha
 function play(name){stop();document.dispatchEvent(new Event("mmx-stop-tutor"));if(name==="peao"){document.getElementById("pf").click();return;}const run=token;resume=!!music&&!music.paused;if(resume)music.pause();if(control)control.disabled=true;audio.src="voz-"+name+".mp3.mp3";audio.play().catch(()=>{if(run===token)stop()});}
 document.querySelectorAll(".hero .chars figure,#pecas .card").forEach(el=>{const img=el.querySelector("img[data-c]");if(!img)return;const name=img.dataset.c;if(!names.includes(name)&&name!=="peao")return;el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Ouvir "+img.alt);el.style.cursor="pointer";el.addEventListener("click",()=>play(name));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play(name)}});});
 })();
+
+(function(){
+const box=document.getElementById("coach-text"),toggle=document.getElementById("coach-voice"),stopBtn=document.getElementById("coach-voice-stop"),status=document.getElementById("coach-voice-status"),config=document.getElementById("coach-voice-config");
+if(!box||!toggle||!stopBtn||!status||!config)return;
+let endpoint="",token="",active=false,request=null,audio=null,url="",timer=null,epoch=0;
+function stop(){epoch++;clearTimeout(timer);if(request)request.abort();request=null;if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=""}}
+function off(){active=false;stop();toggle.textContent="🔊 Ligar narração";toggle.setAttribute("aria-pressed","false")}
+function narrate(){stop();if(!active||!endpoint||document.hidden||document.getElementById("jogar").hidden)return;const text=box.textContent.trim();if(!text)return;const id=epoch;timer=setTimeout(async()=>{const c=new AbortController();request=c;status.textContent="Preparando voz natural…";try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({text:text.slice(0,480)}),signal:c.signal});if(!r.ok)throw Error("indisponível");const blob=await r.blob();if(id!==epoch)return;url=URL.createObjectURL(blob);audio=new Audio(url);audio.onended=()=>{if(id===epoch){stop();status.textContent="Narração pronta."}};await audio.play();if(id===epoch)status.textContent="Peão Valente falando…"}catch(e){if(id===epoch){off();status.textContent="Voz indisponível. Continue com as orientações escritas."}}},350)}
+config.onclick=()=>{off();const value=prompt("Endereço HTTPS do servidor privado de narração:");if(!value)return;try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash)throw Error();const t=prompt("Token privado de teste (não é a chave ElevenLabs):");if(!t)return;endpoint=u.origin+"/narrar";token=t;status.textContent="Servidor configurado nesta sessão. Ligue a narração."}catch{status.textContent="Endereço HTTPS inválido."}};
+toggle.onclick=()=>{if(active){off();status.textContent="Narração desligada.";return}if(!endpoint){status.textContent="Configure o servidor de teste primeiro.";return}active=true;toggle.textContent="🔇 Desligar narração";toggle.setAttribute("aria-pressed","true");narrate()};
+stopBtn.onclick=()=>{off();status.textContent="Narração interrompida."};
+new MutationObserver(()=>narrate()).observe(box,{childList:true,characterData:true,subtree:true});
+window.addEventListener("hashchange",()=>{off()});document.addEventListener("visibilitychange",()=>{if(document.hidden)off()});
+})();
