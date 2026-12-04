@@ -158,7 +158,8 @@ lessons.push(["matrizes",/\b(matriz|matrizes)\b/,"Uma matriz organiza elementos 
 const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false,voiceRun=0,lastSpoken="";
 function stop(){voiceRun++;if(recordedVoice){recordedVoice.pause();recordedVoice.currentTime=0;}if(window.speechSynthesis)speechSynthesis.cancel();utterance=null;box.classList.remove("speaking");if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}}
-function speak(t,greeting=false){stop();lastSpoken=t;if(!voice||box.hidden||!greeting||!recordedVoice)return;const run=voiceRun;document.dispatchEvent(new Event("mmx-stop-character"));restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();box.classList.add("speaking");recordedVoice.play().catch(()=>{if(run===voiceRun)stop()});}
+const greetingSource=recordedVoice?.getAttribute("src");
+function speak(t,greeting=false){stop();lastSpoken=t;if(!voice||box.hidden||!recordedVoice)return;const lesson=lessons.find(l=>l[2]===t);const source=greeting?greetingSource:lesson?.[0]==="abertura"?"voz-peao-aberturas.mp3":null;if(!source)return;const run=voiceRun;document.dispatchEvent(new Event("mmx-stop-character"));restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();if(recordedVoice.getAttribute("src")!==source)recordedVoice.src=source;box.classList.add("speaking");recordedVoice.play().catch(()=>{if(run===voiceRun)stop()});}
 if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",stop);}
 document.addEventListener("mmx-stop-tutor",stop);
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d}
