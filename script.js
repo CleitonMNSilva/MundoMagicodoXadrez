@@ -458,3 +458,23 @@ window.addEventListener("resize",()=>{if(fab.style.left){const r=fab.getBounding
 })();
 
 
+
+/* v47: ambientes independentes, sem desmontar atividades */
+(function(){
+const sections=Array.from(document.querySelectorAll("body > section[id]"));
+const hero=document.querySelector("body > header.hero");
+const nav=document.querySelector("body > nav");
+const ids=new Set(sections.map(s=>s.id));
+function route(){
+let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch(e){hash=""}
+const target=document.getElementById(hash);const parent=target&&target.closest("section");
+const page=ids.has(hash)?hash:parent&&ids.has(parent.id)?parent.id:"inicio";
+const home=page==="inicio";
+sections.forEach(s=>{s.hidden=home?!["jogar","mundos"].includes(s.id):s.id!==page;});
+hero.hidden=!home;
+nav.querySelectorAll("a").forEach(a=>{if(a.hash==="#"+page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+document.body.classList.add("route-ready");
+if(!home&&target&&target!==parent&&parent){target.scrollIntoView({block:"start"});}else{window.scrollTo({top:0,behavior:"instant"});}
+}
+window.addEventListener("hashchange",route);route();
+})();
