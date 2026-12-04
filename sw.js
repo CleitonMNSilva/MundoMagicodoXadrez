@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v49';
+const CACHE_NAME = 'mundo-magico-xadrez-v50';
 const APP_FILES = [
   "./voz-rei.mp3.mp3",
   "./voz-rainha.mp3.mp3",
@@ -12,13 +12,13 @@ const APP_FILES = [
   "./aventuras40.js?v=41",
   
   "./style.css?v=40",
-  "./script.js?v=49",
+  "./script.js?v=50",
   "./pwa.js?v=10",
-  "./manifest.webmanifest?v=26",
+  "./manifest.webmanifest?v=50",
   "./personagem-peao.webp",
-  "./icone-peao-192.svg",
-  "./icone-peao-512.svg",
-  "./icone-peao-maskable.svg",
+  "./mascote-valente-192.svg",
+  "./mascote-valente-512.svg",
+  "./mascote-valente-maskable.svg",
   "./personagem-rainha.webp",
   "./personagem-rei.webp",
   "./personagem-bispo.webp",
