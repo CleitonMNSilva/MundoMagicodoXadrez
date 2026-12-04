@@ -18,9 +18,9 @@
 <title>Mundo Mágico do Xadrez</title>
 <link rel="stylesheet" href="style.css?v=40">
 <meta property="og:title" content="Mundo Mágico do Xadrez"><meta property="og:description" content="Aprenda xadrez com o Peão Valente!"><meta property="og:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp"><meta property="og:url" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp">
-</head>
+<style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style></head>
 <body>
-<nav><a href="#historia">História</a><a href="#pecas">Peças</a><a href="#jogar">Jogar</a><a href="#reino">Reino</a><a href="#historias">Historinhas</a><a href="#escola">Escolinha</a><a href="#quiz">Quiz</a><a href="#aventura">Aventura</a><a href="#matrix-lab">Matrizes</a><a href="#logica">Lógica</a><a href="#financas">Finanças</a><a href="#adultos">Pais e professores</a><a href="#privacidade">Privacidade</a></nav>
+<nav aria-label="Navegação principal"><a href="#inicio">🏠 Início</a><a href="#jogar">♟ Jogar</a><a href="#escola">🎓 Aprender</a><a href="#mundos">🗺️ Mundos</a></nav>
 
 <header class="hero">
 
@@ -34,7 +34,19 @@
   <button id="installApp" class="btn s" type="button" hidden>📲 Instalar aplicativo</button></div>
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
 <audio id="audio-tema" preload="none" loop src="musica-mundo-magico.mp3"></audio></header>
-
+<section id="jogar">
+<h2>♟ Jogue xadrez</h2>
+<p class="sub">Escolha um amigo do reino ou jogue com outra pessoa no mesmo aparelho. As brancas começam!</p>
+<div class="opp" id="opp"></div><p class="sub"><button class="btn s" id="dois">👥 Dois jogadores no mesmo aparelho</button></p>
+<div class="play">
+<div class="pwrap"><div class="clk" id="clkB" style="visibility:hidden">⚫</div><div id="pg" class="bd" aria-label="Tabuleiro para jogar"></div><div class="clk" id="clkW" style="visibility:hidden">⚪</div>
+<div id="pend" hidden><img id="pimg" alt=""><h3 id="ptxt"></h3><button class="btn" id="pagain">Jogar de novo</button></div></div>
+<div class="pside"><div class="game-tools"><label>🎨 Tabuleiro <select id="board-theme"><option value="classic" selected>Clássico verde</option><option value="gold">Castelo dourado</option><option value="forest">Floresta</option><option value="ocean">Oceano</option></select></label><p id="turn-label" aria-live="polite"></p><p id="captures"></p></div><div class="bub"><img id="pav" alt=""><div id="psay" aria-live="polite"></div></div>
+<label>⏱ Tempo: <select id="ptime"><option value="0">Sem tempo</option><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
+<div class="pbt"><button class="btn s" id="pnew">🔄 Novo jogo</button> <button class="btn s" id="phint">💡 Dica</button> <button class="btn s" id="pundo">↩ Voltar jogada</button></div>
+<p class="note">Toque numa peça sua e depois na casa para onde quer ir. Ao chegar à última fileira, o peão conquista uma promoção. Neste jogo, a escolha é automaticamente a dama.</p></div>
+</div></section>
+<section id="mundos" aria-labelledby="mundos-title"><h2 id="mundos-title">Escolha sua aventura</h2><div class="world-menu"><a href="#jogar"><span aria-hidden="true">♟️</span><strong>Jogar xadrez</strong></a><a href="#escola"><span aria-hidden="true">🎓</span><strong>Aprender xadrez</strong></a><a href="#pecas"><span aria-hidden="true">👑</span><strong>Conhecer as peças</strong></a><a href="#aventura"><span aria-hidden="true">🗺️</span><strong>Modo aventura e medalhas</strong></a><a href="#quiz"><span aria-hidden="true">🧠</span><strong>Quiz do campeão</strong></a><a href="#historias"><span aria-hidden="true">🎬</span><strong>Historinhas e aberturas</strong></a><a href="#historia"><span aria-hidden="true">📜</span><strong>História e matemática</strong></a><a href="#reino"><span aria-hidden="true">🏰</span><strong>Reino bagunçado</strong></a><a href="#matrix-lab"><span aria-hidden="true">🔢</span><strong>Matrizes</strong></a><a href="#logica"><span aria-hidden="true">🧩</span><strong>Reino da lógica</strong></a><a href="#financas"><span aria-hidden="true">💰</span><strong>Educação financeira</strong></a><a href="#adultos"><span aria-hidden="true">👨‍🏫</span><strong>Pais e professores</strong></a><a href="#privacidade"><span aria-hidden="true">🔒</span><strong>Privacidade</strong></a></div></section>
 <section id="historia">
 <h2>📜 A história do xadrez: uma viagem no tempo</h2>
 <p class="sub">Embarque com os personagens do reino numa aventura de mais de mil anos!</p>
@@ -70,18 +82,7 @@
 <div class="card" style="margin-top:20px"><h3>⭐ 3 regras de ouro</h3><ul><li>Comece pelo <b>centro</b> do tabuleiro.</li><li>Leve cavalos e bispos para passear.</li><li>Antes de mexer, olhe: <b>minha peça está segura?</b></li></ul></div>
 </section>
 
-<section id="jogar">
-<h2>♟ Jogue xadrez</h2>
-<p class="sub">Escolha um amigo do reino ou jogue com outra pessoa no mesmo aparelho. As brancas começam!</p>
-<div class="opp" id="opp"></div><p class="sub"><button class="btn s" id="dois">👥 Dois jogadores no mesmo aparelho</button></p>
-<div class="play">
-<div class="pwrap"><div class="clk" id="clkB" style="visibility:hidden">⚫</div><div id="pg" class="bd" aria-label="Tabuleiro para jogar"></div><div class="clk" id="clkW" style="visibility:hidden">⚪</div>
-<div id="pend" hidden><img id="pimg" alt=""><h3 id="ptxt"></h3><button class="btn" id="pagain">Jogar de novo</button></div></div>
-<div class="pside"><div class="game-tools"><label>🎨 Tabuleiro <select id="board-theme"><option value="classic" selected>Clássico verde</option><option value="gold">Castelo dourado</option><option value="forest">Floresta</option><option value="ocean">Oceano</option></select></label><p id="turn-label" aria-live="polite"></p><p id="captures"></p></div><div class="bub"><img id="pav" alt=""><div id="psay" aria-live="polite"></div></div>
-<label>⏱ Tempo: <select id="ptime"><option value="0">Sem tempo</option><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></label>
-<div class="pbt"><button class="btn s" id="pnew">🔄 Novo jogo</button> <button class="btn s" id="phint">💡 Dica</button> <button class="btn s" id="pundo">↩ Voltar jogada</button></div>
-<p class="note">Toque numa peça sua e depois na casa para onde quer ir. Ao chegar à última fileira, o peão conquista uma promoção. Neste jogo, a escolha é automaticamente a dama.</p></div>
-</div></section>
+
 
 <section id="reino" style="padding-top:0">
 <h2>📖 O reino bagunçado</h2>
@@ -157,7 +158,7 @@
 <button aria-expanded="false" aria-controls="pb" id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
 <div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor educativo"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small>Seu tutor de descobertas</small></div><button id="tutor-close" aria-label="Fechar">✕</button></div><audio id="audio-peao" preload="none" src="ElevenLabs_audio_elevenlabs-v4_Ol%C3%A1%2C%20pequeno%20ca_2026-12-03T05_22_23.mp3"></audio>
 <div class="tutor-tools"><button id="tutor-voice" aria-pressed="true">🔇 Desligar voz</button><button id="tutor-stop">⏹ Parar fala</button><button id="tutor-reset">↻ Reiniciar</button></div><div id="pl" aria-live="polite"></div><div id="pc"></div><form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" placeholder="Pergunte sobre xadrez" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar">➤</button></form><small class="tutor-note">Tutor educativo local. Não informe dados pessoais.</small></div>
-<script src="numeros.js?v=37"></script><script src="script.js?v=46"></script>
+<script src="numeros.js?v=37"></script><script src="script.js?v=47"></script>
 <script src="pwa.js?v=10"></script>
 <script src="aventuras40.js?v=41" defer></script>
 
