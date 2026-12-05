@@ -254,3 +254,6 @@ img{max-width:100%}
 .escola-extras{margin:22px auto 0;max-width:640px;}
 .escola-extras summary{font-weight:700;cursor:pointer;padding:8px 0;}
 @media(max-width:660px){.escola-laboratorio{grid-template-columns:minmax(0,1fr);}.escola-acoes{min-width:0;}}
+
+#pb .tutor-atalhos{display:flex;flex-wrap:wrap;gap:6px;}
+#pb .tutor-atalhos button{border:1px solid #8ab17e;border-radius:12px;background:#f0f8e9;color:#214832;padding:4px 9px;min-height:42px;font:inherit;font-size:13px;}

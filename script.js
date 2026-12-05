@@ -225,6 +225,7 @@ function stop(){
   voiceRun++;
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
   box.classList.remove("speaking");
+  $("tutor-apresentacao").textContent="🔊 Ouvir apresentação";
   if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}
 }
 function playIntro(){
@@ -232,6 +233,7 @@ function playIntro(){
   stop();document.dispatchEvent(new Event("mmx-stop-character"));const run=voiceRun;
   restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();
   box.classList.add("speaking");
+  $("tutor-apresentacao").textContent="⏹ Parar apresentação";
   recordedVoice.currentTime=0;recordedVoice.play().catch(()=>{if(run===voiceRun)stop();});
 }
 if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",stop);}
@@ -251,6 +253,7 @@ if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.te
 if(sensitive){inp.value="";topic="";challenge=null;menu();reply("É normal ter perguntas sobre o corpo e sobre sexo. Eu sou seu guia de xadrez. Um adulto de confiança pode conversar com você e explicar de um jeito que você entenda.");return;}
 inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
 if(/^((quero|manda|me de) (um )?)?(desafio|quiz)$/.test(q)){quiz(lessons.find(x=>x[0]===topic)||lessons[0]);return;}
+const sectionHelp=window.mmxPeaoContext?.answer(q,answerCurrentBoard);if(sectionHelp){reply(sectionHelp);return;}
 const contextual=answerCurrentBoard(q);if(contextual){reply(contextual);return;}let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(l&&["historia","abertura","vez","rei","rainha"].includes(l[0])&&!/\b(xadrez|tabuleiro|xadrezistas|chaturanga|xadrezista|jogo|partida|peca|anda|andar|captura|mover|casas|xeque|brancas|pretas|dama)\b/.test(q)&&!/^(?:o |a )?(historia|abertura|rei|rainha|vez|quem comeca|como comecar|italiana|siciliana)$/.test(q))l=null;
 if(!l&&/^(?:nao entendi|me explica de novo|explica de novo|explique de novo|pode repetir|conte mais|mais|de novo)$/.test(q))l=lessons.find(x=>x[0]===topic);
 if(l){topic=l[0];reply(l[2]);}
@@ -260,8 +263,10 @@ else {topic="";reply("Não sei responder a essa pergunta. Quer aprender um movim
 function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true});}
 function sizeTutor(){const v=window.visualViewport;if(v)box.style.setProperty("--tutor-visible-height",v.height+"px");}
 window.visualViewport?.addEventListener("resize",sizeTutor);
-fab.onclick=()=>{if(!box.hidden){close();return;}sizeTutor();box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length)reply(greeting);$("tutor-close").focus({preventScroll:true});};
+fab.onclick=()=>{if(!box.hidden){close();return;}sizeTutor();const ctx=window.mmxPeaoContext?.active();$("tutor-context").textContent=ctx?"Ajudando em: "+ctx.name:"Guia do jogo";box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length)reply(greeting);$("tutor-close").focus({preventScroll:true});};
 $("tutor-close").onclick=close;
+$("tutor-ajudar").onclick=()=>ask("Me ajuda?");
+$("tutor-apresentacao").onclick=()=>recordedVoice&&!recordedVoice.paused?stop():playIntro();
 $("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value);};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){e.preventDefault();close();}});
 window.addEventListener("hashchange",()=>{if(!box.hidden)close();});
@@ -360,7 +365,8 @@ answerCurrentBoard=function(q){
   const boardSquare=squares.length&&(move||squares.length>=2&&/\b(para|ate|pra)\b/.test(q)||/\b(peca|casa|tabuleiro)\b/.test(q)||/^[a-h][1-8]$/.test(q));
   if(!(tip||turn||check||boardSquare||move&&refers))return null;
   const playSection=$("jogar"), routed=document.getElementById(location.hash.slice(1));
-  if(playSection.hidden||!st||!(routed&&playSection.contains(routed))&&sel===null)return "Abra a seção Jogar para eu olhar a posição da sua partida.";
+  const view=$("pg").getBoundingClientRect(),boardVisible=view.width>0&&view.top<innerHeight/2&&view.bottom>100;
+  if(playSection.hidden||!st||!(routed&&playSection.contains(routed))&&sel===null&&!boardVisible)return "Abra a seção Jogar para eu olhar a posição da sua partida.";
   if(over)return "Esta partida já terminou. Comece outra para eu olhar as jogadas com você.";
   const side=st.t==="w"?"brancas":"pretas";
   if(turn)return "Agora é a vez das "+side+".";
@@ -693,18 +699,3 @@ function play(name){stop();document.dispatchEvent(new Event("mmx-stop-tutor"));i
 document.querySelectorAll(".hero .chars figure,#pecas .card").forEach(el=>{const img=el.querySelector("img[data-c]");if(!img)return;const name=img.dataset.c;if(!names.includes(name)&&name!=="peao")return;el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Ouvir "+img.alt);el.style.cursor="pointer";el.addEventListener("click",()=>play(name));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play(name)}});});
 })();
 
-(function(){
-const box=document.getElementById("coach-text"),toggle=document.getElementById("coach-voice"),stopBtn=document.getElementById("coach-voice-stop"),status=document.getElementById("coach-voice-status"),config=document.getElementById("coach-voice-config");
-if(!box||!toggle||!stopBtn||!status||!config)return;
-let endpoint="https://mundomagicodoxadrez.onrender.com/narrar",token="",active=false,request=null,audio=null,url="",timer=null,epoch=0;
-function stop(){epoch++;clearTimeout(timer);if(request)request.abort();request=null;if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=""}}
-function off(){active=false;stop();toggle.textContent="🔊 Ouvir";toggle.setAttribute("aria-pressed","false")}
-function narrate(){stop();if(!active||!endpoint||document.hidden||document.getElementById("jogar").hidden)return;const text=box.textContent.trim();if(!text)return;const id=epoch;timer=setTimeout(async()=>{const c=new AbortController();request=c;status.textContent="Preparando voz natural…";try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({text:text.slice(0,480)}),signal:c.signal});if(!r.ok)throw Error("indisponível");const blob=await r.blob();if(id!==epoch)return;url=URL.createObjectURL(blob);audio=new Audio(url);audio.onended=()=>{if(id===epoch){stop();status.textContent="Narração pronta."}};await audio.play();if(id===epoch)status.textContent="Peão Valente falando…"}catch(e){if(id===epoch){stop();status.textContent="Voz indisponível agora. Toque em Ouvir para tentar de novo.";active=false;toggle.textContent="🔊 Ouvir";toggle.setAttribute("aria-pressed","false")}}},350)}
-config.onclick=()=>{off();const value="https://mundomagicodoxadrez.onrender.com";try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash)throw Error();const t=prompt("Token privado de teste (não é a chave ElevenLabs):");if(!t)return;endpoint=u.origin+"/narrar";token=t;status.textContent="Pronto! Toque em Ouvir."}catch{status.textContent="Endereço HTTPS inválido."}};
-toggle.onclick=()=>{if(active){off();status.textContent="Narração desligada.";return}if(!token){status.textContent="Voz ainda não ativada.";return}active=true;toggle.textContent="🔇 Silenciar";toggle.setAttribute("aria-pressed","true");narrate()};
-stopBtn.onclick=()=>{off();status.textContent="Narração interrompida."};
-new MutationObserver(()=>narrate()).observe(box,{childList:true,characterData:true,subtree:true});
-window.addEventListener("hashchange",()=>{off()});document.addEventListener("visibilitychange",()=>{if(document.hidden)off()});
-})();
-
-if(new URLSearchParams(location.search).get("configvoz")==="1"){document.getElementById("coach-voice-config").click();}
