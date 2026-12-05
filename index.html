@@ -116,7 +116,11 @@
   </div>
   <div class="escola-aulas" role="group" aria-label="Aulas do peão"><button type="button" id="escola-aula-0">Como o peão anda</button><button type="button" id="escola-aula-1">Como o peão captura</button></div>
   <article class="escola-aula" aria-labelledby="escola-aula">
-    <header><h3 id="escola-aula"></h3><h4 id="escola-etapa" tabindex="-1"></h4><p id="escola-regra"></p></header>
+    <header><h3 id="escola-aula"></h3><h4 id="escola-etapa" tabindex="-1"></h4><p id="escola-regra"></p>
+      <button type="button" class="btn s" id="escola-ouvir-regra" aria-controls="escola-audio-regra">🔊 Ouvir a regra</button>
+      <small id="escola-audio-status" role="status"></small>
+      <audio id="escola-audio-regra" preload="none" src="peao-regra-piloto.mp3" aria-hidden="true"></audio>
+    </header>
     <p id="escola-instrucao"></p>
     <div class="escola-laboratorio">
       <div class="bd" id="escola-board" role="group" aria-label="Tabuleiro da aula prática"></div>
@@ -187,7 +191,7 @@
 <form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Escreva sua pergunta" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar pergunta">➤</button></form>
 <small class="tutor-note">A conversa fica neste aparelho. Não escreva dados pessoais.</small></div>
 <script src="numeros.js?v=37"></script><script src="script.js?v=63"></script>
-<script src="escolinha60.js?v=62" defer></script>
+<script src="escolinha60.js?v=64" defer></script>
 <script src="peao61.js?v=63" defer></script>
 <script src="pwa.js?v=10"></script>
 <script src="aventuras40.js?v=62" defer></script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v63';
+const CACHE_NAME = 'mundo-magico-xadrez-v64';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -17,7 +17,8 @@ const APP_FILES = [
   "./style.css?v=63",
   "./script.js?v=63",
   "./pwa.js?v=10",
-  "./escolinha60.js?v=62",
+  "./escolinha60.js?v=64",
+  "./peao-regra-piloto.mp3",
   "./peao61.js?v=63",
   "./manifest.webmanifest?v=51",
   "./personagem-peao.webp",
@@ -62,8 +63,24 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  // Let the browser handle media byte-range requests normally.
-  if (request.headers.has('range')) return;
+  // Keep the small prerecorded class clip usable even when audio requests a range offline.
+  const range=request.headers.get('range');
+  if(range){
+    const clip=new URL('./peao-regra-piloto.mp3',self.registration.scope);
+    const match=/^bytes=(\d+)-(\d*)$/.exec(range);
+    if(url.href===clip.href&&match){
+      event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(clip.href)).then(async cached=>{
+        if(!cached)return fetch(request);
+        const buffer=await cached.arrayBuffer(),length=buffer.byteLength;
+        const start=Number(match[1]),end=Math.min(length-1,match[2]?Number(match[2]):length-1);
+        if(start>=length||end<start)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${length}`}});
+        return new Response(buffer.slice(start,end+1),{status:206,headers:{
+          'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${length}`,'Content-Length':String(end-start+1)
+        }});
+      }));
+    }
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request,{cache:'no-cache'}).then((response) => {

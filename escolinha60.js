@@ -29,6 +29,33 @@
   const stage=$("escola-etapa"), boardEl=$("escola-board");
   const cell=i=>boardEl.children[i];
   const board=Board(boardEl,tryMove);
+  const ruleAudio=$("escola-audio-regra"),ruleButton=$("escola-ouvir-regra"),ruleStatus=$("escola-audio-status");
+  const music=$("audio-tema"),musicButton=$("musica-hero");
+  let playing=false,resumeMusic=false,claimedMusicButton=false,audioTurn=0;
+  function stopRule(failed=false){
+    if(!playing)return;
+    playing=false;audioTurn++;
+    ruleAudio.pause();
+    if(ruleAudio.readyState)ruleAudio.currentTime=0;
+    if(claimedMusicButton&&musicButton)musicButton.disabled=false;
+    claimedMusicButton=false;
+    const resume=resumeMusic;resumeMusic=false;
+    if(resume&&music)music.play().catch(()=>{});
+    ruleButton.textContent="🔊 Ouvir a regra";
+    ruleStatus.textContent=failed?"O áudio não abriu. A regra continua escrita acima.":"";
+  }
+  function playRule(){
+    if(playing){stopRule();return;}
+    document.dispatchEvent(new Event("mmx-stop-character"));
+    document.dispatchEvent(new Event("mmx-stop-tutor"));
+    playing=true;const now=++audioTurn;
+    resumeMusic=!!music&&!music.paused;if(resumeMusic)music.pause();
+    claimedMusicButton=!!musicButton&&!musicButton.disabled;
+    if(claimedMusicButton)musicButton.disabled=true;
+    ruleStatus.textContent="";
+    ruleButton.textContent="⏹ Parar áudio";
+    ruleAudio.play().catch(()=>{if(now===audioTurn)stopRule(true);});
+  }
   const index=s=>(8-Number(s[1]))*8+"abcdefgh".indexOf(s[0]);
   function coord(i){return "abcdefgh"[i%8]+(8-Math.floor(i/8));}
   function persist(){remember("school60",state);}
@@ -130,10 +157,17 @@
     if(focus)stage.focus({preventScroll:true});
   }
   function choose(i){
-    state.current=i;persist();show(true);
+    stopRule();state.current=i;persist();show(true);
   }
   listeners();
   function listeners(){
+    ruleButton.onclick=playRule;
+    ruleAudio.addEventListener("ended",()=>stopRule());
+    ruleAudio.addEventListener("error",()=>stopRule(true));
+    document.addEventListener("mmx-stop-character",()=>stopRule());
+    document.addEventListener("mmx-stop-tutor",()=>stopRule());
+    window.addEventListener("hashchange",()=>{if($("escola").hidden)stopRule();});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRule();});
     boardEl.addEventListener("keydown",event=>{
       const indexNow=Array.prototype.indexOf.call(boardEl.children,event.target);
       const offsets={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1};
