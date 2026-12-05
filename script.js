@@ -189,7 +189,7 @@ qn.onclick=()=>{if(qi===-1){Q=sorteia();qi=0;pts=0;ask(true)}};ask();
 let answerCurrentBoard=()=>null;
 (function(){
 const $=id=>document.getElementById(id),fab=$("pf"),box=$("pb"),log=$("pl"),inp=$("pi"),chips=$("pc");
-let topic="",challenge=null,utterance=null,activeVoiceButton=null;
+let topic="",challenge=null;
 const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim();
 const lessons=[
 ["cavalo",/\b(cavalo|cavalos|faisca)\b/,"O Cavalo Faísca é nosso saltador! Ele anda duas casas numa direção e uma de lado, formando um L. Pode pular outras peças.","O cavalo pode pular peças?",["Sim","Não"],0],
@@ -208,7 +208,7 @@ const lessons=[
 ["historia",/\b(historia|origem|inventou|chaturanga)\b/,"Um antepassado do xadrez surgiu na Índia antiga, chamado Chaturanga. O jogo viajou por muitos reinos até chegar ao xadrez moderno.","Onde surgiu o Chaturanga?",["Índia","Brasil"],0],
 ["empate",/\b(empate|afogamento|afogado)\b/,"Se o jogador da vez não tem jogada legal e seu rei não está em xeque, é empate por afogamento. Existem outras formas de empate.","Afogamento é vitória?",["Sim","Não"],1],
 ["vez",/\b(vez|brancas|pretas|primeiro|quem comeca)\b/,"As brancas fazem a primeira jogada. Depois, cada lado joga uma vez.","Quem começa?",["Brancas","Pretas"],0]];
-lessons.push(["matrizes",/\b(matriz|matrizes)\b/,"Uma matriz organiza elementos em linhas e colunas. Uma matriz com 3 linhas e 4 colunas tem 12 elementos.","Quantos elementos tem uma matriz 2 por 3?",["5","6","8"],1],
+lessons.push(["matrizes",/\b(matriz|matrizes|matematica)\b/,"Uma matriz organiza elementos em linhas e colunas. Uma matriz com 3 linhas e 4 colunas tem 12 elementos.","Quantos elementos tem uma matriz 2 por 3?",["5","6","8"],1],
 ["trigo",/\b(trigo|quintilhao|quintilhoes|bilhao|trilhao)\b/,"Na lenda do trigo, cada casa recebe o dobro da anterior. O total das 64 casas é 18.446.744.073.709.551.615 grãos. É uma lenda, não um fato histórico comprovado.","Qual é o dobro de 8?",["10","16","18"],1],
 ["financas",/\b(dinheiro|financas|troco|economizar|cofrinho|reais)\b/,"Planejar gastos e guardar parte do dinheiro ajuda a alcançar objetivos. Compare preços e converse com um adulto antes de comprar.","Se tenho 10 reais e gasto 3, quanto sobra?",["7 reais","3 reais","13 reais"],0],
 ["logica",/\b(logica|sequencia|padrao|raciocinio)\b/,"Raciocínio lógico é organizar informações para encontrar uma solução. Observe padrões e experimente estratégias.","Complete: 2, 4, 6, 8...",["9","10","12"],1],
@@ -219,54 +219,44 @@ lessons.push(["matrizes",/\b(matriz|matrizes)\b/,"Uma matriz organiza elementos 
 ["seguranca",/\b(internet|privacidade|desconhecido)\b/,"Na internet, proteja seus dados pessoais e peça ajuda a um adulto de confiança se algo parecer estranho. Não compartilhe senhas.","Devemos compartilhar senhas com desconhecidos?",["Sim","Não"],1],
 ["perseveranca",/\b(desistir|superar|perseveranca|aprender)\b/,"Aprender exige prática. Experimente outra estratégia, faça pausas quando precisar e valorize seu progresso.","Quando uma atividade é difícil, o que ajuda?",["Praticar com calma","Insultar alguém"],0]);
 const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
-let restoreMusic=false,voiceRun=0,voiceButtons=[];
-const greetingSource=recordedVoice?.getAttribute("src");
+let restoreMusic=false,voiceRun=0;
 const greeting="Oi! Sou o Peão Valente. Pergunte sobre xadrez, matemática ou lógica. Na partida, experimente escrever ‘Me dá uma dica?’";
-const localVoice=()=>window.speechSynthesis?.getVoices().find(v=>v.localService&&/^pt[-_]br$/i.test(v.lang));
-const sourceFor=t=>t===greeting?greetingSource:lessons.find(l=>l[2]===t)?.[0]==="abertura"?"voz-peao-aberturas.mp3":null;
 function stop(){
   voiceRun++;
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
-  if(utterance){utterance=null;window.speechSynthesis?.cancel();}
-  if(activeVoiceButton){activeVoiceButton.textContent="🔊";activeVoiceButton.setAttribute("aria-label","Ouvir resposta");activeVoiceButton=null;}
   box.classList.remove("speaking");
   if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}
 }
-function speak(t,button){
-  if(button&&activeVoiceButton===button){stop();return;}
-  const source=sourceFor(t), voice=localVoice();
-  if(box.hidden||!(source&&recordedVoice)&&!voice)return;
+function playIntro(){
+  if(box.hidden||!recordedVoice)return;
   stop();document.dispatchEvent(new Event("mmx-stop-character"));const run=voiceRun;
-  restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;
-  if(restoreMusic)backgroundMusic.pause();
-  box.classList.add("speaking");activeVoiceButton=button;
-  if(button){button.textContent="⏹";button.setAttribute("aria-label","Parar resposta");}
-  if(source&&recordedVoice){
-    if(recordedVoice.getAttribute("src")!==source)recordedVoice.src=source;
-    recordedVoice.currentTime=0;recordedVoice.play().catch(()=>{if(run===voiceRun)stop();});
-  } else {
-    utterance=new SpeechSynthesisUtterance(t);utterance.voice=voice;utterance.lang="pt-BR";
-    utterance.onend=utterance.onerror=()=>{if(run===voiceRun)stop();};
-    try{window.speechSynthesis.speak(utterance);}catch(_){stop();}
-  }
+  restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();
+  box.classList.add("speaking");
+  recordedVoice.currentTime=0;recordedVoice.play().catch(()=>{if(run===voiceRun)stop();});
 }
 if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",stop);}
-window.speechSynthesis?.addEventListener("voiceschanged",()=>{for(const [button,t] of voiceButtons)button.hidden=!sourceFor(t)&&!localVoice();});
 document.addEventListener("mmx-stop-tutor",stop);
-document.addEventListener("mmx-peao-intro",()=>speak(greeting,voiceButtons.find(x=>x[1]===greeting)?.[0]));
-function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();voiceButtons=voiceButtons.filter(([b])=>b.isConnected);log.scrollTop=log.scrollHeight;return d;}
+document.addEventListener("mmx-peao-intro",playIntro);
+function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d;}
 function buttons(items){chips.replaceChildren();chips.hidden=!items.length;items.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;chips.appendChild(b);});}
 function menu(){buttons([]);}
-function reply(t){
-  const bubble=add(t,"b");const b=document.createElement("button");
-  b.type="button";b.className="tutor-listen";b.textContent="🔊";b.setAttribute("aria-label","Ouvir resposta");
-  b.hidden=!sourceFor(t)&&!localVoice();b.onclick=()=>speak(t,b);bubble.append(b);voiceButtons.push([b,t]);log.scrollTop=log.scrollHeight;
-}
+function reply(t){add(t,"b");}
 function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i)]))}
 function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;add("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!","b");if(typeof celebrateVictory==="function")celebrateVictory("Desafio do Peão Valente!","star");const next=lessons.indexOf(l)+1;if(next<lessons.length){topic=lessons[next][0];challenge=lessons[next];reply("Muito bem, campeão! Você ganhou uma estrela! Próximo desafio: "+challenge[3]);buttons(challenge[4].map((a,i)=>[a,()=>answer(i)]))}else{reply("Muito bem, campeão! Você ganhou uma estrela!");menu()}}else{reply(mmxIncentivo()+" "+l[2]+" Vamos tentar novamente: "+l[3]);buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
-function ask(raw){const q=normalize(raw);if(!q)return;if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.test(q)){inp.value="";reply("Se você ou alguém estiver em perigo, procure agora um adulto de confiança. Se houver perigo imediato, peça ajuda ao serviço de emergência da sua região. Você merece cuidado e segurança.");menu();return}inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
+function ask(raw){const q=normalize(raw);if(!q)return;
+const sensitive=/\b(sexo|sexual|sexuais|sexualidade|pornografia|porno|nudes|pelad[oa]|genitais)\b/.test(q);
+const unsafeTouch=/\b(tocou no meu corpo|mexeu no meu corpo|pediu (uma )?foto (pelad[oa]|sem roupa)|me obrigou a tirar a roupa)\b/.test(q);
+if(unsafeTouch){inp.value="";topic="";challenge=null;menu();reply("Se alguém fez algo com seu corpo ou pediu uma foto que te deixou desconfortável, conte agora a um adulto de confiança. Você não precisa guardar esse segredo.");return;}
+if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.test(q)){inp.value="";reply("Se você ou alguém estiver em perigo, procure agora um adulto de confiança. Se houver perigo imediato, peça ajuda ao serviço de emergência da sua região. Você merece cuidado e segurança.");topic="";challenge=null;menu();return}
+if(sensitive){inp.value="";topic="";challenge=null;menu();reply("É normal ter perguntas sobre o corpo e sobre sexo. Eu sou seu guia de xadrez. Um adulto de confiança pode conversar com você e explicar de um jeito que você entenda.");return;}
+inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
 if(/^((quero|manda|me de) (um )?)?(desafio|quiz)$/.test(q)){quiz(lessons.find(x=>x[0]===topic)||lessons[0]);return;}
-const contextual=answerCurrentBoard(q);if(contextual){reply(contextual);return;}let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(!l&&/^(como|por que|explique|mais|nao entendi)/.test(q))l=lessons.find(x=>x[0]===topic);if(l){topic=l[0];reply(l[2])}else{reply(/^(oi|ola|bom dia|boa tarde|obrigado)/.test(q)?"Olá, pequeno campeão! Vamos descobrir os segredos do xadrez?":"Ainda não tenho uma resposta confiável para essa pergunta. Podemos investigar com um adulto de confiança. Posso ajudar com xadrez, matemática, lógica, finanças, ciências e outros temas do jogo.");menu()}}
+const contextual=answerCurrentBoard(q);if(contextual){reply(contextual);return;}let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(l&&["historia","abertura","vez","rei","rainha"].includes(l[0])&&!/\b(xadrez|tabuleiro|xadrezistas|chaturanga|xadrezista|jogo|partida|peca|anda|andar|captura|mover|casas|xeque|brancas|pretas|dama)\b/.test(q)&&!/^(?:o |a )?(historia|abertura|rei|rainha|vez|quem comeca|como comecar|italiana|siciliana)$/.test(q))l=null;
+if(!l&&/^(?:nao entendi|me explica de novo|explica de novo|explique de novo|pode repetir|conte mais|mais|de novo)$/.test(q))l=lessons.find(x=>x[0]===topic);
+if(l){topic=l[0];reply(l[2]);}
+else if(/^(oi|ola|bom dia|boa tarde|boa noite|obrigad[oa])(?: peao valente)?$/.test(q))reply("Oi! Posso explicar uma regra do xadrez ou ajudar com uma dica para a partida.");
+else {topic="";reply("Não sei responder a essa pergunta. Quer aprender um movimento do xadrez ou pedir uma dica para a partida?");}
+}
 function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true});}
 function sizeTutor(){const v=window.visualViewport;if(v)box.style.setProperty("--tutor-visible-height",v.height+"px");}
 window.visualViewport?.addEventListener("resize",sizeTutor);
@@ -365,11 +355,12 @@ answerCurrentBoard=function(q){
   const turn=/\b(vez de quem|quem joga|quem tem a vez|minha vez|de quem e a vez)\b/.test(q);
   const check=/\b(?:estou|esta|estamos|rei ta|estou mesmo) em xeque\b/.test(q)||/\b(?:meu rei|rei) (?:esta|ta) em xeque\b/.test(q);
   const tip=/\b(dica|pista|sugestao|me ajuda a jogar)\b/.test(q);
-  const piece=/\b(peca|peao|cavalo|bispo|torre|dama|rainha|rei)\b/.test(q);
   const refers=/\b(essa|esta|esse|este|aqui|nesta|selecionad[ao])\b/.test(q);
-  const cannot=/\b(nao (?:posso|consigo|da|pode|anda|mexe)|bloquead[ao]|pres[ao])\b/.test(q);
-  if(!(tip||turn||check||squares.length||move&&(refers||cannot&&piece)))return null;
-  if($("jogar").hidden||!st)return "Abra a seção Jogar para eu olhar a posição da sua partida.";
+  if(tip&&/\b(matematica|logica|dinheiro|financas|ciencia|escola|prova)\b/.test(q)&&!/\b(jogo|partida|tabuleiro|xadrez)\b/.test(q))return null;
+  const boardSquare=squares.length&&(move||squares.length>=2&&/\b(para|ate|pra)\b/.test(q)||/\b(peca|casa|tabuleiro)\b/.test(q)||/^[a-h][1-8]$/.test(q));
+  if(!(tip||turn||check||boardSquare||move&&refers))return null;
+  const playSection=$("jogar"), routed=document.getElementById(location.hash.slice(1));
+  if(playSection.hidden||!st||!(routed&&playSection.contains(routed))&&sel===null)return "Abra a seção Jogar para eu olhar a posição da sua partida.";
   if(over)return "Esta partida já terminou. Comece outra para eu olhar as jogadas com você.";
   const side=st.t==="w"?"brancas":"pretas";
   if(turn)return "Agora é a vez das "+side+".";
@@ -380,13 +371,15 @@ answerCurrentBoard=function(q){
     hint=[m.f];marks();
     return "Olhe o "+namesCoach[st.b[m.f].toLowerCase()]+" em "+coordName(m.f)+". "+(inCheck(st)?"Veja como essa peça pode ajudar a tirar o rei do xeque.":"Toque nele e observe as casas marcadas. Qual delas ajuda a melhorar a sua posição?")+" Feche a conversa para ver o destaque.";
   }
-  const from=squares.length===1&&sel!==null&&/\b(?:para|ate|pra|em)\s+[a-h]\s*[1-8]\b/.test(q)?sel:(squares[0]??sel);
+  const destinationOnly=move&&squares.length===1&&/\b(?:para|ate|pra)\s+[a-h]\s*[1-8]\b/.test(q);
+  if(destinationOnly&&sel===null)return "Qual peça você quer mover? Toque nela ou diga a casa de onde ela sai.";
+  const from=destinationOnly?sel:(squares[0]??sel);
   const to=squares.length>=2?squares[1]:(from===sel&&squares[0]!==sel?squares[0]:undefined);
   if(from==null)return "Toque na peça e volte para perguntar, ou escreva a casa dela. Por exemplo: ‘Posso mover o peão de e2 para e4?’";
   const p=st.b[from],name=coordName(from);
   if(!p)return "A casa "+name+" está vazia.";
   const label=pieceNames[p.toLowerCase()],color=isW(p)?"brancas":"pretas";
-  if(!move&&!refers)return "Em "+name+" está a peça "+label.toLowerCase()+" das "+color+".";
+  if(!move&&!refers&&to==null)return "Em "+name+" está a peça "+label.toLowerCase()+" das "+color+".";
   if(color!==side)return "A peça em "+name+" é das "+color+", mas agora é a vez das "+side+".";
   const allowed=legal(st).filter(m=>m.f===from);
   if(to==null&&!allowed.length)return label+" em "+name+" não tem jogada permitida agora. "+(inCheck(st)?"Seu lado está em xeque. Primeiro, proteja o rei.":rules[p.toLowerCase()]);
@@ -514,10 +507,12 @@ missions.forEach((m,i)=>button($("missoes"),m[0],()=>showMission(i)));
 $("treino-dica").onclick=()=>board.mark({hint:[sqi(missions[mission][3])]});
 $("diario").onclick=()=>showMission(Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000)%missions.length,true);
 $("limpar-progresso").onclick=()=>{
-  if(!confirm("Reiniciar a Escolinha, as seis missões e o desafio diário neste aparelho? As medalhas dessa jornada e o certificado desbloqueado serão removidos. O quiz e as outras atividades não mudam."))return;
+  if(!confirm("Reiniciar as aulas práticas, os exercícios antigos, as seis missões e o desafio diário neste aparelho? As medalhas dessa jornada e o certificado desbloqueado serão removidos. O quiz e as outras atividades não mudam."))return;
   progress={a:[],m:[],days:[]};
   academyPos=0;
   remember("academyPos",0);
+  remember("school60",null);
+  document.dispatchEvent(new Event("mmx-reset-school"));
   remember("lesson",0);
   showLesson(0);
   showMission(0);

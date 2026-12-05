@@ -228,3 +228,29 @@ img{max-width:100%}
 }
 
 .world nav{position:static;}
+
+/* Active teaching: a fixed board and a concise instruction/feedback area. */
+#escolinha-pratica{width:min(100%,920px);margin:auto;display:grid;gap:12px;}
+.escola-capa{display:flex;align-items:center;gap:14px;background:#e3f4d6;border:2px solid #90bb70;padding:10px 14px;border-radius:18px;color:#19341f;}
+.escola-capa img{object-fit:contain;flex:none;}
+.escola-capa strong{display:block;font-size:1.12em;}
+.escola-capa p{margin:4px 0;}
+.escola-capa progress{height:12px;max-width:100%;accent-color:#2f782e;}
+.escola-aulas{display:flex;flex-wrap:wrap;gap:8px;}
+.escola-aulas button{min-height:44px;flex:1 1 170px;border:2px solid #668c4f;border-radius:13px;background:#fffdf4;color:#223c24;padding:7px 12px;font-weight:700;}
+.escola-aulas button[aria-pressed=true]{background:#25623a;color:white;}
+.escola-aula{background:#fffcec;color:#223523;border:1px solid #bed4a7;border-radius:18px;padding:clamp(10px,3vw,19px);}
+.escola-aula header h3,.escola-aula header h4{margin:0 0 4px;}
+.escola-aula header h4{color:#315d37;}
+.escola-aula header p{margin:5px 0 12px;line-height:1.45;}
+.escola-laboratorio{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.85fr);gap:12px;align-items:start;}
+#escola-board{width:100%;max-width:420px;}
+#escola-board>*[role=button]{cursor:pointer;}
+#escola-board>*[role=button]:focus-visible{outline:3px solid #0059aa;outline-offset:-3px;}
+.escola-acoes p{margin:4px 0 10px;line-height:1.4;}
+#escola-resposta{min-height:2.8em;color:#244f32;font-weight:bold;}
+.escola-acoes .btn{min-height:42px;margin:2px 4px 2px 0;}
+.escola-acoes [hidden],#escola-board[hidden]{display:none!important;}
+.escola-extras{margin:22px auto 0;max-width:640px;}
+.escola-extras summary{font-weight:700;cursor:pointer;padding:8px 0;}
+@media(max-width:660px){.escola-laboratorio{grid-template-columns:minmax(0,1fr);}.escola-acoes{min-width:0;}}
