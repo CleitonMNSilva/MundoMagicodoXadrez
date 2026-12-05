@@ -242,7 +242,12 @@ document.addEventListener("mmx-peao-intro",playIntro);
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d;}
 function buttons(items){chips.replaceChildren();chips.hidden=!items.length;items.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;chips.appendChild(b);});}
 function menu(){buttons([]);}
-function reply(t){add(t,"b");}
+function reply(t){
+  add(t,"b");
+  const avatar=box.querySelector(".tutor-head img");
+  if(!box.classList.contains("speaking")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    avatar?.animate?.([{transform:"translateY(0)"},{transform:"translateY(-4px) rotate(-5deg)"},{transform:"translateY(0)"}],{duration:380,easing:"ease-out"});
+}
 function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i)]))}
 function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;add("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!","b");if(typeof celebrateVictory==="function")celebrateVictory("Desafio do Peão Valente!","star");const next=lessons.indexOf(l)+1;if(next<lessons.length){topic=lessons[next][0];challenge=lessons[next];reply("Muito bem, campeão! Você ganhou uma estrela! Próximo desafio: "+challenge[3]);buttons(challenge[4].map((a,i)=>[a,()=>answer(i)]))}else{reply("Muito bem, campeão! Você ganhou uma estrela!");menu()}}else{reply(mmxIncentivo()+" "+l[2]+" Vamos tentar novamente: "+l[3]);buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
 function ask(raw){const q=normalize(raw);if(!q)return;

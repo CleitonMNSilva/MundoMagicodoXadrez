@@ -60,7 +60,7 @@
     privacidade:()=>pair("privacidade","Privacidade","Não precisa escrever seu nome, seu endereço ou sua senha para usar minha ajuda.",["Se ficar com dúvida sobre o que compartilhar, pergunte a um adulto de confiança."]),
     direitos:()=>pair("direitos","Informações para responsáveis","Peça a um adulto para ler essa parte com você, se quiser saber mais sobre os cuidados do jogo.",["Você pode voltar para Aprender para praticar sem informar dados."])
   };
-  let last="",cursor=0;
+  let last="",cursor=0,lastWritten=null;
   // Only a rule code, current activity, and hint index. No chat text or persistent attempt history.
   let mistake=null;
   const guidance={
@@ -88,12 +88,13 @@
   function record(scope,code){
     const id=active().id;
     if(id.split(":")[0]!==scope)return;
+    if(lastWritten?.id===id)lastWritten=null;
     if(!code){if(mistake?.id===id)mistake=null;return;}
     if(!Object.hasOwn(guidance,code))return;
     if(mistake?.id===id&&mistake.code===code)return;
     mistake={id,code,shown:0};
   }
-  window.addEventListener("hashchange",()=>{mistake=null;last="";cursor=0;});
+  window.addEventListener("hashchange",()=>{mistake=null;last="";cursor=0;lastWritten=null;});
   function resume(ctx){
     if(ctx.id.startsWith("escola:"))return "Você está na aula “"+read("#escola-aula")+"”. Etapa atual: "+read("#escola-etapa")+". "+ctx.start;
     if(ctx.id==="jogar")return "Você está na partida aberta. "+ctx.start;
@@ -111,14 +112,14 @@
     return (routes[page]||routes.inicio)();
   }
   function intent(s){
-    if(/^(?:mais uma|outra) (?:dica|pista)$|^(?:(?:ainda )?nao entendi|pode repetir|me explica de novo|de novo|mais uma explicacao)$|^(?:por que|porque) (?:eu )?errei$/.test(s))return "next";
+    if(/^(?:mais|fala mais|fale mais|falar mais|pode falar mais|me fala mais|me conta mais|me explica melhor|pode explicar melhor|explica melhor|explique melhor|continua|continue|me ajuda e fala mais|me ajuda e falar mais)$|^(?:mais uma|outra) (?:dica|pista)$|^(?:(?:ainda )?nao entendi|pode repetir|me explica de novo|de novo|mais uma explicacao)$|^(?:por que|porque) (?:eu )?errei$/.test(s))return "next";
     if(/^(?:(?:peao(?: valente)?)[, ]+)?(?:me ajuda(?: aqui| nessa| com isso)?|me ajude(?: aqui| nessa| com isso)?|socorro no jogo|ajuda|dica|pista|(?:me (?:da|de)|quero|preciso de) (?:uma )?(?:dica|pista|ajuda)|como eu faco|como faco|o que eu faco|por onde comeco|estou travado|nao consigo|como (?:joga|jogar|funciona|passa|passar) (?:aqui|nesta (?:fase|atividade)|nessa (?:fase|atividade)|esta (?:fase|atividade)|essa (?:fase|atividade)))$/.test(s))return "help";
     const subject=/\b(esta|essa|este|esse|nesta|nessa|aqui|atividade|desafio|missao|fase|exercicio)\b/;
     if(subject.test(s)&&/^(?:como (?:comeco|eu comeco|passo|eu passo|faco|eu faco)|o que (?:eu )?(?:faco|preciso fazer)|me ajuda|estou travad[ao]|nao consigo)/.test(s))return "help";
     return "";
   }
-  function answer(s,board){
-    const type=intent(s),ctx=active(s);
+  function answerText(s,board,ctx){
+    const type=intent(s);
     if(/^(?:onde (?:eu )?parei|de onde continuo|como continuo|continuar de onde parei)$/.test(s))return resume(ctx);
     if(!type){
       if(ctx.id==="trigo"&&/\b(dobro|acumulado|trigo)\b/.test(s))return ctx.start+" "+ctx.hints[0];
@@ -130,11 +131,25 @@
       return hint;
     }
     if(ctx.id==="jogar"&&type==="help")return board("dica")||ctx.start;
+    if(ctx.id==="jogar"&&type==="next")return "Toque na peça destacada. Compare as casas que aparecem: alguma delas fica ao alcance de uma peça adversária? Procure uma casa segura antes de escolher.";
     if(type==="next"){cursor=Math.min(cursor+1,ctx.hints.length-1);return ctx.hints[cursor];}
     const start=/^(?:como|por onde|o que)/.test(s);
     if(start)return ctx.start;
     const hint=ctx.hints[cursor];if(cursor===0&&ctx.hints.length>1)cursor=1;
     return hint;
+  }
+  function answer(s,board){
+    const ctx=active(s);
+    if(/^(?:quero ouvir|ouvir|toque|toca) (?:a )?(?:sua |do peao )?apresentacao$/.test(s))return "Toque em “Ouvir apresentação” para escutar minha saudação gravada.";
+    const wantsAudio=/^(?:(?:peao(?: valente)?)[, ]+)?(?:me (?:ajuda|ajude|explica|explique|responde|responda|ensina|ensine)|(?:pode )?(?:falar|ler|fala|fale|leia|explicar|responder))(?: (?:esta dica|essa dica|a dica|a resposta|isso))? (?:falando|em voz alta|por audio|por voz|com (?:a )?sua voz)$/.test(s)
+      ||/^(?:(?:eu )?quero (?:ouvir|escutar)|(?:me )?deixa (?:ouvir|escutar)|pode ler) (?:a |essa |esta |sua )?(?:dica|resposta|explicacao)$/.test(s);
+    if(wantsAudio){
+      const text=lastWritten?.id===ctx.id?lastWritten.text:answerText("me ajuda",board,ctx);
+      return "Ainda não tenho esta dica gravada com a minha voz. Por escrito: "+(text||ctx.start);
+    }
+    const text=answerText(s,board,ctx);
+    if(text)lastWritten={id:ctx.id,text};
+    return text;
   }
   window.mmxPeaoContext={active,answer,record};
 })();
