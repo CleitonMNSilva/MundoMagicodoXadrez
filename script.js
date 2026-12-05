@@ -504,38 +504,13 @@ if(!home&&target&&target!==parent&&parent){target.scrollIntoView({block:"start"}
 window.addEventListener("hashchange",route);route();
 })();
 
-/* v48: trilhas instrumentais originais, sintetizadas localmente */
+/* v57: música aprovada contínua entre sessões */
 (function(){
 const a=document.getElementById("audio-tema"),b=document.getElementById("musica-hero"),nav=document.querySelector("body > nav"),voice=document.getElementById("audio-peao");
 if(!a||!b||!nav)return;
 nav.append(b);b.classList.add("route-music");
-const original=a.getAttribute("src");
-const scores={
-jogar:[76,57,[0,3,7,10],[0,5,3,7],[0,2,3,7,5,3,2,0],0],
-escola:[108,60,[0,4,7,12],[0,5,7,0],[0,4,7,9,7,4,2,4],1],
-pecas:[100,62,[0,4,7,12],[0,7,5,0],[0,7,4,7,12,9,7,4],2],
-historia:[78,55,[0,3,7,12],[0,3,5,0],[0,2,3,5,7,5,3,2],2],
-historias:[92,60,[0,4,7,12],[0,5,9,7],[0,4,7,12,11,7,9,4],0],
-reino:[116,65,[0,4,7,12],[0,5,7,0],[7,0,9,4,12,7,2,0],1],
-quiz:[104,62,[0,4,7,12],[0,2,5,7],[0,2,7,4,9,7,4,2],1],
-aventura:[112,57,[0,3,7,12],[0,3,8,7],[0,7,12,10,7,5,3,7],2],
-"matrix-lab":[88,60,[0,4,7,11],[0,2,5,7],[0,7,2,9,4,11,7,2],1],
-logica:[84,59,[0,3,7,10],[0,5,3,7],[0,3,2,7,5,2,3,0],0],
-financas:[110,60,[0,4,7,12],[0,5,7,0],[0,4,7,4,9,5,7,2],2],
-adultos:[68,60,[0,4,7,11],[0,5,9,7],[0,4,7,11,9,7,4,2],0],
-mundos:[96,60,[0,4,7,12],[0,5,7,0],[0,7,4,9,7,4,2,0],1],
-privacidade:[66,60,[0,4,7,11],[0,5,0,7],[0,4,7,4,2,4,7,2],0],
-direitos:[66,60,[0,4,7,11],[0,5,0,7],[0,4,7,4,2,4,7,2],0]};
-let current="",url=null;
-function makeScore(s){
-const [bpm,root,chord,roots,melody,timbre]=s,rate=22050,beat=60/bpm,frames=Math.round(rate*beat*16),mix=new Float32Array(frames);
-function note(midi,start,duration,amp,kind){const f=440*Math.pow(2,(midi-69)/12),begin=Math.round(start*rate),len=Math.round(duration*rate);for(let i=0;i<len;i++){const t=i/rate,phase=2*Math.PI*f*t,env=Math.min(1,t/.025)*Math.pow(Math.max(0,1-i/len),1.5);const wave=Math.sin(phase)+(.10+kind*.09)*Math.sin(phase*2)+.06*Math.sin(phase*3);mix[(begin+i)%frames]+=amp*env*wave;}}
-for(let bar=0;bar<4;bar++){const base=root+roots[bar];for(let k=0;k<4;k++){note(base+chord[k%chord.length]-12,(bar*4+k)*beat,beat*.95,.075,0);note(base+melody[(bar*4+k)%8],(bar*4+k)*beat,beat*.82,.12,timbre);if(k%2===0)note(base+7,(bar*4+k)*beat,beat*1.8,.035,0);}}
-const buffer=new ArrayBuffer(44+frames*2),v=new DataView(buffer);function str(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}str(0,"RIFF");v.setUint32(4,36+frames*2,true);str(8,"WAVE");str(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,frames*2,true);for(let i=0;i<frames;i++)v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,mix[i]))*32767),true);return URL.createObjectURL(new Blob([buffer],{type:"audio/wav"}));
-}
-function change(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch(e){hash=""}const target=document.getElementById(hash),section=target&&target.closest("section");const page=section&&scores[section.id]?section.id:"inicio";if(page===current)return;const playing=!a.paused;const previous=url;try{url=scores[page]?makeScore(scores[page]):null;a.src=url||original;current=page;a.volume=.35;if(playing)a.play().catch(()=>{});}catch(e){url=null;a.src=original;if(playing)a.play().catch(()=>{});}if(previous)URL.revokeObjectURL(previous);}
 if(voice){voice.addEventListener("play",()=>{b.disabled=true;});for(const event of ["pause","ended","error"])voice.addEventListener(event,()=>{b.disabled=false;});}
-window.addEventListener("hashchange",change);change();
+
 })();
 
 /* v49: apresentações gravadas dos personagens */
