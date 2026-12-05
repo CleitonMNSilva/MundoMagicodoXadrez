@@ -1,4 +1,5 @@
 /* Mundo Mágico do Xadrez - estilos. Idealizador: Cleiton M N Silva */
+#quiz #qn[hidden]{display:none}
 :root{--bs:min(calc(100vw - 40px),540px);--bg:#eef7ff;--card:#fff;--ink:#1d2b53;--mut:#51608a;--p:#2f7d1b;--h:#2f7d1b;--o:#d95f00;--g:#15803d;--y:#ffd23f;--l:#f0d9b5;--d:#b58863;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a33;--card:#1f2748;--ink:#f1f3ff;--mut:#b4bde0;--h:#8be66a}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -215,3 +216,15 @@ img{max-width:100%}
  #pb #pl{max-height:min(320px,45dvh);}
 }
 @media(max-height:420px){#pb:not([hidden]){bottom:auto;top:8px;max-height:calc(var(--tutor-visible-height,100dvh) - 16px)}}
+
+/* Keep every main destination visible on phones; avoid horizontal page drift. */
+@media(max-width:640px){
+ .hero .chars{margin-inline:-12px;}
+ body>nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 44px;align-items:center;gap:3px;overflow:visible;}
+ body>nav>a{margin:0!important;min-width:0;justify-content:center;padding:4px 1px;font-size:clamp(11px,3.2vw,14px);}
+ body>nav>.route-music{padding:4px;min-width:0;width:44px;height:42px;margin:0!important;font-size:0!important;}
+ body>nav>.route-music::before{content:"🎵";font-size:17px;}
+ body>nav>.route-music[aria-pressed="true"]::before{content:"⏸";font-size:17px;}
+}
+
+.world nav{position:static;}

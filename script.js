@@ -44,13 +44,13 @@ t:["Era uma vez um pastor esperto. Ele quer dar xeque-mate rapidinho!","Primeiro
 {n:"🤪 Mate do Louco",m:["f2f3","e7e5","g2g4","d8h4"],
 t:["Este é o xeque-mate mais rápido do mundo: só 2 jogadas!","Um peão branco anda… e abre uma janelinha perto do rei.","O preto avança o peão do centro.","Outro peão branco anda, abrindo ainda mais a janela do rei.","A rainha preta voa na diagonal: XEQUE-MATE! 🎉 Lição: não abra o caminho do seu rei."]},
 {n:"🇮🇹 Abertura Italiana",m:["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5"],
-t:["Vamos abrir o jogo do jeito italiano!","O peão do rei vai ao centro.","O outro lado faz igual.","O cavalo sai para passear e protege o peão.","O cavalo preto também sai.","O bispo vai para a diagonal e olha de longe.","O outro bispo faz igual. Sem pressa! 🎉 Lição: tire logo cavalos e bispos."]},
+t:["Vamos abrir o jogo do jeito italiano!","O peão do rei vai ao centro.","O outro lado faz igual.","O cavalo sai para f3 e ataca o peão preto em e5.","O cavalo preto também sai.","O bispo vai para a diagonal e olha de longe.","O outro bispo faz igual. Sem pressa! 🎉 Lição: tire logo cavalos e bispos."]},
 {n:"🐴 O Pulo do Cavalo",m:["g1f3","f3e5","e5f7"],
-t:["Olha o Cavalo Faísca! Ele vai pular pelo tabuleiro.","Pulo 1: duas casinhas para frente e uma de lado. É o “L”!","Pulo 2: outro “L”! Ele já está no meio do tabuleiro.","Pulo 3: o cavalo pegou um peão! 🎉 Lição: o cavalo pula em “L”."]},
+t:["Neste treino, só vamos mover o Cavalo Faísca para observar seus pulos.","Pulo 1: duas casinhas para frente e uma de lado. É o “L”!","Pulo 2: outro “L”! Ele já está no meio do tabuleiro.","Pulo 3: o cavalo pegou um peão! 🎉 Lição: o cavalo pula em “L”."]},
 {n:"🚂 A Corrida da Torre",m:["a2a4","a1a3","a3h3","h3h7"],
-t:["A Torre Forte quer correr! Mas tem um peão na frente.","Primeiro, o peão sai do caminho.","A torre corre para frente, reto como um trenzinho!","Agora ela corre para o lado, bem longe!","Ela corre para cima e pega um peão! 🎉 Lição: a torre anda reto."]},
-{n:"🏰 O Roque",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","e1g1","h1f1"],
-t:["O Roque é um pulo mágico: o rei e a torre se juntam!","O peão do rei vai ao centro.","O outro lado faz igual.","O cavalo sai para passear.","O cavalo preto também sai.","O bispo sai para a diagonal.","O outro cavalo sai também. Agora o caminho está livre!","Primeiro, o rei anda duas casinhas para o lado.","Depois, a torre pula por cima dele. Pronto! O rei está seguro. 🎉"]}
+t:["Neste treino, só as brancas se movem. A Torre Forte quer correr, mas tem um peão na frente.","Primeiro, o peão sai do caminho.","A torre corre para frente, reto como um trenzinho!","Agora ela corre para o lado, bem longe!","Ela corre para cima e pega um peão! 🎉 Lição: a torre anda reto."]},
+{n:"🏰 O Roque",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","e1g1h1f1"],
+t:["O Roque é um pulo mágico: o rei e a torre se juntam!","O peão do rei vai ao centro.","O outro lado faz igual.","O cavalo sai para passear.","O cavalo preto também sai.","O bispo sai para a diagonal.","O outro cavalo sai também. Agora o caminho está livre!","O rei vai de e1 a g1 e a torre vai de h1 a f1. As duas peças se movem na mesma jogada: o roque! 🎉"]}
 ];
 S.push(...[{"n":"🇪🇸 O Bispo Aventureiro","m":["e2e4","e7e5","g1f3","b8c6","f1b5"],"t":["Vamos conhecer a abertura espanhola!","Peão ao centro.","As pretas respondem.","O cavalo ataca e5.","O cavalo defende e5.","O bispo pressiona o cavalo defensor."]},{"n":"🏰 Fortaleza da Sicília","m":["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4"],"t":["Defesa Siciliana: uma aventura pelo centro!","Brancas ocupam o centro.","Pretas atacam o centro pelo lado.","Cavalo se desenvolve.","Peão reforça o centro.","Brancas abrem caminho.","Pretas capturam.","Cavalo recupera o peão."]},{"n":"🛡 Muralha Francesa","m":["e2e4","e7e6","d2d4","d7d5","e4e5"],"t":["Defesa Francesa!","Peão ao centro.","Pretas preparam d5.","Brancas ocupam mais espaço.","Pretas desafiam o centro.","Brancas avançam e ganham espaço."]},{"n":"🛡 Escudo Caro-Kann","m":["e2e4","c7c6","d2d4","d7d5"],"t":["Defesa Caro-Kann!","Peão ao centro.","Pretas preparam uma defesa sólida.","Brancas ocupam o centro.","Pretas desafiam o peão de e4."]},{"n":"👑 Oferta da Dama","m":["d2d4","d7d5","c2c4"],"t":["Gambito da Dama: oferecemos um peão, não a dama!","Peão da dama ao centro.","Pretas respondem.","Brancas oferecem um peão para disputar o centro."]},{"n":"🏯 Fortaleza de Londres","m":["d2d4","d7d5","g1f3","g8f6","c1f4"],"t":["Sistema London!","Peão ao centro.","Pretas respondem.","Cavalo se desenvolve.","Pretas desenvolvem o cavalo.","Bispo sai antes de fechar a estrutura de peões."]},{"n":"⚔ Batalha Escocesa","m":["e2e4","e7e5","g1f3","b8c6","d2d4"],"t":["Abertura Escocesa!","Peão ao centro.","Pretas respondem.","Cavalo sai.","Cavalo defende.","Brancas desafiam o centro imediatamente."]},{"n":"🐴 Quatro Guardiões","m":["e2e4","e7e5","g1f3","b8c6","b1c3","g8f6"],"t":["Abertura dos Quatro Cavalos!","Peão ao centro.","Pretas respondem.","Primeiro cavalo.","Segundo cavalo.","Terceiro cavalo.","Quatro cavalos prontos para a aventura!"]},{"n":"👑 Estratégia do Rei","m":["g1f3","d7d5","g2g3","g8f6","f1g2"],"t":["Preparação do Ataque Índio do Rei!","Cavalo sai.","Pretas ocupam o centro.","Peão abre caminho ao bispo.","Cavalo preto sai.","Bispo protege a grande diagonal."]}]);
 let si=0,st=0,pos={};
@@ -60,15 +60,38 @@ function sq(a){return"abcdefgh".indexOf(a[0])+(8-a[1])*8}
 const SB=Board(document.getElementById("board"));
 function sqi(a){return(8-a[1])*8+"abcdefgh".indexOf(a[0])}
 function arr(){const a=Array(64).fill("");for(const k in pos)a[sqi(k)]=pos[k];return a}
-function go(n){load();let hl=null;for(let i=0;i<n;i++){const m=S[si].m[i],f=m.slice(0,2),t=m.slice(2);pos[t]=pos[f];delete pos[f];hl=[f,t]}const fw=n===st+1;st=n;remember("story",{si,st});if(fw&&hl){SB.move(sqi(hl[0]),sqi(hl[1]));SB.sync(arr())}else SB.set(arr());SB.mark({last:hl?[sqi(hl[0]),sqi(hl[1])]:null});say.textContent=S[si].t[n];document.getElementById("story-progress").textContent="Jogada "+n+" de "+S[si].m.length;document.getElementById("next").textContent=n>=S[si].m.length?"↺ Ver de novo":"Próxima jogada ➡"}
-function tabs(){const t=document.getElementById("tabs");t.innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.className=i===si?"on":"";b.onclick=()=>{si=i;tabs();go(0)};t.appendChild(b)})}
-document.getElementById("next").onclick=()=>{go(st>=S[si].m.length?0:st+1)};
-document.getElementById("prev").onclick=()=>{go(Math.max(st-1,0))};
-si=bounded(resumeData.story?.si,S.length-1);tabs();go(bounded(resumeData.story?.st,S[si].m.length));
-let storyTimer=null;const auto=document.getElementById("story-auto");auto.onclick=()=>{if(storyTimer){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}if(st>=S[si].m.length)go(0);auto.textContent="⏸ Pausar";storyTimer=setInterval(()=>{if(st>=S[si].m.length){clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";return}go(st+1)},2200)};
+function go(n){load();let hl=null;
+for(let i=0;i<n;i++){const m=S[si].m[i];hl=[];for(let j=0;j<m.length;j+=4){const f=m.slice(j,j+2),t=m.slice(j+2,j+4);pos[t]=pos[f];delete pos[f];hl.push(sqi(f),sqi(t));}}
+const fw=n===st+1;st=n;remember("story",{si,st});
+if(fw&&hl){for(let j=0;j<hl.length;j+=2)SB.move(hl[j],hl[j+1]);SB.sync(arr());}else SB.set(arr());
+SB.mark({last:hl});say.textContent=S[si].t[n];document.getElementById("story-progress").textContent="Jogada "+n+" de "+S[si].m.length;document.getElementById("next").textContent=n>=S[si].m.length?"↺ Ver de novo":"Próxima jogada ➡";}
+let storyTimer=null;
+const auto=document.getElementById("story-auto");
+const storySection=document.getElementById("historias");
+function pauseStory(){if(storyTimer!==null)clearInterval(storyTimer);storyTimer=null;auto.textContent="▶ Assistir";}
+function tabs(){const t=document.getElementById("tabs");t.innerHTML="";S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.className=i===si?"on":"";b.setAttribute("aria-pressed",String(i===si));b.onclick=()=>{pauseStory();si=i;tabs();go(0)};t.appendChild(b)})}
+document.getElementById("next").onclick=()=>{pauseStory();go(st>=S[si].m.length?0:st+1)};
+document.getElementById("prev").onclick=()=>{pauseStory();go(Math.max(st-1,0))};
+si=bounded(resumeData.story?.si,S.length-1);tabs();go(S[si].n==="🏰 O Roque"&&resumeData.story?.st===8?7:bounded(resumeData.story?.st,S[si].m.length));
+auto.onclick=()=>{
+  if(storyTimer!==null){pauseStory();return;}
+  if(st>=S[si].m.length)go(0);
+  auto.textContent="⏸ Pausar";
+  storyTimer=setInterval(()=>{
+    if(storySection.hidden||document.hidden||st>=S[si].m.length){pauseStory();return;}
+    go(st+1);
+    if(st>=S[si].m.length)pauseStory();
+  },2200);
+};
+window.addEventListener("hashchange",()=>{
+  let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{}
+  if(!storySection.contains(document.getElementById(hash||"")))pauseStory();
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseStory();});
+window.addEventListener("pagehide",pauseStory);
 
 
-function visualQuestion(q,anchor){const id=anchor.id+"-visual";document.getElementById(id)?.remove();if(!q.visual)return q.q;const board=document.createElement("div");board.id=id;board.setAttribute("role","img");board.setAttribute("aria-label","Tabuleiro com uma casa destacada; observe as coordenadas nas bordas.");board.style.cssText="display:grid;grid-template-columns:20px repeat(8,1fr);width:min(100%,320px);margin:12px auto;gap:0";for(let r=8;r>=1;r--){const label=document.createElement("span");label.textContent=r;label.style.cssText="align-self:center;text-align:center";board.append(label);for(let x=0;x<8;x++){const cell=document.createElement("div");const hit="abcdefgh"[x]+r===q.visual;cell.style.cssText="aspect-ratio:1;background:"+((x+r)%2?"#769656":"#eeeed2")+";display:grid;place-items:center;"+(hit?"box-shadow:inset 0 0 0 4px #e89b00;":"");if(hit){cell.textContent="●";cell.style.color="#a34c00"}board.append(cell)}}board.append(document.createElement("span"));for(const c of "abcdefgh"){const label=document.createElement("span");label.textContent=c;label.style.textAlign="center";board.append(label)}anchor.after(board);return q.q.includes("coluna")?"Qual é a coluna da casa destacada?":q.q.includes("linha")?"Qual é a linha da casa destacada?":"Qual é a cor da casa destacada?"}
+function visualQuestion(q,anchor){const id=anchor.id+"-visual";document.getElementById(id)?.remove();if(!q.visual)return q.q;const board=document.createElement("div");board.id=id;board.setAttribute("role","img");const ordinais=["primeira","segunda","terceira","quarta","quinta","sexta","sétima","oitava"];const descrição=q.q.includes("coluna")?"A casa destacada está na "+ordinais["abcdefgh".indexOf(q.visual[0])]+" coluna contando da esquerda para a direita.":q.q.includes("linha")?"A casa destacada está na "+ordinais[Number(q.visual[1])-1]+" linha contando de baixo para cima.":"A casa destacada é "+q.visual+". No tabuleiro, a1 é escura e as cores se alternam.";board.setAttribute("aria-label",descrição);board.style.cssText="display:grid;grid-template-columns:20px repeat(8,1fr);width:min(100%,320px);margin:12px auto;gap:0";for(let r=8;r>=1;r--){const label=document.createElement("span");label.textContent=r;label.style.cssText="align-self:center;text-align:center";board.append(label);for(let x=0;x<8;x++){const cell=document.createElement("div");const hit="abcdefgh"[x]+r===q.visual;cell.style.cssText="aspect-ratio:1;background:"+((x+r)%2?"#769656":"#eeeed2")+";display:grid;place-items:center;"+(hit?"box-shadow:inset 0 0 0 4px #e89b00;":"");if(hit){cell.textContent="●";cell.style.color="#a34c00"}board.append(cell)}}board.append(document.createElement("span"));for(const c of "abcdefgh"){const label=document.createElement("span");label.textContent=c;label.style.textAlign="center";board.append(label)}anchor.after(board);return q.q.includes("coluna")?"Qual é a coluna da casa destacada?":q.q.includes("linha")?"Qual é a linha da casa destacada?":"Qual é a cor da casa destacada?"}
 const questionBank=[];
 function addQuestion(topic,q,correct,wrong,explain){const o=[String(correct),...wrong.map(String)].filter((v,i,a)=>a.indexOf(v)===i);if(o.length<3)return;const shift=questionBank.length%o.length;const opts=o.slice(shift).concat(o.slice(0,shift));questionBank.push({id:"b"+questionBank.length,topic,q,o:opts,a:opts.indexOf(String(correct)),explain})}
 const files="abcdefgh",names=["rei","dama","torre","bispo","cavalo","peão"];
@@ -97,32 +120,71 @@ const facts=[
 [8,"Quem joga primeiro?","Brancas",["Pretas","Quem capturar primeiro"],"As brancas iniciam a partida."]];
 for(const q of facts)addQuestion(...q);
 for(let y=2;y<=7;y++)for(let x=0;x<8;x++){const sq=files[x]+y;for(const white of [true,false]){const end=white?8:1;addQuestion(5,"Quantas casas de avanço simples faltam para um peão "+(white?"branco":"preto")+" em "+sq+" chegar à promoção?",Math.abs(end-y),[Math.abs(end-y)+1,Math.abs(end-y)+2],"Conte as casas até a última linha, sem considerar avanço duplo.")}}
-function bankPick(topic){const used=new Set(resumeData.bankUsed||[]);let pool=questionBank.filter(q=>(topic==null||q.topic===topic)&&!used.has(q.id));if(!pool.length)pool=questionBank.filter(q=>!used.has(q.id));if(!pool.length){remember("bankUsed",[]);pool=questionBank}return pool[Math.floor(Math.random()*pool.length)]}
-function bankDone(q){if(q?.id){const used=new Set(resumeData.bankUsed||[]);used.add(q.id);remember("bankUsed",[...used])}}
-
-const QALL=[
+const quizStarter=[
 {q:"Qual peça pula em forma de “L”?",o:["Torre","Cavalo","Bispo"],a:1},
-{q:"O que acontece quando o rei não tem como escapar?",o:["Empate","Xeque-mate","Recomeça o jogo"],a:1},
-{q:"De onde vem o xadrez?",o:["Índia","Brasil","Lua"],a:0},
-{q:"Qual peça anda de lado, como escorregador?",o:["Torre","Peão","Bispo"],a:2},
-{q:"Quando o peão chega ao outro lado, ele vira…",o:["Cavalo","Rainha","Rei"],a:1},
-{q:"Qual é a peça mais importante?",o:["Peão","Bispo","Rei"],a:2},
-{q:"Onde é bom começar o jogo?",o:["No centro","Fora do tabuleiro","Só na quina"],a:0},
-{q:"Qual peça corre reto, como um trenzinho?",o:["Cavalo","Torre","Rei"],a:1},
-{q:"Quantas casinhas o rei anda?",o:["Quantas quiser","Nenhuma","Uma"],a:2},
-{q:"Qual peça usa coroa e anda uma casinha?",o:["Rainha","Rei","Torre"],a:1},
-{q:"Qual peça anda bem longe para todo lado?",o:["Rainha","Peão","Cavalo"],a:0},
-{q:"O que a Torre Forte faz?",o:["Pula em L","Corre reto","Anda na diagonal"],a:1},
-{q:"Quem pula por cima dos outros?",o:["Bispo","Rei","Cavalo"],a:2},
-{q:"Com o que a gente brinca no xadrez?",o:["Bola","Corda","Tabuleiro"],a:2}
+{q:"Quando o rei está em xeque e nenhuma jogada pode defendê-lo, qual é o resultado?",o:["Empate","Xeque-mate","Recomeça o jogo"],a:1},
+{q:"Em qual região surgiu o Chaturanga, jogo antigo ligado às origens do xadrez?",o:["Índia","Brasil","Lua"],a:0},
+{q:"Qual peça anda para frente, para trás e para os lados, mas não na diagonal?",o:["Torre","Peão","Bispo"],a:0},
+{q:"Quando o peão chega à última fileira, qual peça o nosso jogo escolhe automaticamente?",o:["Cavalo","Dama","Rei"],a:1}
 ];
-function sorteia(){if(!resumeData.quizStarted){remember("quizStarted",true);return QALL.slice(0,5)}const used=new Set(resumeData.bankUsed||[]);let pool=questionBank.filter(q=>!used.has(q.id));if(pool.length<5){remember("bankUsed",[]);pool=questionBank.slice()}return Array.from({length:5},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
-let Q=resumeData.quizRules===25&&Array.isArray(resumeData.quiz?.Q)&&resumeData.quiz.Q.length===5?resumeData.quiz.Q:sorteia();
-let qi=Number.isInteger(resumeData.quiz?.qi)&&resumeData.quiz.qi>=-1&&resumeData.quiz.qi<5?resumeData.quiz.qi:0,pts=bounded(resumeData.quiz?.pts,5),quizLocked=false;
+const oldStarterPrompts=[
+"Qual peça pula em forma de “L”?",
+"O que acontece quando o rei não tem como escapar?",
+"De onde vem o xadrez?",
+"Qual peça anda de lado, como escorregador?",
+"Quando o peão chega ao outro lado, ele vira…"
+];
+const quizQuestionById=new Map(questionBank.map(q=>[q.id,q]));
+function bankDone(q){if(q?.id){const used=new Set(resumeData.bankUsed||[]);used.add(q.id);remember("bankUsed",[...used])}}
+function sorteia(){
+  if(!resumeData.quizStarted){remember("quizStarted",true);return quizStarter;}
+  const used=new Set(resumeData.bankUsed||[]);
+  const answered=new Set([...used].map(id=>quizQuestionById.get(id)?.q).filter(Boolean));
+  const chosen=[];
+  function pick(pool){
+    while(chosen.length<5&&pool.length){
+      const q=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+      if(!chosen.some(item=>item.q===q.q))chosen.push(q);
+    }
+  }
+  pick(questionBank.filter(q=>!answered.has(q.q)));
+  if(chosen.length<5){remember("bankUsed",[]);pick(questionBank.slice());}
+  return chosen;
+}
+const savedQuiz=resumeData.quiz;
+const usableQuiz=resumeData.quizRules===25&&Array.isArray(savedQuiz?.Q)&&savedQuiz.Q.length===5&&savedQuiz.Q.every(q=>typeof q?.q==="string"&&Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length);
+let Q=usableQuiz?savedQuiz.Q.map((q,i)=>!q.id&&oldStarterPrompts[i]===q.q?quizStarter[i]:q):sorteia();
+let qi=usableQuiz&&Number.isInteger(savedQuiz.qi)&&savedQuiz.qi>=-1&&savedQuiz.qi<Q.length?savedQuiz.qi:0,pts=usableQuiz?bounded(savedQuiz.pts,Q.length):0,quizLocked=false;
 const qq=document.getElementById("qq"),qo=document.getElementById("qo"),qn=document.getElementById("qn"),qs=document.getElementById("qscore");
-function ask(){remember("quizRules",25);quizLocked=false;qn.hidden=true;remember("quiz",{Q,qi,pts});qs.textContent="⭐ ".repeat(pts)||"Responda e ganhe estrelas!";if(qi===-1||qi>=Q.length){qi=-1;remember("quiz",{Q,qi,pts});qq.textContent="🏆 Você fez "+pts+" de "+Q.length+" estrelas!";qo.replaceChildren();qn.hidden=false;qn.textContent="Jogar de novo";return}
-const c=Q[qi];qq.textContent=visualQuestion(c,qq);qo.replaceChildren();c.o.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{if(quizLocked)return;if(i!==c.a){b.classList.add("no");qs.textContent=mmxIncentivo()+" "+"⭐ ".repeat(pts);return}quizLocked=true;b.classList.add("ok");bankDone(c);pts++;const final=qi===Q.length-1;remember("quiz",{Q,qi:final?-1:qi+1,pts});qs.textContent="Muito bem! "+"⭐ ".repeat(pts);celebrateVictory(final?"Quiz concluído!":"Resposta correta!",final?"trophy":"star");setTimeout(()=>{qi=final?-1:qi+1;ask()},1000)};qo.appendChild(b)})}
-qn.onclick=()=>{if(qi===-1){Q=sorteia();qi=0;pts=0;ask()}};ask();
+function ask(restoreFocus=false){
+  remember("quizRules",25);quizLocked=false;qn.hidden=true;remember("quiz",{Q,qi,pts});
+  qs.textContent="⭐ ".repeat(pts)||"Responda e ganhe estrelas!";
+  if(qi===-1||qi>=Q.length){
+    qi=-1;remember("quiz",{Q,qi,pts});document.getElementById("qq-visual")?.remove();
+    qq.textContent="🏆 Você fez "+pts+" de "+Q.length+" estrelas!";
+    qo.replaceChildren();qn.hidden=false;qn.textContent="Jogar de novo";
+  }else{
+    const c=Q[qi];qq.textContent=visualQuestion(c,qq);qo.replaceChildren();
+    c.o.forEach((t,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+      b.onclick=()=>{
+        if(quizLocked)return;
+        if(i!==c.a){b.classList.add("no");qs.textContent=mmxIncentivo()+" "+("⭐ ".repeat(pts));return;}
+        quizLocked=true;b.classList.add("ok");bankDone(c);pts++;
+        const final=qi===Q.length-1;
+        remember("quiz",{Q,qi:final?-1:qi+1,pts});qs.textContent="Muito bem! "+("⭐ ".repeat(pts));
+        celebrateVictory(final?"Quiz concluído!":"Resposta correta!",final?"trophy":"star");
+        setTimeout(()=>{
+          const keepFocus=qo.contains(document.activeElement);
+          qi=final?-1:qi+1;ask(keepFocus);
+        },1000);
+      };
+      qo.appendChild(b);
+    });
+  }
+  if(restoreFocus&&!qq.closest("section").hidden)qq.focus({preventScroll:true});
+}
+qn.onclick=()=>{if(qi===-1){Q=sorteia();qi=0;pts=0;ask(true)}};ask();
 
 let answerCurrentBoard=()=>null;
 (function(){
@@ -447,11 +509,21 @@ showLesson(0);render();
 const day=()=>new Date().toLocaleDateString("sv-SE");
 let missionEpoch=0;
 const board=Board($("treino-board"),i=>{if(solved)return;const m=missions[mission];if(i===sqi(m[3])){solved=true;const a=Array(64).fill("");a[i]=m[1];board.move(sqi(m[2]),i);board.sync(a);board.mark({last:[sqi(m[2]),i]});$("treino-retorno").textContent="Muito bem! Medalha conquistada!";const before=progress.a.length+progress.m.length;const fresh=!progress.m.includes(mission), freshDay=daily&&!progress.days.includes(day());if(fresh)progress.m.push(mission);if(freshDay)progress.days.push(day());save();if(fresh||freshDay){rewardProgress(before,fresh?m[0]:"Desafio diário",fresh?"medal":"daily");if(fresh&&freshDay)celebrateVictory("Desafio diário","daily")}else $("treino-retorno").textContent="Muito bem! Missão concluída novamente!";if(!daily){const epoch=missionEpoch,next=mission+1<missions.length?mission+1:missions.findIndex((_,k)=>!progress.m.includes(k));if(next>=0){remember("mission",{i:next,d:false,date:day()});setTimeout(()=>{if(epoch===missionEpoch)showMission(next)},1000)}else $("treino-retorno").textContent="Parabéns! Todas as missões concluídas!"}}else $("treino-retorno").textContent=mmxIncentivo()+" Escolha outra casa."});
-function showMission(i,d=false){missionEpoch++;mission=i;solved=false;remember("mission",{i,d,date:day()});$("mission-guide").src=IMG[["peao","torre","bispo","cavalo","rainha","rei"][i]];Array.from($("missoes").children).forEach((b,j)=>b.classList.toggle("on",i===j));daily=d;const m=missions[i];$("missao-titulo").textContent=(d?"Desafio diário: ":"")+m[0];$("missao-texto").textContent=m[4];$("treino-retorno").textContent="";const a=Array(64).fill("");a[sqi(m[2])]=m[1];board.set(a);board.mark({sel:sqi(m[2])})}
+function showMission(i,d=false){missionEpoch++;mission=i;solved=false;remember("mission",{i,d,date:day()});$("mission-guide").src=IMG[["peao","torre","bispo","cavalo","rainha","rei"][i]];Array.from($("missoes").children).forEach((b,j)=>b.classList.toggle("on",i===j));daily=d;solved=daily&&progress.days.includes(day());const m=missions[i];$("missao-titulo").textContent=(d?"Desafio diário: ":"")+m[0];$("missao-texto").textContent=m[4];$("treino-retorno").textContent=solved?"Você já concluiu o desafio de hoje. Amanhã tem outro!":"";const a=Array(64).fill("");a[sqi(m[solved?3:2])]=m[1];board.set(a);board.mark(solved?{last:[sqi(m[2]),sqi(m[3])]}:{sel:sqi(m[2])})}
 missions.forEach((m,i)=>button($("missoes"),m[0],()=>showMission(i)));
 $("treino-dica").onclick=()=>board.mark({hint:[sqi(missions[mission][3])]});
 $("diario").onclick=()=>showMission(Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000)%missions.length,true);
-$("limpar-progresso").onclick=()=>{if(confirm("Apagar todas as conquistas deste aparelho?")){progress={a:[],m:[],days:[]};save()}};
+$("limpar-progresso").onclick=()=>{
+  if(!confirm("Reiniciar a Escolinha, as seis missões e o desafio diário neste aparelho? As medalhas dessa jornada e o certificado desbloqueado serão removidos. O quiz e as outras atividades não mudam."))return;
+  progress={a:[],m:[],days:[]};
+  academyPos=0;
+  remember("academyPos",0);
+  remember("lesson",0);
+  showLesson(0);
+  showMission(0);
+  save();
+  $("limpar-progresso-retorno").textContent="A Escolinha, as missões e o desafio diário já podem ser feitos novamente.";
+};
 $("imprimir").onclick=()=>window.print();showLesson(initialLesson());showMission(bounded(resumeData.mission?.i,missions.length-1),!!resumeData.mission?.d&&resumeData.mission?.date===day());render();
 })();
 
@@ -547,7 +619,7 @@ function rewardProgress(before,name,type){
  function save(){try{localStorage.setItem("mmx-adult-plan-v1",JSON.stringify(state))}catch(e){}}
  function plan(){get("family").setAttribute("aria-pressed",String(mode==="family"));get("school").setAttribute("aria-pressed",String(mode==="school"));get("plan").replaceChildren();plans[mode].forEach(([title,target],i)=>{const row=document.createElement("div");row.className="adult-task";const label=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=state[mode].includes(i);c.onchange=()=>{state[mode]=state[mode].filter(n=>n!==i);if(c.checked)state[mode].push(i);save();get("plan-progress").value=state[mode].length};label.append(c,document.createTextNode(title));const link=document.createElement("a");link.href="#"+target;link.textContent="Abrir atividade →";row.append(label,link);get("plan").append(row)});get("plan-progress").value=state[mode].length}
  get("family").onclick=()=>{mode="family";plan()};get("school").onclick=()=>{mode="school";plan()};get("plan-reset").onclick=()=>{state[mode]=[];save();plan()};plan();
- get("report").onclick=()=>{const p=read();const lines=["Mundo Mágico do Xadrez — Relatório local","Data: "+new Date().toLocaleDateString("pt-BR"),"Aulas concluídas: "+(p.a?.length||0)+"/9","Missões concluídas: "+(p.m?.length||0)+"/6","Dias de desafio: "+(p.days?.length||0),"Dados deste navegador; não representam uma avaliação formal."];const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="relatorio-xadrez.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ get("report").onclick=()=>{const p=read();const lines=["Mundo Mágico do Xadrez — Relatório local","Data: "+new Date().toLocaleDateString("pt-BR"),"Temas explorados: "+(p.a?.length||0)+"/9","Missões concluídas: "+(p.m?.length||0)+"/6","Dias de desafio: "+(p.days?.length||0),"Dados deste navegador; não representam uma avaliação formal."];const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="relatorio-xadrez.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 })();
 
 (function movablePawn(){
@@ -571,18 +643,40 @@ const sections=Array.from(document.querySelectorAll("body > section[id]"));
 const hero=document.querySelector("body > header.hero");
 const nav=document.querySelector("body > nav");
 const ids=new Set(sections.map(s=>s.id));
-function route(){
-let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch(e){hash=""}
-const target=document.getElementById(hash);const parent=target&&target.closest("section");
-const page=ids.has(hash)?hash:parent&&ids.has(parent.id)?parent.id:"inicio";
-const home=page==="inicio";
-sections.forEach(s=>{s.hidden=home?!["jogar","mundos"].includes(s.id):s.id!==page;});
-hero.hidden=!home;
-nav.querySelectorAll("a").forEach(a=>{if(a.hash==="#"+page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-document.body.classList.add("route-ready");
-if(!home&&target&&target!==parent&&parent){target.scrollIntoView({block:"start"});}else{window.scrollTo({top:0,behavior:"instant"});}
+let lastRoute=null;
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+function route(event){
+  const current=location.hash||"#inicio";
+  if(lastRoute===current)return;
+  lastRoute=current;
+  let hash=current.slice(1);try{hash=decodeURIComponent(hash)}catch(_){hash="";}
+  const target=document.getElementById(hash),parent=target?.closest("section");
+  const page=ids.has(hash)?hash:parent&&ids.has(parent.id)?parent.id:"inicio",home=page==="inicio";
+  sections.forEach(s=>{s.hidden=home?!["jogar","mundos"].includes(s.id):s.id!==page;});
+  hero.hidden=!home;
+  nav.querySelectorAll("a").forEach(a=>{if(a.hash==="#"+page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.body.classList.add("route-ready");
+  const top=!home&&target&&target!==parent&&parent ? Math.max(0, target.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8) : 0;
+  const restore=event?.type==="popstate"?event.state?.mmxScroll:undefined;
+  window.scrollTo({top:Number.isFinite(restore)?restore:top,behavior:"instant"});
 }
-window.addEventListener("hashchange",route);route();
+document.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest?.('a[href^="#"]');
+  if(!link||link.target||link.hasAttribute("download")||!link.hash)return;
+  const id=link.hash.slice(1),target=document.getElementById(id);
+  if(id!=="inicio"&&!target?.closest("section"))return;
+  event.preventDefault();
+  if((location.hash||"#inicio")===link.hash)return;
+  const oldURL=location.href;
+  history.replaceState({...history.state,mmxScroll:window.scrollY},"");
+  history.pushState(null,"",link.hash);
+  window.dispatchEvent(new HashChangeEvent("hashchange",{oldURL,newURL:location.href}));
+  const heading=target?.matches("h2,h3")?target:(target||hero).querySelector("h1,h2,h3");
+  if(heading&&!heading.hasAttribute("tabindex"))heading.tabIndex=-1;
+  heading?.focus({preventScroll:true});
+});
+window.addEventListener("popstate",route);window.addEventListener("hashchange",route);route();
 })();
 
 /* v57: música aprovada contínua entre sessões */
