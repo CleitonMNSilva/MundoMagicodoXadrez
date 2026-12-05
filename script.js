@@ -538,13 +538,13 @@ const box=document.getElementById("coach-text"),toggle=document.getElementById("
 if(!box||!toggle||!stopBtn||!status||!config)return;
 let endpoint="https://mundomagicodoxadrez.onrender.com/narrar",token="",active=false,request=null,audio=null,url="",timer=null,epoch=0;
 function stop(){epoch++;clearTimeout(timer);if(request)request.abort();request=null;if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=""}}
-function off(){active=false;stop();toggle.textContent="🔊 Ligar narração";toggle.setAttribute("aria-pressed","false")}
+function off(){active=false;stop();toggle.textContent="🔊 Ouvir";toggle.setAttribute("aria-pressed","false")}
 function narrate(){stop();if(!active||!endpoint||document.hidden||document.getElementById("jogar").hidden)return;const text=box.textContent.trim();if(!text)return;const id=epoch;timer=setTimeout(async()=>{const c=new AbortController();request=c;status.textContent="Preparando voz natural…";try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({text:text.slice(0,480)}),signal:c.signal});if(!r.ok)throw Error("indisponível");const blob=await r.blob();if(id!==epoch)return;url=URL.createObjectURL(blob);audio=new Audio(url);audio.onended=()=>{if(id===epoch){stop();status.textContent="Narração pronta."}};await audio.play();if(id===epoch)status.textContent="Peão Valente falando…"}catch(e){if(id===epoch){off();status.textContent="Não consegui falar. Tente novamente."}}},350)}
-config.onclick=()=>{off();const value="https://mundomagicodoxadrez.onrender.com";try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash)throw Error();const t=prompt("Token privado de teste (não é a chave ElevenLabs):");if(!t)return;endpoint=u.origin+"/narrar";token=t;status.textContent="Pronto! Ligue a narração."}catch{status.textContent="Endereço HTTPS inválido."}};
-toggle.onclick=()=>{if(active){off();status.textContent="Narração desligada.";return}if(!token){status.textContent="Voz ainda não ativada.";return}active=true;toggle.textContent="🔇 Desligar narração";toggle.setAttribute("aria-pressed","true");narrate()};
+config.onclick=()=>{off();const value="https://mundomagicodoxadrez.onrender.com";try{const u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash)throw Error();const t=prompt("Token privado de teste (não é a chave ElevenLabs):");if(!t)return;endpoint=u.origin+"/narrar";token=t;status.textContent="Pronto! Toque em Ouvir."}catch{status.textContent="Endereço HTTPS inválido."}};
+toggle.onclick=()=>{if(active){off();status.textContent="Narração desligada.";return}if(!token){status.textContent="Voz ainda não ativada.";return}active=true;toggle.textContent="🔇 Silenciar";toggle.setAttribute("aria-pressed","true");narrate()};
 stopBtn.onclick=()=>{off();status.textContent="Narração interrompida."};
 new MutationObserver(()=>narrate()).observe(box,{childList:true,characterData:true,subtree:true});
 window.addEventListener("hashchange",()=>{off()});document.addEventListener("visibilitychange",()=>{if(document.hidden)off()});
 })();
 
-if(new URLSearchParams(location.search).get("configvoz")==="1"){document.getElementById("coach-admin").hidden=false;}
+if(new URLSearchParams(location.search).get("configvoz")==="1"){document.getElementById("coach-voice-config").click();}
