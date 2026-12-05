@@ -61,6 +61,16 @@
     board.move(from,t);position[t]="P";position[from]="";
     selected=false;board.sync(position);showMarks([from,t]);
   }
+  function errorCode(i){
+    if(position[i]==="P")return "own-piece";
+    const from=index(scenario.from),sameFile=from%8===i%8;
+    if(state.current===1)return sameFile?"capture-straight":"capture-angle";
+    if(!sameFile)return "walk-diagonal";
+    if(i>from)return "walk-backwards";
+    if(position[i]||position[from-8])return "walk-blocked";
+    return "walk-distance";
+  }
+  function report(code){window.mmxPeaoContext?.record("escola",code);}
   function explainWrong(i){
     if(position[i]==="P")return "Esse peão é do mesmo lado que o seu. Escolha outra casa.";
     const from=index(scenario.from), sameFile=from%8===i%8;
@@ -74,13 +84,14 @@
     const step=current().step;
     if(lock||step===0||step===3||!scenario)return;
     if(i===index(scenario.from)){
+      if(!selected)report(null);
       selected=true;showMarks();
       setText(step===1||hint?"Agora escolha uma das casas com destaque.":"Agora escolha a casa de destino.");
       return;
     }
-    if(!selected){setText("Primeiro toque no peão branco que vai se mover.");return;}
-    if(!allowed().includes(i)){setText(explainWrong(i));return;}
-    lock=true;move(i);const p=current();p.step=step+1;if(step===2)p.done=true;persist();
+    if(!selected){report("select-first");setText("Primeiro toque no peão branco que vai se mover.");return;}
+    if(!allowed().includes(i)){report(errorCode(i));setText(explainWrong(i));return;}
+    report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2)p.done=true;persist();
     setText(active().success+(step===2?" Você concluiu a aula!":""));
     aid.hidden=true;next.hidden=false;next.textContent=step===2?"Ver conclusão":"Tentar sozinho";
   }

@@ -33,7 +33,7 @@
     let routes=["Veja se o caminho à frente do peão está livre.","Siga uma linha reta sem sair da coluna ou da linha.","Siga a diagonal: uma casa para o lado e uma para a frente ao mesmo tempo.","Conte duas casas numa direção e uma de lado.","Procure uma linha reta ou diagonal livre.","O rei anda só uma casa. Não entre numa casa atacada."];
     return pair("aventura:"+read("#missao-titulo"),"Aventura","Leia a missão e encontre a peça do exercício. Depois trace o caminho antes de tocar numa casa.",[routes[n]||"Releia o enunciado e conte uma casa por vez.","Conte a distância a partir da casa ao lado da peça, sem contar a casa onde ela começa."]);
   };
-  const matrix=()=>pair("matrix:"+read("#matrix-world .scene h3:last-of-type"),"Matrizes","Uma linha vai de lado a lado; uma coluna vai de cima a baixo. A casa certa fica onde as duas se encontram.",["Ache a linha pedida contando de cima para baixo. Pare nela e só então conte as colunas da esquerda para a direita.","Imagine o dedo descendo pela coluna e outro cruzando pela linha. Procure o ponto em que eles se encontram."]);
+  const matrix=()=>pair("matrix:"+mode("#matrix-world nav button")+":"+read("#matrix-world .scene h3:last-of-type"),"Matrizes","Uma linha vai de lado a lado; uma coluna vai de cima a baixo. A casa certa fica onde as duas se encontram.",["Ache a linha pedida contando de cima para baixo. Pare nela e só então conte as colunas da esquerda para a direita.","Imagine o dedo descendo pela coluna e outro cruzando pela linha. Procure o ponto em que eles se encontram."]);
   const logic=()=>{
     const n=mode("#logic-world nav button");
     const directions=["Comece no robô e imagine o primeiro passo. Cada seta anda uma casa. Não atravesse as pedras.","Leia quem poderia ter feito isso. Depois risque mentalmente quem estava em outro lugar.","Compare os dois primeiros números. Veja quanto cresceu e teste se o mesmo salto se repete até o fim.","Veja quais cores o enunciado diz que não podem ser. Elimine uma por vez.","Parta de onde a peça está e planeje uma seta por vez. Veja se a próxima casa está livre.","Separe a parte do ‘se’ da parte do ‘senão’. Aconteceu o que vem depois do ‘se’ ou não?"];
@@ -61,6 +61,45 @@
     direitos:()=>pair("direitos","Informações para responsáveis","Peça a um adulto para ler essa parte com você, se quiser saber mais sobre os cuidados do jogo.",["Você pode voltar para Aprender para praticar sem informar dados."])
   };
   let last="",cursor=0;
+  // Only a rule code, current activity, and hint index. No chat text or persistent attempt history.
+  let mistake=null;
+  const guidance={
+    "select-first":["Primeiro escolha a peça que vai se mover. A casa de chegada fica para o segundo toque.","Pense em pegar uma peça com a mão: primeiro você escolhe qual peça pegar, depois onde vai colocá-la."],
+    "capture-straight":["Você tentou capturar em frente. O peão só avança reto se a casa estiver vazia; para capturar, ele vai uma casa na diagonal.","Imagine um peão branco em a3. Se houver uma peça adversária em b4, ele pode capturá-la. Se estiver em a4, ela bloqueia o caminho."],
+    "own-piece":["Essa peça é do mesmo lado que a sua. Uma peça branca não captura outra branca; procure uma adversária.","Num jogo em equipes, peças da mesma cor jogam do mesmo lado. Compare as cores antes de escolher a casa."],
+    "capture-angle":["Na captura do peão, procure uma casa só, na diagonal e à frente, que esteja ocupada por uma peça adversária.","Desenhe um risquinho inclinado saindo da peça: ele vai uma casa para o lado e uma para a frente ao mesmo tempo."],
+    "walk-diagonal":["Você foi para outra coluna. Sem capturar, o peão não muda de coluna: ele anda reto para a frente.","Imagine o peão numa trilha estreita. Para caminhar, ele fica nessa trilha; só sai dela para capturar na diagonal."],
+    "walk-backwards":["Você tentou ir para trás. O peão branco avança em direção aos números maiores; o peão preto vai no sentido contrário.","Olhe os números na borda. Com as brancas, a próxima casa à frente tem um número maior, na mesma coluna."],
+    "walk-blocked":["Não dá para avançar se houver uma peça bem à frente, mesmo que ela seja do outro lado.","O peão não salta obstáculos. Se a frente está ocupada, veja se existe uma captura na diagonal. Se não, tente outra peça."],
+    "walk-distance":["Duas casas só no primeiro movimento do peão, se as duas estiverem livres. Depois ele avança uma por vez.","Compare dois peões: um ainda na casa inicial e outro que já saiu dela. Só o primeiro pode escolher avançar duas casas."],
+    "king-in-check":["A jogada deixaria seu rei atacado. Antes de mover, veja quem ameaça o rei e escolha uma jogada que o proteja.","Você pode tirar o rei do ataque, bloquear o caminho da ameaça ou capturar quem ameaça. Nem sempre as três opções estão disponíveis."],
+    "piece-move":["Essa casa não combina com o movimento da peça ou o caminho está bloqueado. Toque na peça para ver as casas permitidas.","Antes de tocar no destino, siga o caminho com os olhos. A maioria das peças não pula obstáculos; o cavalo é a exceção."],
+    "quiz-coordinate":["Você pode ter trocado os dois eixos. Leia primeiro a letra da coluna e só depois o número da linha.","Por exemplo, b3 é o encontro da coluna b com a linha 3. Use o mesmo jeito de conferir a casa desta pergunta."],
+    "quiz-choice":["Antes de tentar outra opção, diga para si mesmo o que a pergunta pede. Procure a alternativa que explica exatamente isso.","Elimine uma opção de cada vez: qual delas não obedece à regra que você viu no tabuleiro?"],
+    "matrix-row":["A linha saiu diferente da pedida. Conte as fileiras de cima para baixo e pare na linha da missão antes de procurar a coluna.","Imagine um prédio: primeiro encontre o andar. Só depois procure a porta certa naquele andar."],
+    "matrix-column":["Você achou a linha. Agora mantenha o dedo nela e conte as colunas da esquerda para a direita.","Imagine que já chegou ao andar certo: falta achar a porta. Não precisa mudar de fileira de novo."],
+    "logic-wall":["Uma das setas levou para fora da grade ou esbarrou numa pedra. Confira a próxima casa antes de colocar a seta.","Imagine o robô andando uma seta por vez. Assim que o caminho parar, troque só a primeira seta que causou o problema e tente de novo."],
+    "logic-goal":["As setas funcionaram, mas o robô não chegou ao tesouro. Compare a casa onde ele terminou com o destino.","Faça duas perguntas: ele precisa mudar de fila? E de coluna? Planeje um movimento de cada vez, evitando as pedras."],
+    "logic-condition":["Confira a palavra que muda a decisão: o enunciado diz que aconteceu ou que não aconteceu?","No exemplo ‘se estiver sol, vou brincar fora; senão, vou ler’, leia primeiro como está o tempo. Só depois escolha um caminho."],
+    "logic-sequence":["Não chute o próximo número. Descubra quanto muda de um número para o seguinte e veja se a mudança se repete.","Em 3, 6, 9, o salto é de 3 em 3. Descubra qual é o salto na sua sequência, sem copiar os números deste exemplo."],
+    "market-quantity":["O carrinho ainda não corresponde ao pedido. Compare o nome e a quantidade de cada item, um por vez.","Imagine a lista ao lado do carrinho. Para cada item, pergunte: faltou algum, sobrou algum ou coloquei algo que não foi pedido?"],
+    "market-budget":["Na compra, não basta o valor caber na carteira. Compare quanto sobra depois de pagar com o mínimo que a missão pede guardar.","Em um exemplo diferente, se você tem 10 moedas e gasta 4, sobram 6. Faça a mesma conta com os valores do seu carrinho."]
+  };
+  function record(scope,code){
+    const id=active().id;
+    if(id.split(":")[0]!==scope)return;
+    if(!code){if(mistake?.id===id)mistake=null;return;}
+    if(!Object.hasOwn(guidance,code))return;
+    if(mistake?.id===id&&mistake.code===code)return;
+    mistake={id,code,shown:0};
+  }
+  window.addEventListener("hashchange",()=>{mistake=null;last="";cursor=0;});
+  function resume(ctx){
+    if(ctx.id.startsWith("escola:"))return "Você está na aula “"+read("#escola-aula")+"”. Etapa atual: "+read("#escola-etapa")+". "+ctx.start;
+    if(ctx.id==="jogar")return "Você está na partida aberta. "+ctx.start;
+    if(ctx.id.startsWith("historias:"))return "Você está em Historinhas. "+read("#story-progress")+". "+ctx.start;
+    return "Você está em "+ctx.name+". "+ctx.start;
+  }
   function active(qs=""){
     let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch(_){hash="";}
     const el=document.getElementById(hash);
@@ -72,7 +111,7 @@
     return (routes[page]||routes.inicio)();
   }
   function intent(s){
-    if(/^(?:mais uma|outra) (?:dica|pista)$|^(?:nao entendi|pode repetir|de novo|mais uma explicacao)$|^(?:por que|porque) (?:eu )?errei$/.test(s))return "next";
+    if(/^(?:mais uma|outra) (?:dica|pista)$|^(?:(?:ainda )?nao entendi|pode repetir|me explica de novo|de novo|mais uma explicacao)$|^(?:por que|porque) (?:eu )?errei$/.test(s))return "next";
     if(/^(?:(?:peao(?: valente)?)[, ]+)?(?:me ajuda(?: aqui| nessa| com isso)?|me ajude(?: aqui| nessa| com isso)?|socorro no jogo|ajuda|dica|pista|(?:me (?:da|de)|quero|preciso de) (?:uma )?(?:dica|pista|ajuda)|como eu faco|como faco|o que eu faco|por onde comeco|estou travado|nao consigo|como (?:joga|jogar|funciona|passa|passar) (?:aqui|nesta (?:fase|atividade)|nessa (?:fase|atividade)|esta (?:fase|atividade)|essa (?:fase|atividade)))$/.test(s))return "help";
     const subject=/\b(esta|essa|este|esse|nesta|nessa|aqui|atividade|desafio|missao|fase|exercicio)\b/;
     if(subject.test(s)&&/^(?:como (?:comeco|eu comeco|passo|eu passo|faco|eu faco)|o que (?:eu )?(?:faco|preciso fazer)|me ajuda|estou travad[ao]|nao consigo)/.test(s))return "help";
@@ -80,11 +119,16 @@
   }
   function answer(s,board){
     const type=intent(s),ctx=active(s);
+    if(/^(?:onde (?:eu )?parei|de onde continuo|como continuo|continuar de onde parei)$/.test(s))return resume(ctx);
     if(!type){
       if(ctx.id==="trigo"&&/\b(dobro|acumulado|trigo)\b/.test(s))return ctx.start+" "+ctx.hints[0];
       return null;
     }
     if(ctx.id!==last){last=ctx.id;cursor=0;}
+    if(mistake?.id===ctx.id){
+      const hint=guidance[mistake.code][Math.min(mistake.shown,1)];mistake.shown++;
+      return hint;
+    }
     if(ctx.id==="jogar"&&type==="help")return board("dica")||ctx.start;
     if(type==="next"){cursor=Math.min(cursor+1,ctx.hints.length-1);return ctx.hints[cursor];}
     const start=/^(?:como|por onde|o que)/.test(s);
@@ -92,5 +136,5 @@
     const hint=ctx.hints[cursor];if(cursor===0&&ctx.hints.length>1)cursor=1;
     return hint;
   }
-  window.mmxPeaoContext={active,answer};
+  window.mmxPeaoContext={active,answer,record};
 })();

@@ -169,8 +169,8 @@ function ask(restoreFocus=false){
       const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
       b.onclick=()=>{
         if(quizLocked)return;
-        if(i!==c.a){b.classList.add("no");qs.textContent=mmxIncentivo()+" "+("⭐ ".repeat(pts));return;}
-        quizLocked=true;b.classList.add("ok");bankDone(c);pts++;
+        if(i!==c.a){window.mmxPeaoContext?.record("quiz",c.visual?"quiz-coordinate":"quiz-choice");b.classList.add("no");qs.textContent=mmxIncentivo()+" "+("⭐ ".repeat(pts));return;}
+        window.mmxPeaoContext?.record("quiz",null);quizLocked=true;b.classList.add("ok");bankDone(c);pts++;
         const final=qi===Q.length-1;
         remember("quiz",{Q,qi:final?-1:qi+1,pts});qs.textContent="Muito bem! "+("⭐ ".repeat(pts));
         celebrateVictory(final?"Quiz concluído!":"Resposta correta!",final?"trophy":"star");
@@ -400,14 +400,31 @@ answerCurrentBoard=function(q){
 let feedback="";
 function coaching(){if(!guide.checked){coach.textContent="Quer ajuda? Toque em Dica.";return}if(over){coach.textContent="Boa partida! Vamos jogar de novo?";return}if(think||(!local&&st.t!=="w")){coach.textContent=feedback||"Agora é a vez do adversário!";return}const m=legal(st).length>0;hint=null;marks();coach.textContent=(feedback?feedback+" ":"")+(inCheck(st)?"Seu rei está em xeque. Proteja-o nesta jogada.":m?"Precisa de ajuda? Peça uma pista ao Peão Valente.":"Fim da partida.");feedback=""}
 const shortRules={p:"Anda para frente e captura na diagonal.",n:"Salta em forma de L.",b:"Anda pelas diagonais.",r:"Anda em linha reta.",q:"Anda em linha reta ou diagonal.",k:"Anda uma casa por vez."};
-function click(i){if(over||think||(!local&&st.t!=="w"))return;const m=mv.find(x=>x.t===i);if(sel!==null&&m){go(m);return}const p=st.b[i];if(p&&isW(p)===(st.t==="w")){sel=i;mv=legal(st).filter(x=>x.f===i);if(guide.checked)coach.textContent=mv.length?pieceNames[p.toLowerCase()]+": "+shortRules[p.toLowerCase()]+" Escolha um ponto.":"Essa peça está bloqueada. Escolha outra."}else{if(guide.checked&&sel!==null){coach.textContent="Tente uma casa com ponto!";return}sel=null;mv=[];if(guide.checked)coaching()}marks()}
+function click(i){if(over||think||(!local&&st.t!=="w"))return;
+const report=code=>window.mmxPeaoContext?.record("jogar",code);
+const m=mv.find(x=>x.t===i);if(sel!==null&&m){report(null);go(m);return}
+const p=st.b[i];
+if(sel!==null&&(!p||isW(p)!==(st.t==="w"))){
+  const from=st.b[sel],file=sel%8===i%8,forward=st.t==="w"?i<sel:i>sel;
+  let code="piece-move";
+  if(pseudo(st).some(x=>x.f===sel&&x.t===i))code="king-in-check";
+  else if(from?.toLowerCase()==="p"){
+    if(file&&p&&forward)code="capture-straight";
+    else if(!forward)code="walk-backwards";
+    else if(file&&st.b[sel+(st.t==="w"?-8:8)])code="walk-blocked";
+    else if(file)code="walk-distance";
+    else if(!p)code="walk-diagonal";
+    else code="capture-angle";
+  }
+  report(code);
+}if(p&&isW(p)===(st.t==="w")){if(i!==sel)report(null);sel=i;mv=legal(st).filter(x=>x.f===i);if(guide.checked)coach.textContent=mv.length?pieceNames[p.toLowerCase()]+": "+shortRules[p.toLowerCase()]+" Escolha um ponto.":"Essa peça está bloqueada. Escolha outra."}else{if(guide.checked&&sel!==null){coach.textContent="Tente uma casa com ponto!";return}sel=null;mv=[];if(guide.checked)coaching()}marks()}
 function go(m){const old=st;const next=make(old,m);const threats=legal(next).filter(x=>x.t===m.t);feedback=threats.length?'Atenção: sua peça pode ser capturada. Observe as ameaças.':old.b[m.t]||m.x==='e'?'Você conseguiu uma captura! Observe a resposta.':'';hist.push(old);st=make(old,m);last=[m.f,m.t];sel=null;mv=[];hint=null;if(tm&&!run){run=true;lastT=Date.now()}apply(m,old);marks();after();coaching()}
 function after(){const r=status(st);if(r){finish(r);return}
 if(local){say((st.t==="w"?"Vez das brancas":"Vez das pretas")+(inCheck(st)?" — Xeque!":""));return}if(st.t==="b"){const g=gid;think=true;say(["Hmm… estou pensando 🤔","Boa jogada! Agora é a minha vez…","Deixa eu pensar…"][Math.floor(Math.random()*3)]);setTimeout(()=>{if(g!==gid)return;const m=choose(st,oi);think=false;if(over||!m)return;const old=st;st=make(old,m);last=[m.f,m.t];apply(m,old);marks();const r2=status(st);if(r2)finish(r2);else {say(inCheck(st)?"Xeque! Proteja o seu rei! 👑":"Sua vez!");coaching(inCheck(st)?"Seu rei está em xeque!":"Agora é sua vez!")}},450)}}
 function finish(r,w){if(over)return;over=true;run=false;think=false;let t;
 if(r==="mate")t=st.t==="b"?OPP[oi].lose:OPP[oi].win;else if(r==="time")t=w==="w"?"O seu tempo acabou! Mas você jogou bem. Vamos de novo?":"O meu tempo acabou! Você ganhou! 🎉";else t="Empatamos! Foi um jogo bem legal.";
 if(local)t=r==="mate"?(st.t==="w"?"Pretas venceram!":"Brancas venceram!"):r==="time"?(w==="w"?"Pretas venceram pelo tempo!":"Brancas venceram pelo tempo!"):"Empate!";$("ptxt").textContent=t;$("pimg").src=IMG[OPP[oi].k];$("pend").hidden=false;say(t);if(r==="mate"||r==="time"){const loser=r==="mate"?st.t:w;if(local||loser==="b")celebrateVictory(local?(loser==="w"?"Vitória das pretas":"Vitória das brancas"):"Você venceu o computador!",r==="mate"?"mate":"trophy");else celebrateVictory("Cada partida ensina algo novo!","effort")}else celebrateVictory("Boa partida!","effort");coaching()}
-function start(){feedback='';gid++;st=initial();hist=[];sel=null;mv=[];last=null;hint=null;over=false;think=false;run=false;tm=+$("ptime").value;clk={w:tm,b:tm};$("pend").hidden=true;
+function start(){window.mmxPeaoContext?.record("jogar",null);feedback='';gid++;st=initial();hist=[];sel=null;mv=[];last=null;hint=null;over=false;think=false;run=false;tm=+$("ptime").value;clk={w:tm,b:tm};$("pend").hidden=true;
 B.set(st.b);marks();clocks();say(local?"Vez das brancas — dois jogadores":OPP[oi].hi);$("pav").src=IMG[OPP[oi].k];$("pav").alt=OPP[oi].n;document.querySelectorAll(".ob").forEach((b,i)=>b.classList.toggle("on",!local&&i===oi));coaching("Vamos aprender jogando!")}
 OPP.forEach((o,i)=>{const b=document.createElement("button");b.className="ob";b.innerHTML="<img alt=''><b></b><small></small>";b.querySelector("img").src=IMG[o.k];b.querySelector("b").textContent=o.n;b.querySelector("small").textContent=o.l;b.onclick=()=>{local=false;oi=i;start()};$("opp").appendChild(b)});
 $("dois").onclick=()=>{local=true;start()};$("pnew").onclick=()=>start();$("pagain").onclick=()=>start();$("ptime").onchange=()=>start();
