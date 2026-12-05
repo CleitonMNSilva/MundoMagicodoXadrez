@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v56';
+const CACHE_NAME = 'mundo-magico-xadrez-v57';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -16,7 +16,7 @@ const APP_FILES = [
   "./aventuras40.js?v=41",
   
   "./style.css?v=40",
-  "./script.js?v=56",
+  "./script.js?v=57",
   "./pwa.js?v=10",
   "./manifest.webmanifest?v=51",
   "./personagem-peao.webp",
@@ -29,7 +29,7 @@ const APP_FILES = [
   "./personagem-cavalo.webp",
   "./personagem-torre.webp",
   "./fundo-xadrez.webp",
-  "./musica-mundo-magico.mp3",
+
   "./ElevenLabs_audio_elevenlabs-v4_Ol%C3%A1%2C%20pequeno%20ca_2026-12-03T05_22_23.mp3",
   "./cenario-castelo-reino.svg",
   "./cenario-floresta-magica.svg",
