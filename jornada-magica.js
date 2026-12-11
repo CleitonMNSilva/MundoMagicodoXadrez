@@ -1,1 +1,143 @@
-(()=>{"use strict";const get=id=>document.getElementById(id);try{const raw=localStorage.getItem("mmx-jornada-v1");const p=raw?JSON.parse(raw):{a:[],m:[],days:[]};if(!p||!Array.isArray(p.a)||!Array.isArray(p.m)||!Array.isArray(p.days))throw Error("dados inválidos");const count=(a,max)=>new Set(a.filter(n=>Number.isInteger(n)&&n>=0&&n<max)).size;const themes=count(p.a,9),missions=count(p.m,6),days=new Set(p.days.filter(d=>typeof d==="string"&&d.length>0)).size;get("themes").textContent=themes+"/9";get("missions").textContent=missions+"/6";get("days").textContent=days;get("message").textContent=themes+missions+days?"Parabéns por cada descoberta!":"Sua aventura está começando. Cada descoberta conta!";}catch(e){get("message").textContent="Não foi possível ler o progresso neste navegador.";}get("print").addEventListener("click",()=>window.print());})();
+(() => {
+ 'use strict';
+ const stages=JornadaFases;
+ const names=['Peão Valente','Rainha','Rei','Bispo','Cavalo','Torre'];
+ const ids=['peao','rainha','rei','bispo','cavalo','torre'];
+ const voices=['ElevenLabs_audio_elevenlabs-v4_Olá, pequeno ca_2026-12-03T05_22_23.mp3','voz-rainha.mp3.mp3','voz-rei.mp3.mp3','voz-bispo.mp3.mp3','voz-cavalo.mp3.mp3','voz-torre.mp3.mp3'];
+ const realms=['Reino dos Peões','Floresta dos Cavalos','Vale dos Bispos','Fortaleza das Torres','Castelo da Rainha','Reino do Rei','Mundo dos Números','Reino dos Detetives','Vila Dourada','Império dos Campeões'];
+ const topics=['Conheça as casas, as peças e como elas se movem.','Saltos e movimentos.','Capturas e diagonais.','Defesa e caminhos livres.','Estratégia.','Xeque e xeque-mate.','Matemática e matrizes.','Lógica e raciocínio.','Educação financeira.','Desafios avançados.'];
+ const key='mmx-jornada-mapa-piloto-v1';
+ const $=id=>document.getElementById(id);
+ const empty=()=>({avatar:0,progress:[]});
+ let data=empty(),active=null,attempts=0,hintUsed=false,finished=false,view='map',storageOK=true;
+ function warns(s){$('storage').hidden=false;$('storage').textContent=s;}
+ try {
+   const raw=localStorage.getItem(key);
+   if(raw){
+     const value=JSON.parse(raw);
+     if(!value || !Array.isArray(value.progress)) throw Error('progresso');
+     if(Number.isInteger(value.avatar)&&value.avatar>=0&&value.avatar<names.length)data.avatar=value.avatar;
+     for(let i=0;i<Math.min(value.progress.length,stages.length);i++){
+       const r=value.progress[i]; if(!r||r.id!==i+1||!Number.isInteger(r.stars)||r.stars<1||r.stars>3||!Number.isFinite(r.at)||r.at<0||r.at>Date.now()+86400000)break;
+       data.progress.push({id:r.id,stars:r.stars,at:r.at});
+     }
+   }
+ } catch{warns('Não foi possível ler o progresso salvo. Você pode jogar normalmente.');}
+ function save(){
+   try{localStorage.setItem(key,JSON.stringify(data));}catch{storageOK=false;warns('O navegador não conseguiu guardar este progresso. Ele pode sumir ao fechar a página.');}
+ }
+ const total=()=>data.progress.length;
+ const max=()=>Math.min(total()+1,stages.length);
+ const xp=rows=>rows.length*50;
+ const format=n=>n.toLocaleString('pt-BR');
+ function el(tag,text,cls){const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(cls)a.className=cls;return a;}
+ function setAvatar(){
+   $('hero-avatar').src='personagem-'+ids[data.avatar]+'.webp';
+   $('hero-avatar').alt=names[data.avatar];
+   Array.from($('avatar-list').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===data.avatar?'true':'false'));
+ }
+ names.forEach((name,i)=>{
+   const b=el('button');b.type='button';const img=el('img');img.src='personagem-'+ids[i]+'.webp';img.alt='';b.append(img,el('span',name));b.addEventListener('click',()=>{
+     data.avatar=i;save();setAvatar();$('avatar-status').textContent=name+' acompanha sua jornada.';
+     $('voice').pause();$('voice').src=voices[i];$('voice').hidden=false;
+   });$('avatar-list').append(b);
+ });
+ realms.forEach((name,i)=>{const o=el('option',name+' · '+(i*100+1)+'–'+format((i+1)*100));o.value=i;$('realm').append(o);});
+ function renderMap(){
+   const r=Number($('realm').value)||0;
+   $('realm-description').textContent=topics[r]+(r?' Conteúdo em preparo.':'');
+   $('map-xp').textContent=format(xp(data.progress))+' XP';
+   $('continue').textContent=total()===stages.length?'Rever a última fase':total()?'Continuar na fase '+max():'Começar a fase 1';
+   const nodes=[];
+   for(let n=r*100+1;n<=(r+1)*100;n++){
+     const li=el('li');let node;
+     if(n>stages.length){node=el('span',n+' · —','future');node.setAttribute('aria-label','Fase '+n+', em preparo');}
+     else{
+       const done=n<=total(),lock=n>max();
+       node=el('button',n+' '+(done?'★':lock?'🔒':'●'),done?'done':lock?'locked':'current');node.type='button';node.disabled=lock;
+       node.setAttribute('aria-label','Fase '+n+': '+stages[n-1].title+(done?', concluída':lock?', bloqueada':', próxima'));
+       node.addEventListener('click',()=>open(n));
+     }
+     li.append(node);nodes.push(li);
+   }
+   $('map').replaceChildren(...nodes);
+ }
+ function recap(){
+   const now=new Date(), mode=$('period').value;let start=0;
+   if(mode==='year')start=+new Date(now.getFullYear(),0,1);
+   if(mode==='month')start=+new Date(now.getFullYear(),now.getMonth(),1);
+   if(mode==='week')start=+new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7);
+   const rows=data.progress.filter(r=>r.at>=start&&r.at<=+now);
+   const cards=[];
+   const distinctDays=new Set(rows.map(r=>new Date(r.at).toLocaleDateString('pt-BR'))).size;
+   const medal=rows.some(r=>r.id===24);
+   for(const [label,n] of [['Fases concluídas',rows.length],['XP conquistado',xp(rows)],['Estrelas',rows.reduce((a,b)=>a+b.stars,0)],['Dias com conquistas',distinctDays],['Medalhas',medal?1:0]]){
+     const card=el('article');card.append(el('strong',format(n)),el('span',label));cards.push(card);
+   }
+   $('recap-cards').replaceChildren(...cards);
+   $('recap-message').textContent=medal?'🏅 Guardião do Primeiro Caminho: você concluiu as 24 fases de teste.':rows.length?'O Peão Valente diz: cada regra que você aprendeu abre um caminho novo.':'Nenhuma fase concluída neste período. Seu primeiro passo está no mapa.';
+   $('recap-message').classList.toggle('medal',medal);
+ }
+ function show(next,focus=true){
+   view=next;$('game').hidden=next!=='game';
+   for(const item of ['map','avatars','recap'])$('view-'+item).hidden=next!==item;
+   if(next!=='avatars')$('voice').pause();
+   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===next?'true':'false'));
+   if(next==='map')renderMap();if(next==='recap')recap();
+   if(focus)$(next==='game'?'game-title':next+'-title').focus();
+ }
+ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+ $('realm').addEventListener('change',renderMap);$('period').addEventListener('change',recap);
+ $('continue').addEventListener('click',()=>open(max()));$('game-back').addEventListener('click',()=>show('map'));
+ $('print-recap').addEventListener('click',()=>window.print());
+ $('reset').addEventListener('click',()=>{
+   if(window.confirm('Apagar apenas as fases, estrelas e personagem desta Jornada neste navegador?')){
+     data=empty();save();setAvatar();recap();$('recap-message').textContent='Progresso desta Jornada apagado.';
+   }
+ });
+ const pnames={peao:'peão',cavalo:'cavalo',torre:'torre',bispo:'bispo',rainha:'rainha',rei:'rei'};
+ const files='abcdefgh';
+ function board(moved=null){
+   const tiles=[], extra={...(active.pieces||{})};
+   if(active.from)extra[moved||active.from]='branca-'+active.piece;
+   for(let rank=8;rank>=1;rank--) for(let f=0;f<8;f++){
+     const sq=files[f]+rank, piece=extra[sq], marked=(active.marks||[]).includes(sq);
+     const b=el('button',undefined, (f+rank)%2?'dark':'light');b.type='button';b.dataset.square=sq;
+     if(!moved&&active.from===sq)b.classList.add('origin');
+     if(marked&&!moved)b.classList.add('mark');
+     if(moved===sq)b.classList.add('target');
+     let desc=sq;
+     if(piece){const [side,p]=piece.split('-');const img=el('img');img.src='peca-'+piece+'.svg';img.alt='';b.append(img);desc+=', '+pnames[p]+' '+(side==='branca'?'das brancas':'das pretas');}
+     if(marked&&!moved)desc+=', destino marcado';
+     if(!moved&&active.from===sq)desc+=', peça que vai mover';
+     b.setAttribute('aria-label',desc);b.append(el('small',sq));b.disabled=finished;b.addEventListener('click',()=>answer(sq));tiles.push(b);
+   }
+   $('board').replaceChildren(...tiles);
+ }
+ function open(n){
+   if(!Number.isInteger(n)||n<1||n>max()||n>stages.length)return;
+   active=stages[n-1];attempts=0;hintUsed=false;finished=false;
+   $('game-title').textContent='Fase '+n+' · '+active.title;
+   $('lesson').textContent=active.lesson;$('task').textContent=active.task;
+   $('hint').textContent=active.hint;$('hint').hidden=true;$('hint-button').hidden=false;
+   $('game-status').textContent=n<=total()?'Modo treino: esta fase já deu XP.':'';
+   $('advance').hidden=true;board();show('game');
+ }
+ function hint(){if(finished)return;hintUsed=true;$('hint').hidden=false;}
+ $('hint-button').addEventListener('click',hint);
+ function answer(sq){
+   if(finished||view!=='game')return;
+   if(sq===active.from){$('game-status').textContent='Agora toque na casa de destino.';return;}
+   if(!active.answers.includes(sq)){
+     attempts++;$('game-status').textContent='Ainda não. Veja a pista e tente outra casa.';hint();return;
+   }
+   const fresh=active.id===total()+1;
+   if(fresh){data.progress.push({id:active.id,stars:!hintUsed?3:attempts<=1?2:1,at:Date.now()});save();}
+   finished=true;board(active.from?sq:null);
+   if(!active.from)$('board').querySelector('[data-square="'+sq+'"]').classList.add('target');
+   $('game-status').textContent=(fresh?'Fase concluída! +50 XP.':'Você acertou no treino! O XP não foi contado de novo.')+(fresh&&active.id===24?' Medalha Guardião do Primeiro Caminho!':'');
+   $('hint-button').hidden=true;$('advance').hidden=false;$('advance').textContent=active.id===stages.length?'Ver conquistas':'Próxima fase';$('advance').focus();
+ }
+ $('advance').addEventListener('click',()=>active.id<stages.length?open(active.id+1):show('recap'));
+ setAvatar();show('map',false);
+})();
