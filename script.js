@@ -263,11 +263,12 @@ const contextual=answerCurrentBoard(q);if(contextual){reply(contextual);return;}
 if(!l&&/^(?:nao entendi|me explica de novo|explica de novo|explique de novo|pode repetir|conte mais|mais|de novo)$/.test(q))l=lessons.find(x=>x[0]===topic);
 if(l){topic=l[0];reply(l[2]);}
 else if(/^(oi|ola|bom dia|boa tarde|boa noite|obrigad[oa])(?: peao valente)?$/.test(q))reply("Oi! Posso explicar uma regra do xadrez ou ajudar com uma dica para a partida.");
-else {topic="";reply("Não sei responder a essa pergunta. Quer aprender um movimento do xadrez ou pedir uma dica para a partida?");}
+else {topic="";reply("Não entendi qual parte você quer praticar. Me diga o nome da peça, a casa no tabuleiro ou o jogo que você abriu. Por exemplo: ‘Como o bispo anda?’ ou ‘O que eu posso aprender aqui?’");}
 }
 function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true});}
-function sizeTutor(){const v=window.visualViewport;if(v)box.style.setProperty("--tutor-visible-height",v.height+"px");}
+function sizeTutor(){const v=window.visualViewport;if(v){box.style.setProperty("--tutor-visible-height",v.height+"px");box.style.setProperty("--tutor-visible-top",Math.max(0,v.offsetTop)+"px");}}
 window.visualViewport?.addEventListener("resize",sizeTutor);
+window.visualViewport?.addEventListener("scroll",sizeTutor);
 fab.onclick=()=>{if(!box.hidden){close();return;}sizeTutor();const ctx=window.mmxPeaoContext?.active();$("tutor-context").textContent=ctx?"Ajudando em: "+ctx.name:"Guia do jogo";box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length)reply(greeting);$("tutor-close").focus({preventScroll:true});};
 $("tutor-close").onclick=close;
 $("tutor-ajudar").onclick=()=>ask("Me ajuda?");
@@ -361,14 +362,15 @@ return why}
 function explain(m){const p=st.b[m.f].toLowerCase();return "Experimente mover "+({p:"o peão",n:"o cavalo",b:"o bispo",r:"a torre",q:"a dama",k:"o rei"}[p])+" de "+coordName(m.f)+" para "+coordName(m.t)+". "+lesson(st,m)}
 answerCurrentBoard=function(q){
   const squares=[...q.matchAll(/\b([a-h])\s*([1-8])\b/g)].map(m=>(8-Number(m[2]))*8+"abcdefgh".indexOf(m[1]));
-  const move=/\b(mexer|mover|movimentar|andar|jogar|jogada|ir|levar|capturar|comer|bloquead[ao]|pres[ao]|posso|por que|porque)\b/.test(q);
+  const move=/\b(mexer|movo|mover|movimentar|anda|andar|jogar|jogada|ir|levar|capturar|comer|bloquead[ao]|pres[ao])\b/.test(q);
   const turn=/\b(vez de quem|quem joga|quem tem a vez|minha vez|de quem e a vez)\b/.test(q);
   const check=/\b(?:estou|esta|estamos|rei ta|estou mesmo) em xeque\b/.test(q)||/\b(?:meu rei|rei) (?:esta|ta) em xeque\b/.test(q);
   const tip=/\b(dica|pista|sugestao|me ajuda a jogar)\b/.test(q);
   const refers=/\b(essa|esta|esse|este|aqui|nesta|selecionad[ao])\b/.test(q);
   if(tip&&/\b(matematica|logica|dinheiro|financas|ciencia|escola|prova)\b/.test(q)&&!/\b(jogo|partida|tabuleiro|xadrez)\b/.test(q))return null;
+  const namedPiece=/\b(peao|cavalo|bispo|torre|dama|rainha|rei|peca)\b/.test(q);
   const boardSquare=squares.length&&(move||squares.length>=2&&/\b(para|ate|pra)\b/.test(q)||/\b(peca|casa|tabuleiro)\b/.test(q)||/^[a-h][1-8]$/.test(q));
-  if(!(tip||turn||check||boardSquare||move&&refers))return null;
+  if(!(tip||turn||check||boardSquare||move&&refers&&namedPiece))return null;
   const playSection=$("jogar"), routed=document.getElementById(location.hash.slice(1));
   const view=$("pg").getBoundingClientRect(),boardVisible=view.width>0&&view.top<innerHeight/2&&view.bottom>100;
   if(playSection.hidden||!st||!(routed&&playSection.contains(routed))&&sel===null&&!boardVisible)return "Abra a seção Jogar para eu olhar a posição da sua partida.";

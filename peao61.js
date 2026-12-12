@@ -120,6 +120,18 @@
   }
   function answerText(s,board,ctx){
     const type=intent(s);
+    const other=/\b(matematica|matrizes|logica|dinheiro|financas|ciencia|prova|historia|portugues)\b/.test(s);
+    const specific=/\b(peao|cavalo|bispo|torre|rei|dama|rainha|abertura|roque|xeque|captura|promocao)\b/.test(s);
+    if(/\b(?:como (?:eu )?sei se (?:a|uma|minha) jogada e boa|como (?:faz|fazer|escolher) (?:a |uma )?boa jogada|o que (?:e|faz) uma (?:boa jogada|jogada boa))\b/.test(s)){
+      return "Antes de mover, faça três perguntas: meu rei fica seguro? A outra pessoa pode capturar essa peça? O que essa jogada melhora? Por exemplo, um cavalo perto do centro costuma enxergar mais casas. Na partida, diga de qual casa quer sair e aonde quer ir que eu confiro a jogada com você.";
+    }
+    const orientation=/\b(?:por onde (?:eu )?(?:comeco|comecar)|o que (?:voce )?pode me ensinar|o que (?:eu )?posso aprender|como (?:eu )?(?:comeco|comecar) (?:a |no |pra |para )?(?:aprender|jogar|xadrez)|(?:me ensine|me ensina) (?:a jogar|xadrez|desde o inicio)|quero aprender (?:a jogar|xadrez))\b/.test(s)
+      || /^(?:me ensina|me ensine|quero aprender|sou iniciante|nunca joguei|nao sei jogar|nao sei nada|como (?:eu )?jogo xadrez)[?.! ]*$/.test(s);
+    if(orientation&&!specific&&!other){
+      if(ctx.id==="jogar")return "Vamos do começo. As brancas jogam primeiro e cada lado joga uma vez. Escolha “Peão Valente · Bem fácil”, toque no peão branco em e2 e depois em e4: no primeiro movimento ele pode andar duas casas se estiverem livres. Se preferir ver um exemplo antes, vá em Aprender: lá eu mostro a jogada e deixo você tentar.";
+      if(ctx.id==="inicio"||ctx.id.startsWith("escola:")||ctx.id==="pecas")return "Comece em Aprender. A primeira aula é a do cavalo: eu mostro o salto em L, depois você tenta no tabuleiro. Quando acertar, passa para o bispo. Não precisa saber jogar ainda.";
+      return "Se quiser aprender xadrez do zero, toque em Aprender. Se quiser ajuda nesta tela, posso começar por aqui: "+ctx.start;
+    }
     if(/^(?:onde (?:eu )?parei|de onde continuo|como continuo|continuar de onde parei)$/.test(s))return resume(ctx);
     if(!type){
       if(ctx.id==="trigo"&&/\b(dobro|acumulado|trigo)\b/.test(s))return ctx.start+" "+ctx.hints[0];

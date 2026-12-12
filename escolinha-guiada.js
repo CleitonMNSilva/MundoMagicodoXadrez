@@ -43,6 +43,47 @@ $('board').addEventListener('keydown',e=>{
  if(i<0||j<0||j>63||(Math.abs(delta)===1&&Math.floor(i/8)!==Math.floor(j/8)))return;
  e.preventDefault();e.target.tabIndex=-1;const dest=$('board').children[j];dest.tabIndex=0;dest.focus();
 });
+let celebrationTimer=0, soundContext;
+function clearReward(){clearTimeout(celebrationTimer);$('reward').hidden=true;$('reward').replaceChildren();}
+function celebrate(earned){
+ let enable=true;
+ try{enable=JSON.parse(localStorage.getItem('mmx-resume-v1')||'{}')?.effects!==false;}catch{}
+ clearReward();
+ if(!enable)return;
+ const reward=$('reward');const badge=document.createElement('strong');
+ badge.textContent=earned?'⭐ +1 estrela':'🎆 Boa jogada!';
+ reward.append(badge);reward.hidden=false;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   ['#e46e26','#be2980','#1a7e68','#e8ad13','#574bc0','#ba3d2d'].forEach((color,i)=>{
+     [0,1,2].forEach((ring)=>{
+       const spark=document.createElement('i');
+       spark.style.setProperty('--spark-dir',(i*60+ring*19)+'deg');
+       spark.style.setProperty('--spark-radius',(36+ring*21)+'px');
+       spark.style.setProperty('--spark-color',color);
+       reward.append(spark);
+     });
+   });
+ }
+ celebrationTimer=setTimeout(clearReward,1050);
+ try{
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   soundContext??=new Audio();const ac=soundContext;
+   const play=()=>{
+     const t=ac.currentTime+.02;
+     const length=.28,b=ac.createBuffer(1,Math.floor(ac.sampleRate*length),ac.sampleRate),w=b.getChannelData(0);
+     for(let i=0;i<w.length;i++)w[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.035));
+     const noise=ac.createBufferSource(), low=ac.createBiquadFilter(), gain=ac.createGain();
+     noise.buffer=b;low.type='lowpass';low.frequency.value=850;gain.gain.value=.23;
+     noise.connect(low).connect(gain).connect(ac.destination);noise.start(t);
+     [523.25,659.25,783.99].forEach((f,i)=>{
+       const osc=ac.createOscillator(),g=ac.createGain(),start=t+.08+i*.085;
+       osc.type='triangle';osc.frequency.value=f;g.gain.setValueAtTime(.0001,start);g.gain.linearRampToValueAtTime(.035,start+.02);g.gain.exponentialRampToValueAtTime(.0001,start+.16);
+       osc.connect(g).connect(ac.destination);osc.start(start);osc.stop(start+.17);
+     });
+   };
+   if(ac.state==='running')play();else ac.resume().then(play).catch(()=>{});
+ }catch{}
+}
 function outline(){
  $('list').replaceChildren(...aulas.map((a,i)=>{
   const li=document.createElement('li');
@@ -50,14 +91,14 @@ function outline(){
   else li.textContent=a.title+' · a seguir';
   return li;
  }));
- $('progress').textContent=completed+' de '+aulas.length+' aulas';
+ $('progress').textContent=completed+' de '+aulas.length+' aulas'+(completed?' · ⭐ '+completed:'');
 }
 function status(t){$('status').textContent=t;}
 function instructor(title,t){$('step').textContent=title;$('text').textContent=t;}
 function primary(t,hide=false){$('primary').textContent=t;$('primary').hidden=hide;}
 function open(i,feedback='',focus=true){
  if(i<0||i>completed||i>=aulas.length)return;
- clearTimeout(timer);lesson=i;part=0;picked=false;demoStep=0;mode='explain';done=false;
+ clearTimeout(timer);clearReward();lesson=i;part=0;picked=false;demoStep=0;mode='explain';done=false;
  const a=curr();
  $('chapter').textContent=label[a.group]+' · Aula '+(i+1);
  $('title').textContent=a.title;$('intro').textContent=a.why;
@@ -107,19 +148,20 @@ function choose(sq){
  }
  mode='moving';primary('',true);$('help').hidden=true;showBoard(move(pos,from,sq,prom),{from,to:sq,highlight:true});
  if(part+1<a.path.length){
-  status('Isso! Agora pratique a captura.');
+  celebrate(false);status('Isso! Agora pratique a captura.');
   timer=setTimeout(()=>{part++;tryNow(true,'Avanço certo. Agora pratique a captura.');},950);
   return;
  }
- if(lesson===completed){completed++;save();outline();}
- status('Acertou! '+a.prize);
+ const earned=lesson===completed;
+ if(earned){completed++;save();outline();}
+ celebrate(earned);status('Acertou! '+(earned?'Você ganhou uma estrela. ':'')+a.prize);
  timer=setTimeout(()=>{
   if(lesson+1<aulas.length)open(lesson+1,'Acertou na aula anterior. '+a.prize);
   else finish();
  },1100);
 }
 function finish(){
- clearTimeout(timer);done=true;mode='finished';$('chapter').textContent='Trilha concluída';
+ clearTimeout(timer);clearReward();done=true;mode='finished';$('chapter').textContent='Trilha concluída';
  $('title').textContent='Você completou a primeira trilha!';
  $('intro').textContent='Você aprendeu a mover as peças, abriu partidas, estudou dois jogos clássicos e praticou como pensar antes de jogar.';
  instructor('Leve isso para a sua partida','Antes de tocar numa peça, procure uma ameaça, escolha duas jogadas possíveis e compare.');
