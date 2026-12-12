@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v65';
+const CACHE_NAME = 'mundo-magico-xadrez-escolinha-guiada-v1';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -10,6 +10,11 @@ const APP_FILES = [
   "./voz-torre.mp3.mp3",
   "./",
   "./index.html",
+  "./escolinha-guiada.html",
+  "./escolinha-guiada.js",
+  "./escolinha-aulas.js",
+  "./escolinha-guiada.css",
+  "./jornada-magica.css",
   "./numeros.js?v=37",
   
   "./aventuras40.js?v=62",

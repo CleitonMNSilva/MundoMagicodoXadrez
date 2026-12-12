@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#163e32"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Escolinha do Peão Valente</title><link rel="icon" href="peao-valente-192.png"><link rel="stylesheet" href="jornada-magica.css"><link rel="stylesheet" href="escolinha-guiada.css"><script src="escolinha-aulas.js" defer></script><script src="escolinha-guiada.js" defer></script></head>
+<body><header class="top"><a href="index.html#inicio">♟ Mundo Mágico do Xadrez</a><span>Cópia de teste</span></header>
+<main><div class="school-head"><div><p class="label">Aprender xadrez</p><h1>Escolinha do Peão Valente</h1><p>Veja, faça no tabuleiro e avance.</p></div><img src="personagem-peao.webp" alt="" width="100" height="100"></div>
+<p id="school-warning" hidden role="alert"></p>
+<section class="school-lesson" aria-labelledby="school-title"><div class="row"><p id="school-chapter"></p><strong id="school-progress"></strong></div>
+<h2 id="school-title" tabindex="-1"></h2>
+<p id="school-intro"></p>
+<div class="school-move" id="school-instruction"><strong id="school-step"></strong><p id="school-text"></p></div>
+<div class="board school-board" id="school-board" role="group" aria-label="Tabuleiro da aula"></div>
+<p id="school-status" role="status" aria-live="polite"></p>
+<div class="row school-buttons"><button id="school-primary" class="cta" type="button"></button><button id="school-help" type="button" hidden>Pista do Peão</button></div>
+<audio id="school-voice" controls preload="none" src="peao-regra-piloto.mp3" aria-label="Gravação original: regra do peão" hidden></audio>
+<p id="school-source" hidden></p>
+</section>
+<details class="school-outline"><summary>Ver trilha de aulas</summary><ol id="school-list"></ol></details>
+</main><footer>O progresso da Escolinha fica neste navegador. · Projeto idealizado por Cleiton M N Silva</footer>
+</body></html>
