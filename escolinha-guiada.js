@@ -163,7 +163,7 @@ function choose(sq){
 function finish(){
  clearTimeout(timer);clearReward();done=true;mode='finished';$('chapter').textContent='Trilha concluída';
  $('title').textContent='Você completou a primeira trilha!';
- $('intro').textContent='Você aprendeu a mover as peças, abriu partidas, estudou dois jogos clássicos e praticou como pensar antes de jogar.';
+ $('intro').textContent='Você aprendeu a mover as peças, abriu partidas, estudou dois jogos clássicos, saiu de um xeque e deu xeque-mate.';
  instructor('Leve isso para a sua partida','Antes de tocar numa peça, procure uma ameaça, escolha duas jogadas possíveis e compare.');
  $('board').hidden=true;$('voice').hidden=true;$('help').hidden=true;$('source').hidden=true;
  status('Use a trilha de aulas abaixo para revisar.');primary('Rever a primeira aula');outline();$('title').focus();

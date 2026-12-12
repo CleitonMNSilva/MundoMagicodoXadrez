@@ -63,7 +63,15 @@ const EscolaGuiada = (() => {
   lesson(3,'Raciocínio: veja a ameaça antes de atacar','Quando uma peça está ameaçada, não saia capturando sem olhar. Veja quem está atacando e compare dois destinos.',
    'A torre preta de c8 mira o bispo branco em c4. Mover o bispo para b5 tira a peça da coluna ameaçada.',
    [mini('c8r c4B h1K g8k'),'c4','b5',[['c7','c6','c5','c4']]],
-   [[mini('f8r f4B h1K g8k'),'f4',['e3','d2','c1','e5','d6','c7','g3','h2','g5','h6']]],'Encontre uma casa segura para o bispo de f4.','Não fique na coluna f, e não termine ao lado do rei preto. Compare duas diagonais antes de tocar.','Você leu a ameaça e escolheu uma saída em vez de jogar por impulso.')
+   [[mini('f8r f4B h1K g8k'),'f4',['e3','d2','c1','e5','d6','c7','g3','h2','g5','h6']]],'Encontre uma casa segura para o bispo de f4.','Não fique na coluna f, e não termine ao lado do rei preto. Compare duas diagonais antes de tocar.','Você leu a ameaça e escolheu uma saída em vez de jogar por impulso.'),
+  lesson(3,'Xeque: proteja o rei','Se uma peça ameaça seu rei, você precisa tirar o rei do xeque antes de pensar em atacar. Contra uma torre distante, às vezes dá para colocar outra peça na frente.',
+   'A torre preta de e8 mira o rei em e1. Veja o bispo sair de c1 e parar em e3: ele fecha a coluna e protege o rei.',
+   [mini('e1K h8k e8r c1B'),'c1','e3',[['e2','e3','e4','e5','e6','e7']]],
+   [[mini('d1K h8k d8r f1B'),'f1',['d3']]],'A torre de d8 ameaçou o rei de d1. Use o bispo branco para bloquear o ataque.','Siga a diagonal do bispo de f1 passando por e2. Em que casa ele cruza a coluna d?','Seu bispo entrou entre a torre e o rei. As brancas saíram do xeque.'),
+  lesson(3,'Xeque-mate: rei e rainha em equipe','Xeque-mate é quando o rei está ameaçado e não tem saída. A rainha pode dar o último xeque, mas precisa de proteção se ficar ao alcance do rei adversário.',
+   'A rainha vai de g5 a g7 e dá xeque ao rei preto de h8. Ela cobre g8 e h7. O rei branco em f6 protege a rainha em g7.',
+   [mini('h8k f6K g5Q'),'g5','g7',[['h8','g8','h7']]],
+   [[mini('a8k c6K b5Q'),'b5',['b7']]],'Agora o rei preto está no outro canto. Dê xeque-mate com a rainha de b5.','Procure uma casa da coluna b que o rei branco de c6 protege. A rainha precisa também atacar o rei de a8.','Xeque-mate! A rainha fechou as saídas e o rei branco protegeu a última jogada.')
  ]};
 })();
 
