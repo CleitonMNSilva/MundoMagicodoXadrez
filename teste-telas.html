@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de telas · Mundo Mágico do Xadrez</title>
+<style>body{font:16px system-ui;background:#f6f8ef;color:#123e38;margin:2rem auto;max-width:90%}iframe{border:0}article{overflow:auto;margin:1rem 0}button{padding:1em;border-radius:1em;background:#124f42;color:white}li{padding:.3em}strong{color:#a4311d}</style>
+<h1>Teste de telas</h1><p>O teste abre o jogo em três larguras e mede se há conteúdo que ultrapassa a tela. Use um perfil de teste, pois o jogo salva o progresso localmente. As medidas não avaliam a aprendizagem nem a resposta ao toque.</p>
+<button>Verificar telas</button><ol aria-live="polite"></ol><article></article>
+<script>
+const button=document.querySelector('button'),log=document.querySelector('ol'),area=document.querySelector('article');
+button.onclick=async()=>{
+ button.disabled=true;log.replaceChildren();
+ try{
+ for(const [width,height] of [[360,800],[768,1024],[1366,768]]){
+ const frame=document.createElement('iframe');frame.width=width;frame.height=height;frame.title='Jogo em '+width+' pixels';
+ const loaded=new Promise(resolve=>frame.onload=resolve);
+ frame.src='./index.html#escola';area.replaceChildren(frame);await loaded;
+ const doc=frame.contentDocument,win=frame.contentWindow;
+ for(const page of ['inicio','escola','jogar','quiz','pecas','aventura','historia','adultos','mundos','logica','financas','matrix-lab','reino','historias','privacidade','direitos']){
+ win.location.hash=page;await new Promise(resolve=>setTimeout(resolve,180));
+ const root=doc.documentElement,section=page==='inicio'?doc.querySelector('.hero'):doc.getElementById(page);
+ const ok=section?.getClientRects().length&&root.scrollWidth<=root.clientWidth+1&&doc.querySelectorAll('.escola-aulas button').length===15;
+ const item=document.createElement('li'),line=document.createElement(ok?'span':'strong');
+ line.textContent=width+' px · '+page+' · '+(ok?'OK':'Revisar')+' ('+root.scrollWidth+' / '+root.clientWidth+' px)';
+ item.append(line);log.append(item);
+ }
+ }
+ }finally{area.replaceChildren();button.disabled=false;button.textContent='Repetir teste'}
+};
+</script></html>

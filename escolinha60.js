@@ -161,9 +161,14 @@
     }
     if(!selected){if(state.current===7&&position[i]==="P"){setText("Há um peão na frente deste. Procure o caminho livre.");return;}report("select-first");setText("Primeiro toque na peça branca que vai se mover.");return;}
     if(!allowed().includes(i)){if(scenario.dest&&(step===1||active().piece)){setText(step===1?"Repita de "+scenario.from+" até "+scenario.dest+".":active().rule+" Tente de novo ou peça uma pista.");return;}report(errorCode(i));setText(explainWrong(i));return;}
-    report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2){p.done=true;celebrateVictory(active().name,"medal");}persist();
+    report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2){p.done=true;updateTotal();celebrateVictory(active().name,"medal");}persist();
     setText(active().success+(step===2?" Você concluiu a aula!":""));
     aid.hidden=true;next.hidden=false;next.textContent=step===2?"Ver conclusão":"Tentar sozinho";
+  }
+  function updateTotal(){
+    $("escola-total").textContent=state.progress.filter(x=>x.done).length+" de "+lessons.length+" aulas concluídas";
+    $("escola-adult-total").textContent=$("escola-total").textContent;
+    $("escola-medidor").value=state.progress.filter(x=>x.done).length;
   }
   function show(focus=false){
     const p=current(),l=active();
@@ -173,9 +178,7 @@
     $("escola-aula").textContent=l.name;stage.textContent=labels[p.step];
     $("escola-regra").textContent=l.rule;
     $("escola-instrucao").textContent=scenario?(p.step===0?"Toque em Mostrar movimento para ver no tabuleiro.":scenario.text):"Você demonstrou o movimento no tabuleiro. Pode repetir para treinar ou seguir.";
-    $("escola-total").textContent=state.progress.filter(x=>x.done).length+" de "+lessons.length+" aulas concluídas";
-    $("escola-adult-total").textContent=$("escola-total").textContent;
-    $("escola-medidor").value=state.progress.filter(x=>x.done).length;
+    updateTotal();
     lessons.forEach((_,i)=>{
       const b=$("escola-aula-"+i);
       b.setAttribute("aria-pressed",String(i===state.current));

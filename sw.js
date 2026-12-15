@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v67';
+const CACHE_NAME = 'mundo-magico-xadrez-v68';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -17,7 +17,7 @@ const APP_FILES = [
   "./style.css?v=67",
   "./script.js?v=67",
   "./pwa.js?v=10",
-  "./escolinha60.js?v=67",
+  "./escolinha60.js?v=68",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",
@@ -85,6 +85,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
+    if(!['', 'index.html'].includes(url.pathname.split('/').pop()))return;
     event.respondWith(fetch(request,{cache:'no-cache'}).then((response) => {
       if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)); }
       return response;
