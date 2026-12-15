@@ -19,11 +19,16 @@
       success: "Isso! O peão capturou na diagonal uma peça do outro lado."
     }
   ];
+  lessons.push(...[{"name":"Torre","rule":"A torre anda em linha reta, na horizontal ou vertical, sem saltar peças.","piece":"R","demo":{"from":"a1","dest":"a5","text":"Veja: de a1 até a5."},"guided":{"from":"a1","dest":"a5","text":"Repita: de a1 até a5."},"solo":{"from":"d4","dest":"g4","text":"Agora leve a peça de d4 até g4."},"success":"Muito bem! Você realizou o movimento."},{"name":"Bispo","rule":"O bispo anda na diagonal, sem saltar peças.","piece":"B","demo":{"from":"c1","dest":"f4","text":"Veja: de c1 até f4."},"guided":{"from":"c1","dest":"f4","text":"Repita: de c1 até f4."},"solo":{"from":"d4","dest":"b6","text":"Agora leve a peça de d4 até b6."},"success":"Muito bem! Você realizou o movimento."},{"name":"Cavalo","rule":"O cavalo anda em L: duas casas em uma direção e uma de lado. Pode saltar peças.","piece":"N","demo":{"from":"b1","dest":"c3","text":"Veja: de b1 até c3."},"guided":{"from":"b1","dest":"c3","text":"Repita: de b1 até c3."},"solo":{"from":"d4","dest":"f5","text":"Agora leve a peça de d4 até f5."},"success":"Muito bem! Você realizou o movimento."},{"name":"Rainha","rule":"A rainha anda em linha reta ou diagonal, sem saltar peças.","piece":"Q","demo":{"from":"d1","dest":"h5","text":"Veja: de d1 até h5."},"guided":{"from":"d1","dest":"h5","text":"Repita: de d1 até h5."},"solo":{"from":"d4","dest":"d7","text":"Agora leve a peça de d4 até d7."},"success":"Muito bem! Você realizou o movimento."},{"name":"Rei","rule":"O rei anda uma casa em qualquer direção, desde que não fique ameaçado.","piece":"K","demo":{"from":"e1","dest":"f1","text":"Veja: de e1 até f1."},"guided":{"from":"e1","dest":"f1","text":"Repita: de e1 até f1."},"solo":{"from":"d4","dest":"e5","text":"Agora leve a peça de d4 até e5."},"success":"Muito bem! Você realizou o movimento."}]);
   const labels=["1. Veja o exemplo","2. Pratique com ajuda","3. Tente sozinho","Aula concluída"];
   const names=["demo","guided","solo"];
-  const empty=()=>({current:0, progress:[{step:0,done:false},{step:0,done:false}]});
+  const empty=()=>({current:0, progress:lessons.map(()=>({step:0,done:false}))});
   const valid=x=>x&&lessons[x.current]&&Array.isArray(x.progress)&&x.progress.length===lessons.length&&x.progress.every(p=>p&&Number.isInteger(p.step)&&p.step>=0&&p.step<=3&&typeof p.done==="boolean");
   let state=valid(resumeData.school60)?resumeData.school60:empty();
+  if(!valid(resumeData.school60)&&Array.isArray(resumeData.school60?.progress)){resumeData.school60.progress.slice(0,2).forEach((p,i)=>{if(p&&Number.isInteger(p.step)&&p.step>=0&&p.step<=3&&typeof p.done==="boolean")state.progress[i]=p;});}
+  $("escola-medidor").max=lessons.length;
+  const group=$("escola-aula-0").parentElement;
+  lessons.slice(2).forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.id="escola-aula-"+(i+2);b.textContent=l.name;group.appendChild(b);});
   let selected=false, played=false, hint=false, lock=false, scenario=null, position=[];
   const feedback=$("escola-resposta"), next=$("escola-seguir"), aid=$("escola-pista");
   const stage=$("escola-etapa"), boardEl=$("escola-board");
@@ -63,7 +68,7 @@
   function active(){return lessons[state.current];}
   function describe(){
     for(let i=0;i<64;i++){
-      const p=position[i], kind=p==="P"?"peão branco":p==="p"?"peão preto":"casa vazia";
+      const p=position[i], kind=({P:"peão branco",p:"peão preto",R:"torre branca",B:"bispo branco",N:"cavalo branco",Q:"rainha branca",K:"rei branco"}[p]||"casa vazia");
       cell(i).setAttribute("aria-label",coord(i)+", "+kind+(selected&&scenario&&index(scenario.from)===i?", selecionado":""));
     }
   }
@@ -75,7 +80,7 @@
   }
   function allowed(){
     const from=index(scenario.from),file=from%8;
-    if(current().step===1&&scenario.dest)return [index(scenario.dest)];
+    if(scenario.dest&&(current().step===1||active().piece))return [index(scenario.dest)];
     if(state.current===0){
       const good=[];
       if(from>=8&&!position[from-8]){good.push(from-8);if(Math.floor(from/8)===6&&!position[from-16])good.push(from-16);}
@@ -86,7 +91,7 @@
   function setText(t){feedback.textContent=t;}
   function move(t){
     const from=index(scenario.from);
-    board.move(from,t);position[t]="P";position[from]="";
+    board.move(from,t);position[t]=position[from];position[from]="";
     selected=false;board.sync(position);showMarks([from,t]);
   }
   function errorCode(i){
@@ -117,8 +122,8 @@
       setText(step===1||hint?"Agora escolha uma das casas com destaque.":"Agora escolha a casa de destino.");
       return;
     }
-    if(!selected){report("select-first");setText("Primeiro toque no peão branco que vai se mover.");return;}
-    if(!allowed().includes(i)){if(step===1&&scenario.dest){setText("Neste treino, repita a jogada mostrada: "+scenario.from+" até "+scenario.dest+".");return;}report(errorCode(i));setText(explainWrong(i));return;}
+    if(!selected){report("select-first");setText("Primeiro toque na peça branca que vai se mover.");return;}
+    if(!allowed().includes(i)){if(scenario.dest&&(step===1||active().piece)){setText("Neste treino, repita a jogada mostrada: "+scenario.from+" até "+scenario.dest+".");return;}report(errorCode(i));setText(explainWrong(i));return;}
     report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2)p.done=true;persist();
     setText(active().success+(step===2?" Você concluiu a aula!":""));
     aid.hidden=true;next.hidden=false;next.textContent=step===2?"Ver conclusão":"Tentar sozinho";
@@ -131,7 +136,7 @@
     $("escola-aula").textContent=l.name;stage.textContent=labels[p.step];
     $("escola-regra").textContent=l.rule;
     $("escola-instrucao").textContent=scenario?(p.step===0?"Toque em Mostrar movimento para ver no tabuleiro.":scenario.text):"Você demonstrou o movimento no tabuleiro. Pode repetir para treinar ou seguir.";
-    $("escola-total").textContent=state.progress.filter(x=>x.done).length+" de 2 aulas concluídas";
+    $("escola-total").textContent=state.progress.filter(x=>x.done).length+" de "+lessons.length+" aulas concluídas";
     $("escola-adult-total").textContent=$("escola-total").textContent;
     $("escola-medidor").value=state.progress.filter(x=>x.done).length;
     lessons.forEach((_,i)=>{
@@ -142,14 +147,14 @@
     $("escola-exemplo").hidden=p.step!==0;
     $("escola-exemplo").textContent="Mostrar movimento";
     aid.hidden=!(p.step===1||p.step===2);
-    next.hidden=p.step!==3||state.current!==0;
-    next.textContent="Ir para a aula de captura";
+    next.hidden=p.step!==3||state.current>=lessons.length-1;
+    next.textContent="Ir para a próxima aula";
     $("escola-repetir").hidden=p.step!==3;
     $("escola-missao").hidden=p.step!==3||!state.progress.every(x=>x.done);
     boardEl.hidden=!scenario;
     position=Array(64).fill("");
     if(scenario){
-      position[index(scenario.from)]="P";
+      position[index(scenario.from)]=l.piece||"P";
       for(const sq of scenario.black??[])position[index(sq)]="p";
       for(const sq of scenario.white??[])position[index(sq)]="P";
     }
@@ -186,11 +191,11 @@
       played=true;move(index(scenario.dest));setText(scenario.text);
       $("escola-exemplo").textContent="Rever movimento";next.textContent="Praticar com ajuda";next.hidden=false;
     };
-    aid.onclick=()=>{hint=true;selected=true;showMarks();setText("Veja o peão selecionado e as casas destacadas. Tente uma delas.");};
+    aid.onclick=()=>{hint=true;selected=true;showMarks();setText("Veja a peça selecionada e as casas destacadas. Tente uma delas.");};
     next.onclick=()=>{
       if(played&&current().step===0){current().step=1;persist();show(true);return;}
       if(lock){show(true);return;}
-      if(current().step===3&&state.current===0)choose(1);
+      if(current().step===3&&state.current<lessons.length-1)choose(state.current+1);
     };
     $("escola-repetir").onclick=()=>{current().step=0;persist();show(true);};
     document.addEventListener("mmx-reset-school",()=>{state=empty();show();});
