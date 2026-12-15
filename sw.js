@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v65';
+const CACHE_NAME = 'mundo-magico-xadrez-v67';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -14,13 +14,14 @@ const APP_FILES = [
   
   "./aventuras40.js?v=62",
   
-  "./style.css?v=65",
-  "./script.js?v=63",
+  "./style.css?v=67",
+  "./script.js?v=67",
   "./pwa.js?v=10",
-  "./escolinha60.js?v=64",
+  "./escolinha60.js?v=67",
   "./piloto65.js?v=65",
+  "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",
-  "./peao61.js?v=63",
+  "./peao61.js?v=67",
   "./manifest.webmanifest?v=51",
   "./personagem-peao.webp",
   "./mascote-valente-192.svg",
@@ -67,9 +68,9 @@ self.addEventListener('fetch', (event) => {
   // Keep the small prerecorded class clip usable even when audio requests a range offline.
   const range=request.headers.get('range');
   if(range){
-    const clip=new URL('./peao-regra-piloto.mp3',self.registration.scope);
+    const clip=url;
     const match=/^bytes=(\d+)-(\d*)$/.exec(range);
-    if(url.href===clip.href&&match){
+    if(url.pathname.endsWith(".mp3")&&match){
       event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(clip.href)).then(async cached=>{
         if(!cached)return fetch(request);
         const buffer=await cached.arrayBuffer(),length=buffer.byteLength;

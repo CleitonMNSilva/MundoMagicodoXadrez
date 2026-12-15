@@ -102,7 +102,7 @@ addQuestion(1,"Qual é a linha da casa "+sq+"?",y,[y%8+1,(y+2)%8+1],"O número i
 questionBank[questionBank.length-1].visual=sq;
 addQuestion(1,"Qual é a cor da casa "+sq+"?",(x+y)%2?"Escura":"Clara",[(x+y)%2?"Clara":"Escura","Azul"],"As cores se alternam; a1 é escura.");
 questionBank[questionBank.length-1].visual=sq;
-if(y>=2&&y<=7)for(const sign of [-1,1]){const yy=y+sign;if(yy<1||yy>8)continue;for(const dx of [-1,1]){if(x+dx<0||x+dx>7)continue;addQuestion(3,"Um peão "+(sign===1?"branco":"preto")+" em "+sq+" pode capturar uma peça inimiga em qual das casas abaixo?",files[x+dx]+yy,[sq,files[x]+yy],"O peão captura uma casa na diagonal para frente.")}}
+if(y>=2&&y<=7)for(const sign of [-1,1]){const yy=y+sign;if(yy<1||yy>8)continue;for(const dx of [-1,1]){if(x+dx<0||x+dx>7)continue;addQuestion(3,"Qual destas casas fica na diagonal à "+(dx<0?"esquerda":"direita")+" da tela, onde um peão "+(sign===1?"branco":"preto")+" em "+sq+" pode capturar uma peça adversária?",files[x+dx]+yy,[sq,files[x]+yy],"O peão captura uma casa na diagonal para frente.")}}
 }
 const facts=[
 [0,"Qual jogo antigo é associado às origens do xadrez?","Chaturanga",["Dominó","Boliche"],"O Chaturanga é um antepassado do xadrez."],
@@ -115,7 +115,7 @@ const facts=[
 [6,"Qual é um objetivo da abertura?","Desenvolver peças",["Perder o rei","Mover só a dama"],"Desenvolva peças e proteja o rei."],
 [6,"Quais casas formam o centro principal?","d4, e4, d5, e5",["a1, a8, h1, h8","a2, a3, a4, a5"],"O centro ajuda a controlar o tabuleiro."],
 [7,"O que é um garfo?","Ataque simultâneo a dois ou mais alvos",["Um empate","Um tipo de roque"],"Garfo cria ameaças simultâneas."],
-[7,"O que é uma cravada absoluta?","Peça não pode mover sem expor o rei",["Peão promovido","Troca de cor"],"Não se pode expor o próprio rei."],
+[7,"O que é uma cravada absoluta?","Uma peça protege o rei e não pode sair da linha do ataque",["Peão promovido","Troca de cor"],"Não se pode expor o próprio rei."],
 [8,"Como agir após perder uma partida?","Cumprimentar e aprender",["Insultar","Esconder peças"],"Respeito faz parte do jogo."],
 [8,"Quem joga primeiro?","Brancas",["Pretas","Quem capturar primeiro"],"As brancas iniciam a partida."]];
 for(const q of facts)addQuestion(...q);
@@ -125,7 +125,7 @@ const quizStarter=[
 {q:"Quando o rei está em xeque e nenhuma jogada pode defendê-lo, qual é o resultado?",o:["Empate","Xeque-mate","Recomeça o jogo"],a:1},
 {q:"Em qual região surgiu o Chaturanga, jogo antigo ligado às origens do xadrez?",o:["Índia","Brasil","Lua"],a:0},
 {q:"Qual peça anda para frente, para trás e para os lados, mas não na diagonal?",o:["Torre","Peão","Bispo"],a:0},
-{q:"Quando o peão chega à última fileira, qual peça o nosso jogo escolhe automaticamente?",o:["Cavalo","Dama","Rei"],a:1}
+{q:"Quando o peão chega à última fileira, qual destas três opções é válida para a promoção?",o:["Peão","Dama","Rei"],a:1}
 ];
 const oldStarterPrompts=[
 "Qual peça pula em forma de “L”?",
@@ -153,7 +153,7 @@ function sorteia(){
 }
 const savedQuiz=resumeData.quiz;
 const usableQuiz=resumeData.quizRules===25&&Array.isArray(savedQuiz?.Q)&&savedQuiz.Q.length===5&&savedQuiz.Q.every(q=>typeof q?.q==="string"&&Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length);
-let Q=usableQuiz?savedQuiz.Q.map((q,i)=>!q.id&&oldStarterPrompts[i]===q.q?quizStarter[i]:q):sorteia();
+let Q=usableQuiz?savedQuiz.Q.map((q,i)=>q.id?(quizQuestionById.get(q.id)||q):quizStarter[i]):sorteia();
 let qi=usableQuiz&&Number.isInteger(savedQuiz.qi)&&savedQuiz.qi>=-1&&savedQuiz.qi<Q.length?savedQuiz.qi:0,pts=usableQuiz?bounded(savedQuiz.pts,Q.length):0,quizLocked=false;
 const qq=document.getElementById("qq"),qo=document.getElementById("qo"),qn=document.getElementById("qn"),qs=document.getElementById("qscore");
 function ask(restoreFocus=false){
@@ -201,7 +201,7 @@ const lessons=[
 ["mate",/\b(mate|xeque mate|checkmate)\b/,"Xeque-mate acontece quando o rei está ameaçado e nenhuma jogada legal pode salvá-lo. A partida termina!","No xeque-mate existe defesa legal?",["Sim","Não"],1],
 ["xeque",/\b(xeque|check)\b/,"Xeque é um alerta: o rei está ameaçado! Você precisa fugir, bloquear o ataque ou capturar a peça atacante, quando isso for possível.","Pode ignorar um xeque?",["Sim","Não"],1],
 ["roque",/\b(roque)\b/,"O roque protege o rei: ele anda duas casas em direção à torre, e a torre passa para o outro lado. Ambos devem estar sem movimentos anteriores, o caminho livre e o rei não pode estar, passar ou terminar em xeque.","Pode fazer roque estando em xeque?",["Sim","Não"],1],
-["promocao",/\b(promocao|promover|vira|transforma)\b/,"Quando um peão chega à última fileira, ele vira dama, torre, bispo ou cavalo. No nosso jogo a promoção é automática para dama.","O peão pode virar rei?",["Sim","Não"],1],
+["promocao",/\b(promocao|promover|vira|transforma)\b/,"Quando um peão chega à última fileira, ele vira dama, torre, bispo ou cavalo. Escolha a nova peça ao chegar lá.","O peão pode virar rei?",["Sim","Não"],1],
 ["abertura",/\b(abertura|comeco|comecar|inicio|italiana|siciliana|estrategia)\b/,"Comece disputando o centro, desenvolva cavalos e bispos e proteja seu rei. Não precisa correr para atacar!","Qual região é importante na abertura?",["Centro","Só os cantos"],0],
 ["captura",/\b(captura|capturar|comer|come|capturas)\b/,"Capturar é ocupar a casa de uma peça adversária, seguindo o movimento da sua peça. O rei nunca é capturado.","Podemos capturar uma peça da nossa equipe?",["Sim","Não"],1],
 ["tabuleiro",/\b(tabuleiro|casas|colunas|fileiras)\b/,"O tabuleiro tem 8 linhas e 8 colunas, com 64 casas. As letras vão de a até h e os números de 1 até 8.","Quantas casas existem?",["32","64"],1],
@@ -250,13 +250,13 @@ function reply(t){
 }
 function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i)]))}
 function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;add("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!","b");if(typeof celebrateVictory==="function")celebrateVictory("Desafio do Peão Valente!","star");const next=lessons.indexOf(l)+1;if(next<lessons.length){topic=lessons[next][0];challenge=lessons[next];reply("Muito bem, campeão! Você ganhou uma estrela! Próximo desafio: "+challenge[3]);buttons(challenge[4].map((a,i)=>[a,()=>answer(i)]))}else{reply("Muito bem, campeão! Você ganhou uma estrela!");menu()}}else{reply(mmxIncentivo()+" "+l[2]+" Vamos tentar novamente: "+l[3]);buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
-function ask(raw){const q=normalize(raw);if(!q)return;
+function ask(raw){const q=normalize(raw);if(!q){inp.value="";return;}
 const sensitive=/\b(sexo|sexual|sexuais|sexualidade|pornografia|porno|nudes|pelad[oa]|genitais)\b/.test(q);
 const unsafeTouch=/\b(tocou no meu corpo|mexeu no meu corpo|pediu (uma )?foto (pelad[oa]|sem roupa)|me obrigou a tirar a roupa)\b/.test(q);
 if(unsafeTouch){inp.value="";topic="";challenge=null;menu();reply("Se alguém fez algo com seu corpo ou pediu uma foto que te deixou desconfortável, conte agora a um adulto de confiança. Você não precisa guardar esse segredo.");return;}
 if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.test(q)){inp.value="";reply("Se você ou alguém estiver em perigo, procure agora um adulto de confiança. Se houver perigo imediato, peça ajuda ao serviço de emergência da sua região. Você merece cuidado e segurança.");topic="";challenge=null;menu();return}
 if(sensitive){inp.value="";topic="";challenge=null;menu();reply("É normal ter perguntas sobre o corpo e sobre sexo. Eu sou seu guia de xadrez. Um adulto de confiança pode conversar com você e explicar de um jeito que você entenda.");return;}
-inp.value="";if(/\b(telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
+inp.value="";if(/@|https?:|www\.|(?:\d[\s().+-]*){7,}/i.test(raw)||/\b(whatsapp|zap|instagram|escola onde estudo|minha escola|me chamo|minha rua|cep|telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
 if(/^((quero|manda|me de) (um )?)?(desafio|quiz)$/.test(q)){quiz(lessons.find(x=>x[0]===topic)||lessons[0]);return;}
 const sectionHelp=window.mmxPeaoContext?.answer(q,answerCurrentBoard);if(sectionHelp){reply(sectionHelp);return;}
 const contextual=answerCurrentBoard(q);if(contextual){reply(contextual);return;}let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(l&&["historia","abertura","vez","rei","rainha"].includes(l[0])&&!/\b(xadrez|tabuleiro|xadrezistas|chaturanga|xadrezista|jogo|partida|peca|anda|andar|captura|mover|casas|xeque|brancas|pretas|dama)\b/.test(q)&&!/^(?:o |a )?(historia|abertura|rei|rainha|vez|quem comeca|como comecar|italiana|siciliana)$/.test(q))l=null;
@@ -288,10 +288,15 @@ for(const[dr,df]of KM){const nr=r+dr,nf=f+df;if(nr>=0&&nr<8&&nf>=0&&nf<8&&b[nr*8
 for(const[dr,df]of DM){let nr=r+dr,nf=f+df;while(nr>=0&&nr<8&&nf>=0&&nf<8){const p=b[nr*8+nf];if(p){if(p===(byW?"B":"b")||p===(byW?"Q":"q"))return true;break}nr+=dr;nf+=df}}
 for(const[dr,df]of RM){let nr=r+dr,nf=f+df;while(nr>=0&&nr<8&&nf>=0&&nf<8){const p=b[nr*8+nf];if(p){if(p===(byW?"R":"r")||p===(byW?"Q":"q"))return true;break}nr+=dr;nf+=df}}
 return false}
-function pseudo(s){const b=s.b,w=s.t==="w",m=[],add=(f,t,x)=>m.push({f,t,x});
+function pseudo(s){const b=s.b,w=s.t==="w",m=[],add=(f,t,x)=>{
+ if(b[t]?.toLowerCase()==="k")return;
+ if(b[f].toLowerCase()==="p"&&(t<8||t>=56)){
+   for(const promotion of "QRBN")m.push({f,t,x,promotion});
+ }else m.push({f,t,x});
+};
 for(let i=0;i<64;i++){const p=b[i];if(!p||isW(p)!==w)continue;const r=i>>3,f=i&7,q=p.toLowerCase();
 if(q==="p"){const d=w?-1:1,r1=r+d;if(r1>=0&&r1<8){if(!b[r1*8+f]){add(i,r1*8+f);if(r===(w?6:1)&&!b[(r+2*d)*8+f])add(i,(r+2*d)*8+f,"d")}
-for(const df of[-1,1]){const nf=f+df;if(nf<0||nf>7)continue;const t=r1*8+nf,x=b[t];if(x&&isW(x)!==w)add(i,t);else if(!x&&t===s.e)add(i,t,"e")}}}
+for(const df of[-1,1]){const nf=f+df;if(nf<0||nf>7)continue;const t=r1*8+nf,x=b[t];if(x&&isW(x)!==w)add(i,t);else if(!x&&t===s.e&&b[t+(w?8:-8)]===(w?"p":"P"))add(i,t,"e")}}}
 else if(q==="n"||q==="k"){for(const[dr,df]of q==="n"?NM:KM){const nr=r+dr,nf=f+df;if(nr<0||nr>7||nf<0||nf>7)continue;const t=nr*8+nf,x=b[t];if(!x||isW(x)!==w)add(i,t)}
 if(q==="k"&&i===(w?60:4)){const o=!w,z=w?56:0,c=s.c;
 if(c.includes(w?"K":"k")&&!b[z+5]&&!b[z+6]&&b[z+7]===(w?"R":"r")&&!att(b,z+4,o)&&!att(b,z+5,o)&&!att(b,z+6,o))add(i,z+6,"c");
@@ -302,16 +307,25 @@ function make(s,m){const b=s.b.slice(),p=b[m.f],w=isW(p),q=p.toLowerCase();let c
 if(b[m.t]||q==="p")h=0;
 if(m.x==="e")b[m.t+(w?8:-8)]="";
 b[m.t]=p;b[m.f]="";
-if(q==="p"&&((m.t>>3)===0||(m.t>>3)===7))b[m.t]=w?"Q":"q";
+if(q==="p"&&((m.t>>3)===0||(m.t>>3)===7))b[m.t]=w?m.promotion:m.promotion.toLowerCase();
 if(m.x==="d")e=(m.f+m.t)>>1;
 if(m.x==="c"){const z=w?56:0;if(m.t===z+6){b[z+5]=b[z+7];b[z+7]=""}else{b[z+3]=b[z];b[z]=""}}
 if(q==="k")c=c.replace(w?/[KQ]/g:/[kq]/g,"");
 for(const[sq,ch]of[[56,"Q"],[63,"K"],[0,"q"],[7,"k"]])if(m.f===sq||m.t===sq)c=c.replace(ch,"");
-return{b,t:s.t==="w"?"b":"w",c,e,h}}
+return{b,t:s.t==="w"?"b":"w",c,e,h,previous:h?s:null}}
 function inCheck(s){return att(s.b,s.b.indexOf(s.t==="w"?"K":"k"),s.t!=="w")}
 function legal(s){const w=s.t==="w",k=w?"K":"k";return pseudo(s).filter(m=>{const n=make(s,m);return!att(n.b,n.b.indexOf(k),!w)})}
-function status(s){const ms=legal(s);if(!ms.length)return inCheck(s)?"mate":"stale";if(s.h>=100)return"draw";
-const o=s.b.filter(p=>p&&p.toLowerCase()!=="k");if(!o.length||(o.length===1&&/[nb]/i.test(o[0])))return"draw";return null}
+function keyOf(s){
+ const ep=s.e!==-1&&legal(s).some(m=>m.x==="e")?s.e:-1;
+ return s.b.map(p=>p||".").join("")+s.t+s.c+ep;
+}
+function repeats(s){
+ const key=keyOf(s);let count=1;
+ for(let prev=s.previous;prev;prev=prev.previous)if(keyOf(prev)===key)count++;
+ return count;
+}
+function status(s){const ms=legal(s);if(!ms.length)return inCheck(s)?"mate":"stale";if(s.h>=150||repeats(s)>=5)return"draw";
+const o=s.b.filter(p=>p&&p.toLowerCase()!=="k");if(o.every(p=>p.toLowerCase()==="b")&&new Set(s.b.flatMap((p,i)=>p&&p.toLowerCase()==="b"?[(i+(i>>3))%2]:[])).size<=1)return"draw";if(!o.length||(o.length===1&&/[nb]/i.test(o[0])))return"draw";return null}
 const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
 function evalS(s){let v=0;for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const q=p.toLowerCase(),w=isW(p),r=i>>3,f=i&7;let x=VAL[q];const cen=3.5-Math.max(Math.abs(r-3.5),Math.abs(f-3.5));
 if(q==="n"||q==="b")x+=cen*6;if(q==="p")x+=cen*3+(w?6-r:r-1)*5;if(q==="k"){x+=(w?r-7:0-r)*0}
@@ -336,7 +350,15 @@ const B=Board($("pg"),click);
 function fmt(x){x=Math.max(0,Math.ceil(x));return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
 function clocks(){$("clkW").style.visibility=$("clkB").style.visibility=tm?"visible":"hidden";$("clkW").textContent=(local?"⚪ Brancas  ":"⚪ Você  ")+fmt(clk.w);$("clkB").textContent="⚫ "+(local?"Pretas":OPP[oi].n)+"  "+fmt(clk.b)}
 function say(t){$("psay").textContent=t}
-function marks(){ $("turn-label").textContent=st.t==="w"?"⚪ Vez das brancas":"⚫ Vez das pretas";const init=initial().b;const missing=[..."PPPPPPPPRNBQKBNRpppppppprnbqkbnr"].filter((p,i,a)=>a.slice(0,i+1).filter(x=>x===p).length>st.b.filter(x=>x===p).length);$("captures").textContent="Peças fora do tabuleiro: "+(missing.map(p=>({P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚"})[p]).join(" ")||"nenhuma");B.mark({sel,mv:mv.map(m=>({t:m.t,cap:!!st.b[m.t]||m.x==="e"})),last,hint,chk:inCheck(st)?st.b.indexOf(st.t==="w"?"K":"k"):-1})}
+const promotion=$("promotion"),claim=$("claim");
+claim.onclick=()=>{if(!over&&!think&&(st.h>=100||repeats(st)>=3))finish("draw")};
+function marks(){
+ for(let i=0;i<64;i++){
+   const p=st.b[i],label=p?(isW(p)?"Brancas, ":"Pretas, ")+({p:"peão",b:"bispo",r:"torre",q:"dama",k:"rei",n:"cavalo"})[p.toLowerCase()]:"vazia";
+   $("pg").children[i].setAttribute("aria-label",coordName(i)+", "+label+(sel===i?", selecionada":mv.some(m=>m.t===i)?", destino permitido":""));
+ }
+ claim.hidden=over||(!local&&st.t==="b")||(st.h<100&&repeats(st)<3);
+ $("turn-label").textContent=st.t==="w"?"⚪ Vez das brancas":"⚫ Vez das pretas";const init=initial().b;const missing=[..."PPPPPPPPRNBQKBNRpppppppprnbqkbnr"].filter((p,i,a)=>a.slice(0,i+1).filter(x=>x===p).length>st.b.filter(x=>x===p).length);$("captures").textContent="Peças fora do tabuleiro: "+(missing.map(p=>({P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚"})[p]).join(" ")||"nenhuma");B.mark({sel,mv:mv.map(m=>({t:m.t,cap:!!st.b[m.t]||m.x==="e"})),last,hint,chk:inCheck(st)?st.b.indexOf(st.t==="w"?"K":"k"):-1})}
 function apply(m,old){const w=isW(old.b[m.f]);B.move(m.f,m.t);if(m.x==="e")B.remove(m.t+(w?8:-8));if(m.x==="c"){const z=w?56:0;if(m.t===z+6)B.move(z+7,z+5);else B.move(z,z+3)}B.sync(st.b)}
 const guide=$("coach-enabled"),coach=$("coach-text");
 guide.checked=resumeData.coach!==false;
@@ -407,7 +429,18 @@ function coaching(){if(!guide.checked){coach.textContent="Quer ajuda? Toque em D
 const shortRules={p:"Anda para frente e captura na diagonal.",n:"Salta em forma de L.",b:"Anda pelas diagonais.",r:"Anda em linha reta.",q:"Anda em linha reta ou diagonal.",k:"Anda uma casa por vez."};
 function click(i){if(over||think||(!local&&st.t!=="w"))return;
 const report=code=>window.mmxPeaoContext?.record("jogar",code);
-const m=mv.find(x=>x.t===i);if(sel!==null&&m){report(null);go(m);return}
+const m=mv.find(x=>x.t===i);if(sel!==null&&m){report(null);
+ if(m.promotion){
+   promotion.replaceChildren($("promo-title"));
+   for(const option of mv.filter(x=>x.t===i)){
+     const button=document.createElement("button");button.className="btn";
+     button.textContent={Q:"Dama",R:"Torre",B:"Bispo",N:"Cavalo"}[option.promotion];
+     button.onclick=()=>{promotion.close();if(!over)go(option)};
+     promotion.append(button);
+   }
+   promotion.showModal();return;
+ }
+ go(m);return}
 const p=st.b[i];
 if(sel!==null&&(!p||isW(p)!==(st.t==="w"))){
   const from=st.b[sel],file=sel%8===i%8,forward=st.t==="w"?i<sel:i>sel;
@@ -426,16 +459,17 @@ if(sel!==null&&(!p||isW(p)!==(st.t==="w"))){
 function go(m){const old=st;const next=make(old,m);const threats=legal(next).filter(x=>x.t===m.t);feedback=threats.length?'Atenção: sua peça pode ser capturada. Observe as ameaças.':old.b[m.t]||m.x==='e'?'Você conseguiu uma captura! Observe a resposta.':'';hist.push(old);st=make(old,m);last=[m.f,m.t];sel=null;mv=[];hint=null;if(tm&&!run){run=true;lastT=Date.now()}apply(m,old);marks();after();coaching()}
 function after(){const r=status(st);if(r){finish(r);return}
 if(local){say((st.t==="w"?"Vez das brancas":"Vez das pretas")+(inCheck(st)?" — Xeque!":""));return}if(st.t==="b"){const g=gid;think=true;say(["Hmm… estou pensando 🤔","Boa jogada! Agora é a minha vez…","Deixa eu pensar…"][Math.floor(Math.random()*3)]);setTimeout(()=>{if(g!==gid)return;const m=choose(st,oi);think=false;if(over||!m)return;const old=st;st=make(old,m);last=[m.f,m.t];apply(m,old);marks();const r2=status(st);if(r2)finish(r2);else {say(inCheck(st)?"Xeque! Proteja o seu rei! 👑":"Sua vez!");coaching(inCheck(st)?"Seu rei está em xeque!":"Agora é sua vez!")}},450)}}
-function finish(r,w){if(over)return;over=true;run=false;think=false;let t;
+function finish(r,w){if(r==="time"&&!st.b.some(p=>p&&isW(p)!==(w==="w")&&p.toLowerCase()!=="k"))r="draw";if(over)return;promotion.close();claim.hidden=true;over=true;run=false;think=false;let t;
 if(r==="mate")t=st.t==="b"?OPP[oi].lose:OPP[oi].win;else if(r==="time")t=w==="w"?"O seu tempo acabou! Mas você jogou bem. Vamos de novo?":"O meu tempo acabou! Você ganhou! 🎉";else t="Empatamos! Foi um jogo bem legal.";
 if(local)t=r==="mate"?(st.t==="w"?"Pretas venceram!":"Brancas venceram!"):r==="time"?(w==="w"?"Pretas venceram pelo tempo!":"Brancas venceram pelo tempo!"):"Empate!";$("ptxt").textContent=t;$("pimg").src=IMG[OPP[oi].k];$("pend").hidden=false;say(t);if(r==="mate"||r==="time"){const loser=r==="mate"?st.t:w;if(local||loser==="b")celebrateVictory(local?(loser==="w"?"Vitória das pretas":"Vitória das brancas"):"Você venceu o computador!",r==="mate"?"mate":"trophy");else celebrateVictory("Cada partida ensina algo novo!","effort")}else celebrateVictory("Boa partida!","effort");coaching()}
-function start(){window.mmxPeaoContext?.record("jogar",null);feedback='';gid++;st=initial();hist=[];sel=null;mv=[];last=null;hint=null;over=false;think=false;run=false;tm=+$("ptime").value;clk={w:tm,b:tm};$("pend").hidden=true;
+function start(){promotion.close();window.mmxPeaoContext?.record("jogar",null);feedback='';gid++;st=initial();hist=[];sel=null;mv=[];last=null;hint=null;over=false;think=false;run=false;tm=+$("ptime").value;clk={w:tm,b:tm};$("pend").hidden=true;
 B.set(st.b);marks();clocks();say(local?"Vez das brancas — dois jogadores":OPP[oi].hi);$("pav").src=IMG[OPP[oi].k];$("pav").alt=OPP[oi].n;document.querySelectorAll(".ob").forEach((b,i)=>b.classList.toggle("on",!local&&i===oi));coaching("Vamos aprender jogando!")}
 OPP.forEach((o,i)=>{const b=document.createElement("button");b.className="ob";b.innerHTML="<img alt=''><b></b><small></small>";b.querySelector("img").src=IMG[o.k];b.querySelector("b").textContent=o.n;b.querySelector("small").textContent=o.l;b.onclick=()=>{local=false;oi=i;start()};$("opp").appendChild(b)});
 $("dois").onclick=()=>{local=true;start()};$("pnew").onclick=()=>start();$("pagain").onclick=()=>start();$("ptime").onchange=()=>start();
 guide.onchange=()=>{remember("coach",guide.checked);hint=null;marks();coaching()};
 $("phint").onclick=()=>{if(over||think||(!local&&st.t!=="w"))return;const m=recommendation(st);if(!m)return;hint=[m.f,m.t];sel=null;mv=[];marks();coach.textContent=explain(m)};
 $("pundo").onclick=()=>{if(over||think||!hist.length)return;feedback='';st=hist.pop();if(!local&&st.t==="b"&&hist.length)st=hist.pop();sel=null;mv=[];last=null;hint=null;B.set(st.b);marks();say("Pode jogar de novo! 😊");coaching()};
+document.addEventListener("visibilitychange",()=>{lastT=Date.now()});
 setInterval(()=>{if(document.hidden||!tm||!run||over)return;const n=Date.now(),c=st.t;clk[c]-=(n-lastT)/1000;lastT=n;clocks();if(clk[c]<=0){clk[c]=0;clocks();finish("time",c)}},250);
 $("board-theme").onchange=e=>document.documentElement.dataset.board=e.target.value;start();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){lastT=Date.now()}});
@@ -500,11 +534,11 @@ const candidates=[];
 for(const piece of ["torre","bispo","cavalo","rei","dama"]){const pool=[];for(let from=0;from<64;from++){
  const valid=t=>{const x=Math.abs(t%8-from%8),y=Math.abs((t>>3)-(from>>3));return t!==from&&(piece==="torre"?x===0||y===0:piece==="bispo"?x===y:piece==="cavalo"?x*y===2:piece==="rei"?Math.max(x,y)===1:x===0||y===0||x===y)};
  const yes=coords.map((_,i)=>i).filter(valid),no=coords.map((_,i)=>i).filter(t=>t!==from&&!valid(t));
- for(let k=0;k<yes.length;k++){const t=yes[k],w=no[(from+k)%no.length],z=no[(from+k+1)%no.length];pool.push([2,`Em tabuleiro vazio, ignorando xeque, qual destino é permitido para ${piece} em ${coords[from]}?`,[coords[t],coords[w],coords[z]],coords[t],"Observe a geometria do movimento."]);}
+ for(let k=0;k<yes.length;k++){const t=yes[k],w=no[(from+k)%no.length],z=no[(from+k+1)%no.length];pool.push([2,`Em tabuleiro vazio, ignorando xeque, qual destino é permitido para ${piece} em ${coords[from]}?`,[coords[t],coords[w],coords[z]],coords[t],`O destino é ${coords[t]}.`]);}
  }candidates.push(pool);}
 // One question per origin and piece; then distinct yes/no destinations.
 for(let k=0;k<2000&&academyQuestions.length<1000;k++)for(const pool of candidates){if(academyQuestions.length>=1000)break;const item=pool[k];if(!item)continue;academyAdd(...item);}
-for(let d=1;d<64&&academyQuestions.length<1000;d++)for(let from=0;from<64&&academyQuestions.length<1000;from++)for(const piece of ["torre","bispo","cavalo","rei","dama"]){if(academyQuestions.length>=1000)break;const t=(from+d)%64,x=Math.abs(t%8-from%8),y=Math.abs((t>>3)-(from>>3));const ok=piece==="torre"?x===0||y===0:piece==="bispo"?x===y:piece==="cavalo"?x*y===2:piece==="rei"?Math.max(x,y)===1:x===0||y===0||x===y;academyAdd(2,`Em tabuleiro vazio, ignorando xeque, ${piece} em ${coords[from]} alcança ${coords[t]} em um lance?`,["Sim","Não","Somente após promoção"],ok?"Sim":"Não","Compare as duas casas com a regra da peça.");}
+for(let d=1;d<64&&academyQuestions.length<1000;d++)for(let from=0;from<64&&academyQuestions.length<1000;from++)for(const piece of ["torre","bispo","cavalo","rei","dama"]){if(academyQuestions.length>=1000)break;const t=(from+d)%64,x=Math.abs(t%8-from%8),y=Math.abs((t>>3)-(from>>3));const ok=piece==="torre"?x===0||y===0:piece==="bispo"?x===y:piece==="cavalo"?x*y===2:piece==="rei"?Math.max(x,y)===1:x===0||y===0||x===y;academyAdd(2,`Em tabuleiro vazio, ignorando xeque, ${piece} em ${coords[from]} alcança ${coords[t]} em um lance?`,["Sim","Não","Só com uma peça no caminho"],ok?"Sim":"Não","Compare as duas casas com a regra da peça.");}
 const academyPools=Array.from({length:9},(_,t)=>academyQuestions.filter(q=>q.topic===t));
 // Deterministic weighted interleaving: distribute each topic across the whole journey.
 const academy=[];const usedCounts=Array(9).fill(0);
@@ -717,7 +751,7 @@ const music=document.getElementById("audio-tema"),tutor=document.getElementById(
 const names=["rei","rainha","bispo","cavalo","torre"];const audio=new Audio();audio.preload="none";let resume=false,token=0;
 function stop(){token++;audio.pause();audio.currentTime=0;if(resume&&music){resume=false;music.play().catch(()=>{});}if(control)control.disabled=false;}
 document.addEventListener("mmx-stop-character",stop);window.addEventListener("hashchange",stop);audio.addEventListener("ended",stop);audio.addEventListener("error",stop);
-function play(name){stop();document.dispatchEvent(new Event("mmx-stop-tutor"));if(name==="peao"){if(document.getElementById("pb").hidden)document.getElementById("pf").click();document.dispatchEvent(new Event("mmx-peao-intro"));return;}const run=token;resume=!!music&&!music.paused;if(resume)music.pause();if(control)control.disabled=true;audio.src="voz-"+name+".mp3.mp3";audio.play().catch(()=>{if(run===token)stop()});}
+function play(name){if(!audio.paused&&audio.src.endsWith("voz-"+name+".mp3.mp3")){stop();return}if(name==="peao"&&tutor&&!tutor.paused){document.dispatchEvent(new Event("mmx-stop-tutor"));return}stop();document.dispatchEvent(new Event("mmx-stop-tutor"));if(name==="peao"){if(document.getElementById("pb").hidden)document.getElementById("pf").click();document.dispatchEvent(new Event("mmx-peao-intro"));return;}const run=token;resume=!!music&&!music.paused;if(resume)music.pause();if(control)control.disabled=true;audio.src="voz-"+name+".mp3.mp3";audio.play().catch(()=>{if(run===token)stop()});}
 document.querySelectorAll(".hero .chars figure,#pecas .card").forEach(el=>{const img=el.querySelector("img[data-c]");if(!img)return;const name=img.dataset.c;if(!names.includes(name)&&name!=="peao")return;el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Ouvir "+img.alt);el.style.cursor="pointer";el.addEventListener("click",()=>play(name));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play(name)}});});
 })();
 

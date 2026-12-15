@@ -20,12 +20,43 @@
     }
   ];
   lessons.push(...[{"name":"Torre","rule":"A torre anda em linha reta, na horizontal ou vertical, sem saltar peças.","piece":"R","demo":{"from":"a1","dest":"a5","text":"Veja: de a1 até a5."},"guided":{"from":"a1","dest":"a5","text":"Repita: de a1 até a5."},"solo":{"from":"d4","dest":"g4","text":"Agora leve a peça de d4 até g4."},"success":"Muito bem! Você realizou o movimento."},{"name":"Bispo","rule":"O bispo anda na diagonal, sem saltar peças.","piece":"B","demo":{"from":"c1","dest":"f4","text":"Veja: de c1 até f4."},"guided":{"from":"c1","dest":"f4","text":"Repita: de c1 até f4."},"solo":{"from":"d4","dest":"b6","text":"Agora leve a peça de d4 até b6."},"success":"Muito bem! Você realizou o movimento."},{"name":"Cavalo","rule":"O cavalo anda em L: duas casas em uma direção e uma de lado. Pode saltar peças.","piece":"N","demo":{"from":"b1","dest":"c3","text":"Veja: de b1 até c3."},"guided":{"from":"b1","dest":"c3","text":"Repita: de b1 até c3."},"solo":{"from":"d4","dest":"f5","text":"Agora leve a peça de d4 até f5."},"success":"Muito bem! Você realizou o movimento."},{"name":"Rainha","rule":"A rainha anda em linha reta ou diagonal, sem saltar peças.","piece":"Q","demo":{"from":"d1","dest":"h5","text":"Veja: de d1 até h5."},"guided":{"from":"d1","dest":"h5","text":"Repita: de d1 até h5."},"solo":{"from":"d4","dest":"d7","text":"Agora leve a peça de d4 até d7."},"success":"Muito bem! Você realizou o movimento."},{"name":"Rei","rule":"O rei anda uma casa em qualquer direção, desde que não fique ameaçado.","piece":"K","demo":{"from":"e1","dest":"f1","text":"Veja: de e1 até f1."},"guided":{"from":"e1","dest":"f1","text":"Repita: de e1 até f1."},"solo":{"from":"d4","dest":"e5","text":"Agora leve a peça de d4 até e5."},"success":"Muito bem! Você realizou o movimento."}]);
+  // Each demonstration is replayed from the same position before independent practice.
+  const scene=(from,dest,text,pieces={},special="")=>({from,dest,text,pieces,special});
+  function lesson(name,piece,rule,demo,solo,success){
+    lessons.push({name,piece,rule,demo,guided:{...demo,text:"Sua vez! Repita de "+demo.from+" até "+demo.dest+". "+demo.text},solo,success});
+  }
+  lesson("Primeiro avanço","P","Da segunda linha, um peão branco pode avançar duas casas se ambas estiverem livres.",
+    scene("d2","d4","De d2, passe por d3 e chegue a d4."),
+    scene("b2","b4","Avance duas casas com o peão que tem caminho livre.",{e2:"P",e3:"p"}),"Você conferiu as duas casas antes de avançar!");
+  lesson("Caminho bloqueado","R","A torre não salta. Para capturar, pare na primeira peça adversária do caminho.",
+    scene("a3","a6","Capture em a6. A peça de a7 está atrás dela.",{a6:"p",a7:"p"}),
+    scene("c4","f4","Capture o primeiro peão preto à direita.",{f4:"p",g4:"p"}),"A torre parou no primeiro alvo.");
+  lesson("Salto do cavalo","N","O cavalo salta sobre as peças, mas precisa pousar em casa livre ou ocupada pelo adversário.",
+    scene("b1","c3","Salte sobre a fileira de peões e capture em c3.",{a2:"P",b2:"P",c2:"P",c3:"p"}),
+    scene("g1","f3","Salte em L e capture o peão preto.",{f2:"P",g2:"P",h2:"P",f3:"p"}),"Você saltou sem tirar os companheiros do lugar!");
+  lesson("Promoção","P","Na última linha, escolha dama, torre, bispo ou cavalo da sua cor. Neste treino vamos usar a dama.",
+    scene("b7","b8","Avance até b8 e veja a nova dama.",{},"promote"),
+    scene("g7","g8","Leve o peão à última linha.",{},"promote"),"Seu peão conquistou a promoção!");
+  lesson("Roque","K","Rei e torre ainda não se moveram. O caminho está livre. O rei não pode estar em xeque, passar por ataque nem terminar em xeque. Mova o rei duas casas em direção à torre.",
+    scene("e1","g1","No roque curto, leve o rei a g1. A torre vai para f1.",{h1:"R",e8:"k"},"castle"),
+    scene("e1","c1","Faça o roque longo com a torre da esquerda. Comece pelo rei.",{a1:"R",e8:"k"},"castle"),"As duas peças se moveram em um lance!");
+  lesson("Captura en passant","P","Um peão preto acaba de avançar duas casas e parou ao seu lado. Só agora você pode capturá-lo na casa por onde passou.",
+    scene("e5","d6","O peão veio de d7 para d5. Mova de e5 para d6 e retire o peão de d5.",{d5:"p"},"ep"),
+    scene("c5","d6","O peão preto acabou de ir de d7 a d5. Capture de passagem.",{d5:"p"},"ep"),"Você capturou na casa de passagem!");
+  lesson("Saindo do xeque","K","A torre preta ataca a coluna do rei. Saia dessa coluna sem entrar em outro ataque.",
+    scene("a1","b1","Escape para a direita, até b1.",{a8:"r",h8:"k",b2:"P"}),
+    scene("h1","g1","Encontre a única casa segura para o rei.",{h8:"r",a8:"k",g2:"P"}),"Seu rei está seguro!");
+  lesson("Xeque-mate","Q","Mate é um xeque sem defesa. Coloque a dama ao lado do rei adversário, protegida pelo seu rei.",
+    scene("g5","g7","Leve a dama a g7. O rei branco em f6 protege a dama e o rei preto não tem saída.",{f6:"K",h8:"k"}),
+    scene("b4","b7","Dê mate com a dama na mesma coluna dela, na diagonal do rei preto.",{c6:"K",a8:"k"}),"Xeque-mate! O rei não é capturado. A partida termina aqui.");
+  ["Mova a torre três casas à direita.","Mova o bispo duas casas na diagonal para cima e à esquerda.","Salte duas casas para a direita e uma para cima.","Leve a dama três casas para cima.","Mova o rei uma casa na diagonal para cima e à direita."].forEach((text,i)=>lessons[i+2].solo.text=text);
   const labels=["1. Veja o exemplo","2. Pratique com ajuda","3. Tente sozinho","Aula concluída"];
   const names=["demo","guided","solo"];
   const empty=()=>({current:0, progress:lessons.map(()=>({step:0,done:false}))});
   const valid=x=>x&&lessons[x.current]&&Array.isArray(x.progress)&&x.progress.length===lessons.length&&x.progress.every(p=>p&&Number.isInteger(p.step)&&p.step>=0&&p.step<=3&&typeof p.done==="boolean");
   let state=valid(resumeData.school60)?resumeData.school60:empty();
-  if(!valid(resumeData.school60)&&Array.isArray(resumeData.school60?.progress)){resumeData.school60.progress.slice(0,2).forEach((p,i)=>{if(p&&Number.isInteger(p.step)&&p.step>=0&&p.step<=3&&typeof p.done==="boolean")state.progress[i]=p;});}
+  if(!valid(resumeData.school60)&&Array.isArray(resumeData.school60?.progress)){resumeData.school60.progress.slice(0,lessons.length).forEach((p,i)=>{if(p&&Number.isInteger(p.step)&&p.step>=0&&p.step<=3&&typeof p.done==="boolean")state.progress[i]=p;});}
+  if(Number.isInteger(resumeData.school60?.current)&&lessons[resumeData.school60.current])state.current=resumeData.school60.current;
   $("escola-medidor").max=lessons.length;
   const group=$("escola-aula-0").parentElement;
   lessons.slice(2).forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.id="escola-aula-"+(i+2);b.textContent=l.name;group.appendChild(b);});
@@ -68,7 +99,7 @@
   function active(){return lessons[state.current];}
   function describe(){
     for(let i=0;i<64;i++){
-      const p=position[i], kind=({P:"peão branco",p:"peão preto",R:"torre branca",B:"bispo branco",N:"cavalo branco",Q:"rainha branca",K:"rei branco"}[p]||"casa vazia");
+      const p=position[i], kind=({k:"rei preto",r:"torre preta",P:"peão branco",p:"peão preto",R:"torre branca",B:"bispo branco",N:"cavalo branco",Q:"rainha branca",K:"rei branco"}[p]||"casa vazia");
       cell(i).setAttribute("aria-label",coord(i)+", "+kind+(selected&&scenario&&index(scenario.from)===i?", selecionado":""));
     }
   }
@@ -92,6 +123,12 @@
   function move(t){
     const from=index(scenario.from);
     board.move(from,t);position[t]=position[from];position[from]="";
+    if(scenario.special==="promote")position[t]="Q";
+    if(scenario.special==="ep")position[t+8]="";
+    if(scenario.special==="castle"){
+      const start=t===62?63:56,end=t===62?61:59;
+      position[start]="";position[end]="R";board.move(start,end);
+    }
     selected=false;board.sync(position);showMarks([from,t]);
   }
   function errorCode(i){
@@ -122,9 +159,9 @@
       setText(step===1||hint?"Agora escolha uma das casas com destaque.":"Agora escolha a casa de destino.");
       return;
     }
-    if(!selected){report("select-first");setText("Primeiro toque na peça branca que vai se mover.");return;}
-    if(!allowed().includes(i)){if(scenario.dest&&(step===1||active().piece)){setText("Neste treino, repita a jogada mostrada: "+scenario.from+" até "+scenario.dest+".");return;}report(errorCode(i));setText(explainWrong(i));return;}
-    report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2)p.done=true;persist();
+    if(!selected){if(state.current===7&&position[i]==="P"){setText("Há um peão na frente deste. Procure o caminho livre.");return;}report("select-first");setText("Primeiro toque na peça branca que vai se mover.");return;}
+    if(!allowed().includes(i)){if(scenario.dest&&(step===1||active().piece)){setText(step===1?"Repita de "+scenario.from+" até "+scenario.dest+".":active().rule+" Tente de novo ou peça uma pista.");return;}report(errorCode(i));setText(explainWrong(i));return;}
+    report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2){p.done=true;celebrateVictory(active().name,"medal");}persist();
     setText(active().success+(step===2?" Você concluiu a aula!":""));
     aid.hidden=true;next.hidden=false;next.textContent=step===2?"Ver conclusão":"Tentar sozinho";
   }
@@ -154,6 +191,7 @@
     boardEl.hidden=!scenario;
     position=Array(64).fill("");
     if(scenario){
+      for(const [sq,piece] of Object.entries(scenario.pieces||{}))position[index(sq)]=piece;
       position[index(scenario.from)]=l.piece||"P";
       for(const sq of scenario.black??[])position[index(sq)]="p";
       for(const sq of scenario.white??[])position[index(sq)]="P";
@@ -161,7 +199,7 @@
     board.set(position);showMarks();
     for(let i=0;i<64;i++)cell(i).tabIndex=scenario&&i===index(scenario.from)?0:-1;
     setText("");
-    if(focus)stage.focus({preventScroll:true});
+    if(focus){const tab=$("escola-aula-"+state.current);group.scrollLeft=tab.offsetLeft-group.offsetLeft-(group.clientWidth-tab.clientWidth)/2;stage.focus({preventScroll:true});stage.scrollIntoView({block:"start"});}
   }
   function choose(i){
     stopRule();state.current=i;persist();show(true);

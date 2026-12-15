@@ -8,10 +8,10 @@
   const school = () => {
     const stage=read("#escola-etapa"),capture=read("#escola-aula").includes("captura");
     const id="escola:"+read("#escola-aula")+":"+stage;
-    const choose=capture?"Compare as casas na diagonal à frente do peão branco. Para capturar, a casa precisa ter uma peça preta.":"Ache o peão branco. Veja a casa imediatamente à frente na mesma coluna e confira se está livre.";
-    if(stage.includes("Veja"))return pair(id,"Escolinha", "Toque em “Mostrar movimento” para ver o exemplo. Ainda não precisa escolher uma casa.",[capture?"Repare como o peão muda de coluna quando captura.":"Repare que o peão avança na mesma coluna.",choose]);
-    if(stage.includes("concluída"))return pair(id,"Escolinha","Você chegou ao fim desta aula. Pode repetir o treino ou abrir a outra aula.",["Na Aventura das seis peças, procure a primeira missão dos peões."]);
-    return pair(id,"Escolinha",stage.includes("ajuda")?"Toque primeiro no peão branco. Depois observe o que o jogo destaca.":"Agora é sua vez. Escolha o peão branco e olhe as casas à frente antes de decidir.",[choose,capture?"Uma peça branca não pode capturar outra peça branca. E uma peça bem à frente não pode ser capturada pelo peão.":"Duas casas só no primeiro movimento do peão. Se ele já andou, experimente pensar em apenas uma casa."]);
+    const rule=read("#escola-regra"),task=read("#escola-instrucao");
+    if(stage.includes("concluída"))return pair(id,"Escolinha","Você concluiu esta aula! Confira seu progresso.",[read("#escola-total")]);
+    const demo=stage.includes("Veja");
+    return pair(id,"Escolinha",task,[read("#escola-resposta")||rule,rule,demo?"Veja de onde a peça sai e onde ela para.":"Use o botão de pista e observe o destaque no tabuleiro."]);
   };
   const quiz=()=>{
     const question=read("#qq"), prompt=simple(question);
@@ -119,7 +119,10 @@
     return "";
   }
   function answerText(s,board,ctx){
-    const type=intent(s);
+    if(/en passant|de passagem/.test(s))return "Se um peão avança duas casas e para ao lado do seu, você pode capturá-lo na casa por onde passou, só na resposta imediata, se seu rei ficar seguro.";
+    if(/afogamento|rei afogado/.test(s))return "Sem xeque e sem nenhum lance legal para quem está na vez, a partida termina empatada. Isso é afogamento.";
+    if(/boa jogada|jogada (e )?boa|jogar melhor/.test(s))return "Antes de jogar, confira três coisas. Meu rei fica seguro? O que meu adversário ameaça? Minha peça ficará protegida? Na partida, toque em Dica para comparar.";
+    const type=intent(s.replace(/\s+/g," "));
     if(/^(?:onde (?:eu )?parei|de onde continuo|como continuo|continuar de onde parei)$/.test(s))return resume(ctx);
     if(!type){
       if(ctx.id==="trigo"&&/\b(dobro|acumulado|trigo)\b/.test(s))return ctx.start+" "+ctx.hints[0];
