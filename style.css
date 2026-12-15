@@ -396,3 +396,13 @@ img{max-width:100%}
  @keyframes conversa-reino{to{transform:translateY(-4px) rotate(6deg);filter:drop-shadow(0 0 4px #ffca48)}}
 }
 @media(max-height:520px){#cinema-video{height:44dvh}.victory-panel .celebrant{display:none}}
+#abrir-serie{display:block;width:min(100%,444px);margin:18px auto;padding:14px 12px;border-radius:22px;border:2px solid #ffe091;box-shadow:0 5px 0 #122346;background:linear-gradient(135deg,#273167,#563296);color:white;font:800 20px/1.25 system-ui;cursor:pointer}
+#abrir-serie span,#abrir-serie small{display:block;color:#ffe79b;font-size:13px;letter-spacing:.5px;padding:5px 0}
+#serie{box-sizing:border-box;width:min(96vw,820px);max-height:96dvh;overflow:auto;background:#102544;color:white;border:1px solid #ffda88;border-radius:20px;padding:8px}
+#serie::backdrop{background:#071426ed}
+#serie>div{display:flex;align-items:center;justify-content:space-between;padding:0 5px 5px}
+#serie strong{font-size:16px;line-height:1.25}
+#sair-serie{border-radius:50%;background:#294764;color:#fff;min-width:44px;height:44px;border:none;font-size:20px}
+#palco{width:100%;height:auto;max-height:calc(96dvh - 155px);object-fit:contain;display:block;border-radius:12px}
+#voz-serie{width:100%;display:block}
+#serie-status{display:block;text-align:center;color:#ffedb5;font-size:13px;padding:5px}
