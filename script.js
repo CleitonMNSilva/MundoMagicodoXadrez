@@ -221,8 +221,68 @@ lessons.push(["matrizes",/\b(matriz|matrizes|matematica)\b/,"Uma matriz organiza
 const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false,voiceRun=0;
 const greeting="Oi! Sou o Peão Valente. O que você quer descobrir? Escreva uma pergunta ou escolha uma aqui embaixo.";
+const listen=$("tutor-listen"),mute=$("tutor-mute"),notice=$("tutor-status");
+let utterance=null,lastReply="",automatic=true,watchdog,clip=null;
+const pawnRecording=new Audio("peao-regra-piloto.mp3");
+pawnRecording.preload="none";
+function readAnswer(text,manual=false,fallback=false){
+  lastReply=text;
+  stop();
+  if(!manual&&!automatic)return;
+  if(!fallback&&text.startsWith("Anda uma casa para a frente se ela estiver livre. No primeiro movimento")){
+    document.dispatchEvent(new Event("mmx-stop-character"));
+    const run=voiceRun;
+    clip=pawnRecording;
+    restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;
+    if(restoreMusic)backgroundMusic.pause();
+    listen.textContent="⏹ Parar";
+    box.classList.add("speaking");
+    clip.onended=()=>{if(run===voiceRun)stop()};
+    clip.onerror=()=>{if(run===voiceRun)readAnswer(text,true,true)};
+    watchdog=setTimeout(clip.onerror,30000);
+    clip.play().catch(clip.onerror);
+    return;
+  }
+  const engine=window.speechSynthesis;
+  const unavailable=()=>{stop();notice.textContent="Não consegui falar. Confira o volume e a voz em português do aparelho. Toque em Ouvir para tentar de novo."};
+  if(!engine||!window.SpeechSynthesisUtterance){unavailable();return}
+  try{
+    document.dispatchEvent(new Event("mmx-stop-character"));
+    const run=voiceRun;
+    const spoken=text.replace(/[⭐🎉♟️]/gu," ").replace(/→/g," para ").replace(/\b([a-h])([1-8])\b/gi,"$1 $2");
+    const u=new window.SpeechSynthesisUtterance(spoken);
+    const voices=engine.getVoices().filter(v=>/^pt[-_]br$/i.test(v.lang));
+    u.lang="pt-BR";u.rate=0.93;
+    const local=voices.find(v=>v.localService);
+    if(local)u.voice=local;
+    utterance=u;
+    restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;
+    if(restoreMusic)backgroundMusic.pause();
+    listen.textContent="⏹ Parar";
+    box.classList.add("speaking");
+    u.onend=()=>{if(run===voiceRun)stop()};
+    u.onerror=()=>{if(run===voiceRun)unavailable()};
+    u.onstart=()=>{if(run===voiceRun){clearTimeout(watchdog);watchdog=setTimeout(u.onerror,Math.max(60000,text.length*200))}};
+    watchdog=setTimeout(u.onerror,12000);
+    if(engine.paused)engine.resume();
+    engine.speak(u);
+  }catch{unavailable()}
+}
+listen.onclick=()=>utterance||clip?stop():readAnswer(lastReply||greeting,true);
+mute.onclick=()=>{
+  automatic=!automatic;
+  mute.setAttribute("aria-pressed",String(automatic));
+  mute.textContent=automatic?"🔊 Voz ligada":"🔇 Voz desligada";
+  if(!automatic)stop();else if(lastReply)readAnswer(lastReply);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 function stop(){
   voiceRun++;
+  clearTimeout(watchdog);
+  if(clip){clip.pause();clip.currentTime=0;clip=null}
+  if(utterance){utterance=null;window.speechSynthesis.cancel()}
+  listen.textContent="▶ Ouvir";
+  notice.textContent="";
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
   box.classList.remove("speaking");
   $("tutor-apresentacao").textContent="🔊 Ouvir apresentação";
@@ -236,7 +296,7 @@ function playIntro(){
   $("tutor-apresentacao").textContent="⏹ Parar apresentação";
   recordedVoice.currentTime=0;recordedVoice.play().catch(()=>{if(run===voiceRun)stop();});
 }
-if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",stop);}
+if(recordedVoice){recordedVoice.addEventListener("ended",()=>{if(!utterance&&!clip)stop()});recordedVoice.addEventListener("error",()=>{if(!utterance&&!clip)stop()});}
 document.addEventListener("mmx-stop-tutor",stop);
 document.addEventListener("mmx-peao-intro",playIntro);
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d;}
@@ -244,6 +304,7 @@ function buttons(items){chips.replaceChildren();chips.hidden=!items.length;items
 function menu(){buttons([]);}
 function reply(t){
   add(t,"b");
+  if(t!==greeting)readAnswer(t);
   const avatar=box.querySelector(".tutor-head img");
   if(!box.classList.contains("speaking")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     avatar?.animate?.([{transform:"translateY(0)"},{transform:"translateY(-4px) rotate(-5deg)"},{transform:"translateY(0)"}],{duration:380,easing:"ease-out"});
@@ -264,18 +325,18 @@ function mini({code,from,to,target}){
  let selected=false,done=false;
  const demo=Board(boardEl,i=>{
   if(done)return;
-  if(i===a){selected=true;demo.mark({sel:a,mv:[{t:b,cap:!!target}]});action.textContent='Agora toque em '+to+'.';return;}
-  if(!selected){action.textContent='Primeiro, toque no '+label+' em '+from+'.';return;}
-  if(i!==b){action.textContent='Vamos repetir o exemplo. Procure a casa marcada em '+to+'.';return;}
+  if(i===a){selected=true;demo.mark({sel:a,mv:[{t:b,cap:!!target}]});action.textContent='Agora toque em '+to+'.';readAnswer(action.textContent);return;}
+  if(!selected){action.textContent='Primeiro, toque no '+label+' em '+from+'.';readAnswer(action.textContent);return;}
+  if(i!==b){action.textContent='Vamos repetir o exemplo. Procure a casa marcada em '+to+'.';readAnswer(action.textContent);return;}
   done=true;demo.move(a,b);demo.mark({last:[a,b]});
   action.textContent='Conseguiu! '+from+' → '+to+'. '+(target?'Você fez uma captura!':'Você repetiu o movimento!');
-  boardEl.children[a].setAttribute('aria-label',from+', vazia');
+  readAnswer(action.textContent);boardEl.children[a].setAttribute('aria-label',from+', vazia');
   boardEl.children[b].setAttribute('aria-label',to+', '+label);
  });
  demo.set(position);demo.mark({hint:[a]});
  boardEl.children[a].setAttribute('aria-label',from+', '+label+' branco');
  boardEl.children[b].setAttribute('aria-label',to+', destino do exemplo');
- log.appendChild(boardEl);
+ log.appendChild(boardEl);readAnswer(action.textContent);
 }
 function teach(entry){
  topic=entry.piece==='dama'?'rainha':entry.piece||'';
@@ -293,6 +354,7 @@ if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.te
 if(sensitive){book?.clear();inp.value="";topic="";challenge=null;menu();reply("É normal ter perguntas sobre o corpo e sobre sexo. Eu sou seu guia de xadrez. Um adulto de confiança pode conversar com você e explicar de um jeito que você entenda.");return;}
 inp.value="";if(/@|https?:|www\.|(?:\d[\s().+-]*){7,}/i.test(raw)||/\b(whatsapp|zap|instagram|escola onde estudo|minha escola|me chamo|minha rua|cep|telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
 if(/^((quero|manda|me de) (um )?)?(desafio|quiz)$/.test(q)){quiz(lessons.find(x=>x[0]===topic)||lessons[0]);return;}
+if(lastReply&&/^(?:(?:eu )?quero |pode )?(ouvir|escutar|ler|leia|repita|repetir)( (a |essa |esta |sua )?(resposta|explicacao|dica|de novo))?$/.test(q)){readAnswer(lastReply,true);return}
 const entry=book?.query(q);
 if(entry){teach(entry);return;}
 book?.clear();

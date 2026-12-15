@@ -32,6 +32,8 @@ assert.equal(academy.length,1000)
 `)
 const ids={},window={addEventListener(){}},location={hash:'#escola'},resumeData={},remember=(k,v)=>resumeData[k]=v;
 class El{
+ get firstChild(){return this.children[0]}
+ paused=true
  constructor(tag){this.tag=tag;this.style={};this.dataset={};this.children=[];this.classList={add(){},remove(){}};this.textContent=""}
  set innerHTML(v){this.children=[]}
  appendChild(e){e.parentElement=this;this.children.push(e);if(e.id)ids[e.id]=e}
@@ -74,6 +76,8 @@ document.querySelectorAll=()=>[]
 window.matchMedia=()=>({matches:true})
 ids.pb.classList.contains=()=>false
 const setInterval=()=>{}
+let played="";class Audio{constructor(src){this.src=src}play(){played=this.src;return Promise.resolve()}pause(){}}
+document.dispatchEvent=()=>{}
 eval(read("biblioteca.js"))
 eval(cut("function Board(","function slide")+cut("const IMG=", "var SOM")+cut("let answerCurrentBoard=", " document.addEventListener(\"visibilitychange\",()=>{if(!document.hidden){lastT")+ "})();")
 ids.dois.click()
@@ -100,3 +104,29 @@ miniTab.children[42].click()
 assert.match(instrucao.textContent,/Conseguiu/)
 assert.match(perguntar("e ele pode voltar?"),/Sim/)
 console.log('Prática e conversa ok')
+assert.match(ids["tutor-status"].textContent,/Não consegui falar/)
+let said=[],cancelled=0
+window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}}
+window.speechSynthesis={getVoices:()=>[{localService:true,lang:"pt-BR"}],cancel(){cancelled++},speak(u){said.push(u);u.onstart()}}
+const bishop=perguntar("Quero sabe como anda o bispo")
+assert.match(bishop,/diagonal/)
+assert.equal(said[0].text,bishop)
+assert.equal(said[0].lang,"pt-BR")
+ids["tutor-listen"].click()
+assert.equal(cancelled,1)
+ids["tutor-listen"].click()
+assert.equal(said[1].text,bishop)
+ids["tutor-mute"].click()
+perguntar("O que é garfo?")
+assert.equal(said.length,2)
+ids["tutor-mute"].click()
+assert.match(said[2].text,/garfo/)
+said[2].onerror()
+assert.match(ids["tutor-status"].textContent,/volume/)
+perguntar("Como o peão anda?")
+assert.equal(played,"peao-regra-piloto.mp3")
+perguntar("me chamo Ana")
+assert.doesNotMatch(said.at(-1).text,/Ana/)
+ids["tutor-close"].click()
+assert.equal(ids.pb.hidden,true)
+console.log("Leitura, parar, repetir, silêncio, falha, gravação, privacidade e fechar ok")

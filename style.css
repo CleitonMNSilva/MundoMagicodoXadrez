@@ -370,3 +370,8 @@ img{max-width:100%}
 #mmx-version{border-radius:18px;border:2px solid #16483a;color:#14352f;padding:20px;width:min(88vw,380px);margin:auto;background:#fffbed}
 #mmx-version::backdrop{background:#0a213d88}
 #mmx-version button{margin:5px}
+#pb .tutor-atalhos{display:grid;grid-template-columns:1fr 1.28fr;gap:4px}
+#pb .tutor-atalhos button{min-height:38px;padding:3px;font-size:clamp(12px,3.4vw,14px)}
+#pb #tutor-listen{background:#176b42;color:white}
+#tutor-status:empty{display:none}
+#tutor-status{color:#763800}

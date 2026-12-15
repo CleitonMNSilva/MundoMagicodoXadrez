@@ -170,7 +170,7 @@
       ||/^(?:(?:eu )?quero (?:ouvir|escutar)|(?:me )?deixa (?:ouvir|escutar)|pode ler) (?:a |essa |esta |sua )?(?:dica|resposta|explicacao)$/.test(s);
     if(wantsAudio){
       const text=lastWritten?.id===ctx.id?lastWritten.text:answerText("me ajuda",board,ctx);
-      return "Ainda não tenho esta dica gravada com a minha voz. Por escrito: "+(text||ctx.start);
+      return text||ctx.start;
     }
     const text=answerText(s,board,ctx);
     if(text)lastWritten={id:ctx.id,text};
