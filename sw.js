@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v71';
+const CACHE_NAME = 'mundo-magico-xadrez-v72';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -16,14 +16,15 @@ const APP_FILES = [
   
   "./aventuras40.js?v=71",
   
-  "./style.css?v=71",
-  "./script.js?v=69",
-  "./pwa.js?v=10",
+  "./style.css?v=72",
+  "./biblioteca.js?v=72",
+  "./script.js?v=72",
+  "./pwa.js?v=72",
   "./escolinha60.js?v=70",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",
-  "./peao61.js?v=71",
+  "./peao61.js?v=72",
   "./manifest.webmanifest?v=51",
   "./personagem-peao.webp",
   "./mascote-valente-192.svg",
@@ -64,7 +65,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  if (request.method !== 'GET') return;
+  if (request.method !== 'GET' || request.headers.get('X-MMX-Version')==='check') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   // Keep the small prerecorded class clip usable even when audio requests a range offline.

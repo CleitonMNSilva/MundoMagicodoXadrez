@@ -74,6 +74,7 @@ document.querySelectorAll=()=>[]
 window.matchMedia=()=>({matches:true})
 ids.pb.classList.contains=()=>false
 const setInterval=()=>{}
+eval(read("biblioteca.js"))
 eval(cut("function Board(","function slide")+cut("const IMG=", "var SOM")+cut("let answerCurrentBoard=", " document.addEventListener(\"visibilitychange\",()=>{if(!document.hidden){lastT")+ "})();")
 ids.dois.click()
 const tap=s=>ids.pg.children[(8-s[1])*8+"abcdefgh".indexOf(s[0])].click()
@@ -87,3 +88,15 @@ assert.match(ids.pg.children[0]["aria-label"],/cavalo/)
 for(let q of ["teste@example.org","(00) 99999-9999","me chamo Ana","minha senha"])
 {ids.pi.value=q;ids['tutor-form'].onsubmit({preventDefault(){}});assert.match(ids.pl.children.at(-1).textContent,/dados pessoais/)}
 console.log("mate promotion privacy ok")
+function perguntar(q){ids.pi.value=q;ids['tutor-form'].onsubmit({preventDefault(){}});return ids.pl.children.at(-1).textContent}
+assert.match(perguntar("Como o cavalo anda?"),/em L/)
+ids.pc.children.find(b=>b.textContent==="Praticar").click()
+const miniTab=ids.pl.children.at(-1),instrucao=ids.pl.children.at(-2)
+miniTab.children[57].click()
+assert.match(instrucao.textContent,/c3/)
+miniTab.children[41].click()
+assert.match(instrucao.textContent,/repetir/)
+miniTab.children[42].click()
+assert.match(instrucao.textContent,/Conseguiu/)
+assert.match(perguntar("e ele pode voltar?"),/Sim/)
+console.log('Prática e conversa ok')

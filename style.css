@@ -359,3 +359,14 @@ img{max-width:100%}
  #logic-world .robot-game{scroll-margin-top:110px}
  #logic-world .robot-game .robot-task{margin:3px 0}
 }
+
+#pl .tutor-board{width:min(96%,252px);flex:0 0 auto;margin:4px auto;border-width:3px;align-self:center}
+#pl .tutor-board .co{font-size:9px}
+#pb #pc{display:flex;flex-wrap:wrap;gap:5px;max-height:100px;overflow:auto;flex-shrink:0}
+#pb #pc[hidden]{display:none}
+#pb #pc button{min-height:36px;flex:1 1 auto;padding:6px 9px;font-size:14px}
+#pb #pc button:focus-visible{outline:3px solid #165ca3;outline-offset:-3px}
+#pb #pl .m.b{white-space:pre-line}
+#mmx-version{border-radius:18px;border:2px solid #16483a;color:#14352f;padding:20px;width:min(88vw,380px);margin:auto;background:#fffbed}
+#mmx-version::backdrop{background:#0a213d88}
+#mmx-version button{margin:5px}

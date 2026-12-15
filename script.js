@@ -220,7 +220,7 @@ lessons.push(["matrizes",/\b(matriz|matrizes|matematica)\b/,"Uma matriz organiza
 ["perseveranca",/\b(desistir|superar|perseveranca|aprender)\b/,"Aprender exige prática. Experimente outra estratégia, faça pausas quando precisar e valorize seu progresso.","Quando uma atividade é difícil, o que ajuda?",["Praticar com calma","Insultar alguém"],0]);
 const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false,voiceRun=0;
-const greeting="Oi! Sou o Peão Valente. Pergunte sobre xadrez, matemática ou lógica. Na partida, experimente escrever ‘Me dá uma dica?’";
+const greeting="Oi! Sou o Peão Valente. O que você quer descobrir? Escreva uma pergunta ou escolha uma aqui embaixo.";
 function stop(){
   voiceRun++;
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
@@ -250,32 +250,70 @@ function reply(t){
 }
 function quiz(l){challenge=l;reply(l[3]);buttons(l[4].map((a,i)=>[a,()=>answer(i)]))}
 function answer(i){if(!challenge)return;const l=challenge;add(l[4][i],"u");if(i===l[5]){challenge=null;add("Muito bem, campeão! ⭐ Você ganhou uma estrela nesta conversa!","b");if(typeof celebrateVictory==="function")celebrateVictory("Desafio do Peão Valente!","star");const next=lessons.indexOf(l)+1;if(next<lessons.length){topic=lessons[next][0];challenge=lessons[next];reply("Muito bem, campeão! Você ganhou uma estrela! Próximo desafio: "+challenge[3]);buttons(challenge[4].map((a,i)=>[a,()=>answer(i)]))}else{reply("Muito bem, campeão! Você ganhou uma estrela!");menu()}}else{reply(mmxIncentivo()+" "+l[2]+" Vamos tentar novamente: "+l[3]);buttons(l[4].map((a,j)=>[a,()=>answer(j)]))}}
+const book=window.bibliotecaXadrez;
+function suggestions(){
+ buttons(["Como jogar xadrez?","Como o cavalo anda?","O que é mate?"].map(label=>[label,()=>ask(label)]));
+}
+function mini({code,from,to,target}){
+ const boardEl=document.createElement('div');boardEl.className='bd tutor-board';
+ const label=({P:'peão',B:'bispo',N:'cavalo',K:'rei',R:'torre',Q:'dama'})[code];
+ const action=add('Vamos experimentar? Toque no '+label+' em '+from+' e depois em '+to+'.','b');
+ const idx=s=>(8-Number(s[1]))*8+'abcdefgh'.indexOf(s[0]);
+ const a=idx(from),b=idx(to),position=Array(64).fill('');
+ position[a]=code;if(target)position[b]=target;
+ let selected=false,done=false;
+ const demo=Board(boardEl,i=>{
+  if(done)return;
+  if(i===a){selected=true;demo.mark({sel:a,mv:[{t:b,cap:!!target}]});action.textContent='Agora toque em '+to+'.';return;}
+  if(!selected){action.textContent='Primeiro, toque no '+label+' em '+from+'.';return;}
+  if(i!==b){action.textContent='Vamos repetir o exemplo. Procure a casa marcada em '+to+'.';return;}
+  done=true;demo.move(a,b);demo.mark({last:[a,b]});
+  action.textContent='Conseguiu! '+from+' → '+to+'. '+(target?'Você fez uma captura!':'Você repetiu o movimento!');
+  boardEl.children[a].setAttribute('aria-label',from+', vazia');
+  boardEl.children[b].setAttribute('aria-label',to+', '+label);
+ });
+ demo.set(position);demo.mark({hint:[a]});
+ boardEl.children[a].setAttribute('aria-label',from+', '+label+' branco');
+ boardEl.children[b].setAttribute('aria-label',to+', destino do exemplo');
+ log.appendChild(boardEl);
+}
+function teach(entry){
+ topic=entry.piece==='dama'?'rainha':entry.piece||'';
+ reply(entry.answer);
+ const actions=[[entry.more||'Ver exemplo',()=>{const more=book.explain();if(more)teach(more)}]];
+ if(entry.diagram)actions.push(['Praticar',()=>{mini(entry.diagram);log.scrollTop=log.scrollHeight}]);
+ actions.push([entry.next,()=>ask(entry.next)]);
+ buttons(actions);log.scrollTop=log.scrollHeight;
+}
 function ask(raw){const q=normalize(raw);if(!q){inp.value="";return;}
 const sensitive=/\b(sexo|sexual|sexuais|sexualidade|pornografia|porno|nudes|pelad[oa]|genitais)\b/.test(q);
 const unsafeTouch=/\b(tocou no meu corpo|mexeu no meu corpo|pediu (uma )?foto (pelad[oa]|sem roupa)|me obrigou a tirar a roupa)\b/.test(q);
-if(unsafeTouch){inp.value="";topic="";challenge=null;menu();reply("Se alguém fez algo com seu corpo ou pediu uma foto que te deixou desconfortável, conte agora a um adulto de confiança. Você não precisa guardar esse segredo.");return;}
+if(unsafeTouch){book?.clear();inp.value="";topic="";challenge=null;menu();reply("Se alguém fez algo com seu corpo ou pediu uma foto que te deixou desconfortável, conte agora a um adulto de confiança. Você não precisa guardar esse segredo.");return;}
 if(/\b(suicidio|me matar|me cortar|abuso|violencia|machucar|ameaca|perigo)\b/.test(q)){inp.value="";reply("Se você ou alguém estiver em perigo, procure agora um adulto de confiança. Se houver perigo imediato, peça ajuda ao serviço de emergência da sua região. Você merece cuidado e segurança.");topic="";challenge=null;menu();return}
-if(sensitive){inp.value="";topic="";challenge=null;menu();reply("É normal ter perguntas sobre o corpo e sobre sexo. Eu sou seu guia de xadrez. Um adulto de confiança pode conversar com você e explicar de um jeito que você entenda.");return;}
+if(sensitive){book?.clear();inp.value="";topic="";challenge=null;menu();reply("É normal ter perguntas sobre o corpo e sobre sexo. Eu sou seu guia de xadrez. Um adulto de confiança pode conversar com você e explicar de um jeito que você entenda.");return;}
 inp.value="";if(/@|https?:|www\.|(?:\d[\s().+-]*){7,}/i.test(raw)||/\b(whatsapp|zap|instagram|escola onde estudo|minha escola|me chamo|minha rua|cep|telefone|endereco|senha|cpf|meu nome|moro|email)\b/.test(q)||/\d{5,}/.test(q)){reply("Não precisamos de informações pessoais para brincar. Vamos aprender sem compartilhar dados pessoais!");menu();return}if(/\b(medo|machucar|triste|perigo|ameaca|abuso)\b/.test(q)){reply("Se algo está deixando você triste ou com medo, conte a um adulto de confiança. Você pode pedir ajuda.");menu();return}if(challenge){const k=challenge[4].findIndex(a=>normalize(a)===q);if(k>=0){answer(k);return}}add(raw,"u");challenge=null;menu();
 if(/^((quero|manda|me de) (um )?)?(desafio|quiz)$/.test(q)){quiz(lessons.find(x=>x[0]===topic)||lessons[0]);return;}
+const entry=book?.query(q);
+if(entry){teach(entry);return;}
+book?.clear();
 const sectionHelp=window.mmxPeaoContext?.answer(q,answerCurrentBoard);if(sectionHelp){reply(sectionHelp);return;}
 const contextual=answerCurrentBoard(q);if(contextual){reply(contextual);return;}let l=lessons.find(x=>x[0]==="promocao"&&x[1].test(q))||lessons.find(x=>x[0]==="roque"&&x[1].test(q))||lessons.find(x=>x[0]==="mate"&&x[1].test(q))||lessons.find(x=>x[1].test(q));if(l&&["historia","abertura","vez","rei","rainha"].includes(l[0])&&!/\b(xadrez|tabuleiro|xadrezistas|chaturanga|xadrezista|jogo|partida|peca|anda|andar|captura|mover|casas|xeque|brancas|pretas|dama)\b/.test(q)&&!/^(?:o |a )?(historia|abertura|rei|rainha|vez|quem comeca|como comecar|italiana|siciliana)$/.test(q))l=null;
 if(!l&&/^(?:nao entendi|me explica de novo|explica de novo|explique de novo|pode repetir|conte mais|mais|de novo)$/.test(q))l=lessons.find(x=>x[0]===topic);
 if(l){topic=l[0];reply(l[2]);}
 else if(/^(oi|ola|bom dia|boa tarde|boa noite|obrigad[oa])(?: peao valente)?$/.test(q))reply("Oi! Posso explicar uma regra do xadrez ou ajudar com uma dica para a partida.");
-else {topic="";reply("Não entendi qual parte você quer praticar. Me diga o nome da peça, a casa no tabuleiro ou o jogo que você abriu. Por exemplo: ‘Como o bispo anda?’ ou ‘O que eu posso aprender aqui?’");}
+else {topic="";reply("Ainda não entendi. Você quer saber uma regra ou tirar uma dúvida da partida? Se quiser, me diga de qual casa a peça sai e para onde quer ir.");suggestions();}
 }
 function close(){stop();box.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus({preventScroll:true});}
 function sizeTutor(){const v=window.visualViewport;if(v){box.style.setProperty("--tutor-visible-height",v.height+"px");box.style.setProperty("--tutor-visible-top",Math.max(0,v.offsetTop)+"px");}}
 window.visualViewport?.addEventListener("resize",sizeTutor);
 window.visualViewport?.addEventListener("scroll",sizeTutor);
-fab.onclick=()=>{if(!box.hidden){close();return;}sizeTutor();const ctx=window.mmxPeaoContext?.active();$("tutor-context").textContent=ctx?"Ajudando em: "+ctx.name:"Guia do jogo";box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length)reply(greeting);$("tutor-close").focus({preventScroll:true});};
+fab.onclick=()=>{if(!box.hidden){close();return;}sizeTutor();const ctx=window.mmxPeaoContext?.active();$("tutor-context").textContent=ctx?"Ajudando em: "+ctx.name:"Guia do jogo";box.hidden=false;fab.setAttribute("aria-expanded","true");if(!log.children.length){reply(greeting);suggestions();}$("tutor-close").focus({preventScroll:true});};
 $("tutor-close").onclick=close;
 $("tutor-ajudar").onclick=()=>ask("Me ajuda?");
 $("tutor-apresentacao").onclick=()=>recordedVoice&&!recordedVoice.paused?stop():playIntro();
 $("tutor-form").onsubmit=e=>{e.preventDefault();ask(inp.value);};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){e.preventDefault();close();}});
-window.addEventListener("hashchange",()=>{if(!box.hidden)close();});
+window.addEventListener("hashchange",()=>{if(!box.hidden)close();book?.clear();challenge=null;suggestions();});
 
 })();
 
@@ -418,7 +456,10 @@ answerCurrentBoard=function(q){
   if(color!==side)return "A peça em "+name+" é das "+color+", mas agora é a vez das "+side+".";
   const allowed=legal(st).filter(m=>m.f===from);
   if(to==null&&!allowed.length)return label+" em "+name+" não tem jogada permitida agora. "+(inCheck(st)?"Seu lado está em xeque. Primeiro, proteja o rei.":rules[p.toLowerCase()]);
-  if(to==null)return label+" em "+name+" tem "+allowed.length+(allowed.length===1?" jogada permitida. ":" jogadas permitidas. ")+rules[p.toLowerCase()];
+  if(to==null){
+ const options=[...new Set(allowed.map(m=>coordName(m.t)))];
+ return label+" em "+name+" pode ir para "+options.slice(0,6).join(", ")+(options.length>6?" e outras casas marcadas ao selecionar a peça":"")+". "+rules[p.toLowerCase()];
+}
   if(to===from)return "Essa é a casa onde a peça já está. Escolha uma casa diferente.";
   const target=coordName(to);
   if(allowed.some(m=>m.t===to))return "Sim, o movimento de "+name+" para "+target+" é permitido nesta posição.";
