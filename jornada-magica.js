@@ -116,7 +116,7 @@
  }
  function open(n){
    if(!Number.isInteger(n)||n<1||n>max()||n>stages.length)return;
-   active=stages[n-1];attempts=0;hintUsed=false;finished=false;
+   $('episode').hidden=true;active=stages[n-1];attempts=0;hintUsed=false;finished=false;
    $('game-title').textContent='Fase '+n+' · '+active.title;
    $('lesson').textContent=active.lesson;$('task').textContent=active.task;
    $('hint').textContent=active.hint;$('hint').hidden=true;$('hint-button').hidden=false;
@@ -125,6 +125,24 @@
  }
  function hint(){if(finished)return;hintUsed=true;$('hint').hidden=false;}
  $('hint-button').addEventListener('click',hint);
+ const stories=[
+  ['O mapa perdido','O Peão achou um mapa com 64 casas.','Cada lance revela um trecho da estrada.','O mapa mostrou uma trilha na floresta!'],
+  ['A ponte quebrada','Faísca encontrou um riacho na trilha.','Dois passos e uma curva. Que salto!','Do outro lado, uma luz pisca no vale.'],
+  ['O espelho do vale','O Bispo viu um raio de luz no espelho.','O brilho seguiu pela diagonal.','A luz revelou o portão da fortaleza.'],
+  ['A chave da torre','Uma chave apareceu no corredor.','A Torre seguiu em linha reta até ela.','A porta se abriu para o castelo!'],
+  ['A estrela escondida','A Rainha perdeu uma estrela da coroa.','Procurou nas retas e nas diagonais.','Achou! Agora o salão está iluminado.'],
+  ['O caminho do rei','O Rei precisa atravessar o salão.','Um passo por vez, sempre em segurança.','Na saída, ele encontrou um livro.'],
+  ['O livro de números','O livro guardava um enigma de números.','O Peão contou as casas com cuidado.','A resposta revelou uma pista secreta!'],
+  ['As pegadas','De quem são as marcas no chão?','As pegadas desenham um L.','É o Faísca! Ele leva uma carta à vila.'],
+  ['A festa da vila','A carta convida todos para uma festa.','A turma juntou moedas para a decoração.','As bandeirinhas já estão prontas!'],
+  ['O último salto','Falta acender duas estrelas no céu.','Faísca encontrou um salto que alcança as duas.','O reino inteiro festeja com você!']
+ ];
+ function episode(n){
+  const box=$('episode'),index=Math.floor((n-1)/100),story=stories[index],part=n%100===0?3:n%100<=33?1:2;
+  const avatar=el('img');avatar.alt='';avatar.src='personagem-'+ids[[0,4,3,5,1,2,0,4,0,4][index]]+'.webp';
+  box.replaceChildren(avatar,el('strong',story[0]),el('p',story[part]));
+  box.hidden=false;
+ }
  function answer(sq){
    if(finished||view!=='game')return;
    if(sq===active.from){$('game-status').textContent='Agora toque na casa de destino.';return;}
@@ -133,6 +151,7 @@
    }
    const fresh=active.id===total()+1;
    if(fresh){data.progress.push({id:active.id,stars:!hintUsed?3:attempts<=1?2:1,at:Date.now()});save();}
+   if(fresh&&[1,50,0].includes(active.id%100))episode(active.id);
    finished=true;board(active.from?sq:null);
    if(!active.from)$('board').querySelector('[data-square="'+sq+'"]').classList.add('target');
    $('game-status').textContent=(fresh?'Fase concluída! +50 XP.':'Você acertou no treino! O XP não foi contado de novo.')+(fresh&&active.id===24?' Medalha Guardião do Primeiro Caminho!':fresh&&active.id%100===0?' 🏅 Reino concluído!':'');

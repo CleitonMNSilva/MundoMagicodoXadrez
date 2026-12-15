@@ -66,6 +66,7 @@ for(const stage of stages){
  game.answer(all.find(t=>t!==stage.from&&!stage.answers.includes(t)));
  assert.equal(game.total(),stage.id-1);
  game.answer(stage.answers[0]);assert.equal(game.score(),stage.id*50);
+ assert.equal(ids.episode.hidden,![1,50,0].includes(stage.id%100));
  game.open(stage.id);game.answer(stage.answers[0]);assert.equal(game.score(),stage.id*50);
 }
 game.recap();console.log('1000 desbloqueios, erros e repetições, 50000 XP');

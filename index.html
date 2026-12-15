@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="mmx-version" content="74">
+<meta name="mmx-version" content="75">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file: blob:; connect-src 'self'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" sizes="any" href="mascote-valente-192.svg">
 
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="peao-valente-192.png"><link rel="icon" type="image/png" sizes="192x192" href="peao-valente-192.png">
 <meta name="referrer" content="no-referrer">
 <title>Mundo Mágico do Xadrez</title>
-<link rel="stylesheet" href="style.css?v=74">
+<link rel="stylesheet" href="style.css?v=75">
 <meta property="og:title" content="Mundo Mágico do Xadrez"><meta property="og:description" content="Aprenda xadrez com o Peão Valente!"><meta property="og:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp"><meta property="og:url" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp">
 <style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style><style>nav .route-music{font-size:14px;padding:5px 12px;box-shadow:none;background:#234e35;border:1px solid #ffffff80}nav .route-music:disabled{opacity:.6;cursor:default}</style></head>
 <body>
@@ -28,6 +28,7 @@
 <h1>Mundo Mágico do Xadrez</h1>
 <p>Vamos aprender xadrez brincando e jogar contra os nossos amigos!</p>
 <a class="btn" href="#jogar">Quero jogar!</a>
+<button class="btn cinema-btn" id="cinema-open">▶ Conheça o reino</button>
 <button id="musica-hero" class="btn music-hero" type="button">🎵 Ligar música</button>
 <p class="store-note">📱 Instalação no celular pelo navegador · Google Play e App Store em preparação</p>
 
@@ -37,7 +38,7 @@
 <label for="faixa">Escolha uma faixa para ouvir</label>
 <select id="faixa"><option value="0">Música principal</option></select>
 <button type="button" id="tocar-faixa">▶ Tocar</button>
-<small>As seis músicas dos personagens são prévias instrumentais.</small></details>
+<button id="cinema-song">🎬 Ver clipe do Peão</button><small>As seis músicas dos personagens são prévias instrumentais.</small></details>
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
 <audio id="audio-tema" preload="none" loop src="New%20music%20node.mp3"></audio></header>
 <section id="jogar">
@@ -54,6 +55,7 @@
 </div></section>
 <section id="mundos" aria-labelledby="mundos-title"><h2 id="mundos-title">Escolha sua aventura</h2><div class="world-menu"><a href="#jogar"><span aria-hidden="true">♟️</span><strong>Jogar xadrez</strong></a><a href="escolinha-guiada.html"><span aria-hidden="true">🎓</span><strong>Aberturas e partidas</strong></a><a href="jornada-magica.html"><span aria-hidden="true">🏅</span><strong>Minha Jornada</strong></a><a href="#escola"><span aria-hidden="true">🎓</span><strong>Primeiros movimentos</strong></a><a href="#pecas"><span aria-hidden="true">👑</span><strong>Conhecer as peças</strong></a><a href="#aventura"><span aria-hidden="true">🗺️</span><strong>Modo aventura e medalhas</strong></a><a href="#quiz"><span aria-hidden="true">🧠</span><strong>Quiz do campeão</strong></a><a href="#historias"><span aria-hidden="true">🎬</span><strong>Historinhas e aberturas</strong></a><a href="#historia"><span aria-hidden="true">📜</span><strong>História e matemática</strong></a><a href="#reino"><span aria-hidden="true">🏰</span><strong>Reino bagunçado</strong></a><a href="#matrix-lab"><span aria-hidden="true">🔢</span><strong>Matrizes</strong></a><a href="#logica"><span aria-hidden="true">🧩</span><strong>Reino da lógica</strong></a><a href="#financas"><span aria-hidden="true">💰</span><strong>Educação financeira</strong></a><a href="#adultos"><span aria-hidden="true">👨‍🏫</span><strong>Pais e professores</strong></a><a href="#privacidade"><span aria-hidden="true">🔒</span><strong>Privacidade</strong></a></div></section>
 <section id="historia">
+<button class="btn cinema-btn" id="cinema-story">▶ Assistir à história</button>
 <h2>📜 A história do xadrez: uma viagem no tempo</h2>
 <p class="sub">Embarque com os personagens do reino numa aventura de mais de mil anos!</p>
 <div class="hq">
@@ -128,6 +130,7 @@
   <div class="escola-aulas" role="group" aria-label="Aulas práticas de xadrez"><button type="button" id="escola-aula-0">Como o peão anda</button><button type="button" id="escola-aula-1">Como o peão captura</button></div>
   <article class="escola-aula" aria-labelledby="escola-aula">
     <header><h3 id="escola-aula"></h3><h4 id="escola-etapa" tabindex="-1"></h4><p id="escola-regra"></p>
+      <button class="btn cinema-btn" id="cinema-lesson">▶ Ver vídeo da aula</button>
       <button type="button" class="btn s" id="escola-ouvir-regra" aria-controls="escola-audio-regra">🔊 Ouvir a regra</button>
       <small id="escola-audio-status" role="status"></small>
       <audio id="escola-audio-regra" preload="none" src="peao-regra-piloto.mp3" aria-hidden="true"></audio>
@@ -233,7 +236,7 @@
 
 
 
-<section id="direitos"><h2>🛡️ Informações para responsáveis</h2><div class="card"><h3>Sobre o projeto</h3><p>Mundo Mágico do Xadrez é um projeto educacional em desenvolvimento, criado para estimular a aprendizagem por meio do xadrez, da matemática e da lógica.</p><h3>Privacidade e acompanhamento</h3><p>As atividades não exigem cadastro. O progresso fica no navegador. O Peão Valente utiliza respostas educativas locais, sem conexão com IA externa. A hospedagem pode processar dados técnicos. Não informe dados pessoais e acompanhe as crianças durante as atividades.</p><h3>Direitos autorais</h3><p>Versão 74 · © 2026 Cleiton M N Silva. Direitos reservados sobre os conteúdos originais de sua titularidade, respeitadas as licenças de terceiros e as permissões legais.</p></div></section><footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento atual assistido por ChatGPT (OpenAI) · Feito com carinho para pequenos campeões · Versão 74 · © 2026 · <a href="#direitos" style="color:white">Informações para responsáveis</a></footer>
+<section id="direitos"><h2>🛡️ Informações para responsáveis</h2><div class="card"><h3>Sobre o projeto</h3><p>Mundo Mágico do Xadrez é um projeto educacional em desenvolvimento, criado para estimular a aprendizagem por meio do xadrez, da matemática e da lógica.</p><h3>Privacidade e acompanhamento</h3><p>As atividades não exigem cadastro. O progresso fica no navegador. O Peão Valente utiliza respostas educativas locais, sem conexão com IA externa. A hospedagem pode processar dados técnicos. Não informe dados pessoais e acompanhe as crianças durante as atividades.</p><h3>Direitos autorais</h3><p>Versão 75 · © 2026 Cleiton M N Silva. Direitos reservados sobre os conteúdos originais de sua titularidade, respeitadas as licenças de terceiros e as permissões legais.</p></div></section><footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento atual assistido por ChatGPT (OpenAI) · Feito com carinho para pequenos campeões · Versão 75 · © 2026 · <a href="#direitos" style="color:white">Informações para responsáveis</a></footer>
 
 <button aria-expanded="false" aria-controls="pb" id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
 <div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor educativo"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small id="tutor-context">Guia do jogo</small></div><button id="tutor-close" type="button" aria-label="Fechar conversa">✕</button></div><audio id="audio-peao" preload="none" src="ElevenLabs_audio_elevenlabs-v4_Ol%C3%A1%2C%20pequeno%20ca_2026-12-03T05_22_23.mp3"></audio>
@@ -242,11 +245,15 @@
 <div id="pc" hidden></div>
 <form id="tutor-form"><input id="pi" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Escreva sua pergunta" aria-label="Sua pergunta"><button id="ps" type="submit" aria-label="Enviar pergunta">➤</button></form>
 <small class="tutor-note">A conversa fica neste aparelho. Não escreva dados pessoais.</small></div>
-<script src="numeros.js?v=37"></script><script src="biblioteca.js?v=72"></script><script src="script.js?v=73"></script>
-<script src="escolinha60.js?v=70" defer></script>
+<script src="numeros.js?v=37"></script><script src="biblioteca.js?v=72"></script><script src="script.js?v=75"></script>
+<script src="escolinha60.js?v=75" defer></script>
 <script src="peao61.js?v=73" defer></script>
 <script src="piloto65.js?v=65" defer></script>
-<script src="trilhas.js?v=74"></script><script src="pwa.js?v=72"></script>
+<dialog id="cinema" aria-labelledby="cinema-title">
+<div><strong id="cinema-title"></strong><button aria-label="Fechar vídeo" id="cinema-close">✕</button></div>
+<video controls playsinline preload="none" id="cinema-video"></video>
+<p id="cinema-note" role="status"></p><button class="btn" id="cinema-action"></button></dialog>
+<script src="cinema.js?v=75"></script><script src="trilhas.js?v=74"></script><script src="pwa.js?v=72"></script>
 <script src="aventuras40.js?v=71" defer></script>
 
 </body>

@@ -173,6 +173,10 @@
   }
   function show(focus=false){
     const p=current(),l=active();
+    $("cinema-lesson").onclick=()=>window.filmeAula(state.current,l,()=>{
+      current().step=1;persist();show(true);
+      boardEl.scrollIntoView({block:"center"});
+    });
     ruleButton.hidden=state.current!==0;
     played=false;selected=false;hint=false;lock=false;
     scenario=l[names[p.step]]??null;

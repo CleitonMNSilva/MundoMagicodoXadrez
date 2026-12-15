@@ -380,3 +380,19 @@ img{max-width:100%}
 .hero .songs label,.hero .songs small{display:block;padding:6px 14px 12px}
 .hero .songs select,.hero .songs button{display:block;margin:0 auto 10px;min-height:46px;width:92%;font:inherit;border:1px solid #86aaae;border-radius:12px;padding:6px;background:white;color:#163854}
 .hero .songs button{background:#16663f;color:white;font-weight:bold;cursor:pointer}
+#cinema{padding:12px;width:min(94vw,490px);max-height:95dvh;box-sizing:border-box;border:2px solid #ffd567;border-radius:22px;color:#fff7dc;background:#112747;text-align:center;overflow:auto}
+#cinema::backdrop{background:#091b32d9}
+#cinema>div{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px}
+#cinema-close{color:white;background:#28496e;border:0;border-radius:50%;min-width:44px;height:44px;font-size:20px}
+#cinema-video{display:block;width:100%;height:min(56dvh,570px);margin:6px auto;object-fit:contain;background:#112747}
+#cinema-note{color:#fff7dc;margin:4px 0 12px;font-size:16px}
+#cinema-action{margin:0 0 6px}
+.btn.cinema-btn{background:#273f82;color:white;border:2px solid #ffe392;box-shadow:0 4px #142552;margin:7px auto;padding:11px 17px;font-size:17px}
+.victory-panel .celebrant{height:min(14dvh,102px);width:auto;display:block;margin:auto;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ .celebrant{animation:salto-reino .72s ease-out 2}
+ @keyframes salto-reino{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(6deg)}}
+ #pb.speaking .tutor-head img{animation:conversa-reino .85s ease-in-out infinite alternate}
+ @keyframes conversa-reino{to{transform:translateY(-4px) rotate(6deg);filter:drop-shadow(0 0 4px #ffca48)}}
+}
+@media(max-height:520px){#cinema-video{height:44dvh}.victory-panel .celebrant{display:none}}

@@ -57,6 +57,7 @@ console.log((()=>{
     click("aula-"+i);click("exemplo");
     const hint=window.mmxPeaoContext.answer("dica",()=>null);expect(!!hint,"hint");const view=()=>Array.from(board.querySelectorAll("img"),p=>[p.dataset.p,p.style.top,p.style.left].join()).sort().join();
     const shown=view(); click("seguir");
+    window.filmeAula=(n,l,play)=>{assert.equal(n,i);assert.equal(l.demo.from+l.demo.dest,demo[i]);play()};ids["cinema-lesson"].click();
     for(const m of [demo[i],solo[i]]){
      tap(m.slice(0,2));tap("h6");expect(el("seguir").hidden,"wrong "+i);
      tap(m.slice(2));expect(!el("seguir").hidden,"correct "+i);

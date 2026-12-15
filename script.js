@@ -725,6 +725,11 @@ function showVictory(name,type,done){
  const title=document.createElement("strong");title.textContent=type==="effort"?"Continue aprendendo!":victoryPhrases[Math.floor(Math.random()*victoryPhrases.length)];
  const label=document.createElement("p");label.textContent=name;
  const close=document.createElement("button");close.className="btn";close.textContent="Continuar";
+ if(type!=="effort"&&type!=="star"){
+  const guest=document.createElement("img");guest.alt="";guest.className="celebrant";
+  guest.src="personagem-"+["peao","rainha","rei","bispo","cavalo","torre"][name.length%6]+".webp";
+  panel.append(guest);
+ }
  panel.append(medal,title,label,close);overlay.append(panel);document.body.append(overlay);
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  let frame=0,timer=0,finished=false,ctx=canvas.getContext("2d");
