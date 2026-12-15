@@ -315,3 +315,11 @@ img{max-width:100%}
  body>nav[aria-label="Navegação principal"]>.route-music{width:100%;min-height:44px;justify-self:stretch}
  #pb:not([hidden]){top:calc(var(--tutor-visible-top,0px) + 8px)}
 }
+
+.trilhas70{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;max-width:960px;margin:18px auto}
+.trilhas70 a{display:grid;align-content:center;gap:6px;text-align:left;border-radius:16px;background:#184d40;color:#fff;padding:15px;text-decoration:none;box-shadow:0 3px 0 #10382e}
+.trilhas70 a:nth-child(2){background:#274879}
+.trilhas70 a:nth-child(3){background:#603784}
+.trilhas70 span{font-size:.91rem;color:#ffefa7}
+.trilhas70 a:focus-visible,.trilhas70 a:hover{outline:3px solid #dc9315;outline-offset:2px}
+#escolinha-pratica{scroll-margin-top:90px}

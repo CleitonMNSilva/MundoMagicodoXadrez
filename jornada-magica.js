@@ -5,7 +5,7 @@
  const ids=['peao','rainha','rei','bispo','cavalo','torre'];
  const voices=['ElevenLabs_audio_elevenlabs-v4_Olá, pequeno ca_2026-12-03T05_22_23.mp3','voz-rainha.mp3.mp3','voz-rei.mp3.mp3','voz-bispo.mp3.mp3','voz-cavalo.mp3.mp3','voz-torre.mp3.mp3'];
  const realms=['Reino dos Peões','Floresta dos Cavalos','Vale dos Bispos','Fortaleza das Torres','Castelo da Rainha','Reino do Rei','Mundo dos Números','Reino dos Detetives','Vila Dourada','Império dos Campeões'];
- const topics=['Conheça as casas, as peças e como elas se movem.','Saltos e movimentos.','Capturas e diagonais.','Defesa e caminhos livres.','Estratégia.','Xeque e xeque-mate.','Matemática e matrizes.','Lógica e raciocínio.','Educação financeira.','Desafios avançados.'];
+ const topics=['Conheça as casas, as peças e como elas se movem.','Saltos e movimentos.','Capturas e diagonais.','Movimentos em linha reta.','Estratégia.','Passos seguros com o rei.','Matemática e matrizes.','Lógica e raciocínio.','Educação financeira.','Ataques duplos com o cavalo.'];
  const key='mmx-jornada-mapa-piloto-v1';
  const $=id=>document.getElementById(id);
  const empty=()=>({avatar:0,progress:[]});
@@ -45,7 +45,7 @@
  realms.forEach((name,i)=>{const o=el('option',name+' · '+(i*100+1)+'–'+format((i+1)*100));o.value=i;$('realm').append(o);});
  function renderMap(){
    const r=Number($('realm').value)||0;
-   $('realm-description').textContent=topics[r]+(r?' Conteúdo em preparo.':'');
+   $('realm-description').textContent=topics[r];
    $('map-xp').textContent=format(xp(data.progress))+' XP';
    $('continue').textContent=total()===stages.length?'Rever a última fase':total()?'Continuar na fase '+max():'Começar a fase 1';
    const nodes=[];
@@ -70,12 +70,12 @@
    const rows=data.progress.filter(r=>r.at>=start&&r.at<=+now);
    const cards=[];
    const distinctDays=new Set(rows.map(r=>new Date(r.at).toLocaleDateString('pt-BR'))).size;
-   const medal=rows.some(r=>r.id===24);
-   for(const [label,n] of [['Fases concluídas',rows.length],['XP conquistado',xp(rows)],['Estrelas',rows.reduce((a,b)=>a+b.stars,0)],['Dias com conquistas',distinctDays],['Medalhas',medal?1:0]]){
+   const milestones=rows.filter(r=>r.id===24||r.id%100===0),medal=milestones.length;
+   for(const [label,n] of [['Fases concluídas',rows.length],['XP conquistado',xp(rows)],['Estrelas',rows.reduce((a,b)=>a+b.stars,0)],['Dias com conquistas',distinctDays],['Medalhas',medal]]){
      const card=el('article');card.append(el('strong',format(n)),el('span',label));cards.push(card);
    }
    $('recap-cards').replaceChildren(...cards);
-   $('recap-message').textContent=medal?'🏅 Guardião do Primeiro Caminho: você concluiu as 24 fases de teste.':rows.length?'O Peão Valente diz: cada regra que você aprendeu abre um caminho novo.':'Nenhuma fase concluída neste período. Seu primeiro passo está no mapa.';
+   $('recap-message').textContent=medal?'🏅 Última medalha do período na fase '+milestones.at(-1).id+'!':rows.length?'O Peão Valente diz: cada regra que você aprendeu abre um caminho novo.':'Nenhuma fase concluída neste período. Seu primeiro passo está no mapa.';
    $('recap-message').classList.toggle('medal',medal);
  }
  function show(next,focus=true){
@@ -83,7 +83,7 @@
    for(const item of ['map','avatars','recap'])$('view-'+item).hidden=next!==item;
    if(next!=='avatars')$('voice').pause();
    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===next?'true':'false'));
-   if(next==='map')renderMap();if(next==='recap')recap();
+   if(next==='map'){$('realm').value=String(Math.floor((max()-1)/100));renderMap();}if(next==='recap')recap();
    if(focus)$(next==='game'?'game-title':next+'-title').focus();
  }
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
@@ -107,7 +107,7 @@
      if(marked&&!moved)b.classList.add('mark');
      if(moved===sq)b.classList.add('target');
      let desc=sq;
-     if(piece){const [side,p]=piece.split('-');const img=el('img');img.src='peca-'+piece+'.svg';img.alt='';b.append(img);desc+=', '+pnames[p]+' '+(side==='branca'?'das brancas':'das pretas');}
+     if(piece){const [side,p]=piece.split('-');const img=el('img');img.src='peca-'+piece+'.svg?v=10';img.alt='';b.append(img);desc+=', '+pnames[p]+' '+(side==='branca'?'das brancas':'das pretas');}
      if(marked&&!moved)desc+=', destino marcado';
      if(!moved&&active.from===sq)desc+=', peça que vai mover';
      b.setAttribute('aria-label',desc);b.append(el('small',sq));b.disabled=finished;b.addEventListener('click',()=>answer(sq));tiles.push(b);
@@ -135,7 +135,7 @@
    if(fresh){data.progress.push({id:active.id,stars:!hintUsed?3:attempts<=1?2:1,at:Date.now()});save();}
    finished=true;board(active.from?sq:null);
    if(!active.from)$('board').querySelector('[data-square="'+sq+'"]').classList.add('target');
-   $('game-status').textContent=(fresh?'Fase concluída! +50 XP.':'Você acertou no treino! O XP não foi contado de novo.')+(fresh&&active.id===24?' Medalha Guardião do Primeiro Caminho!':'');
+   $('game-status').textContent=(fresh?'Fase concluída! +50 XP.':'Você acertou no treino! O XP não foi contado de novo.')+(fresh&&active.id===24?' Medalha Guardião do Primeiro Caminho!':fresh&&active.id%100===0?' 🏅 Reino concluído!':'');
    $('hint-button').hidden=true;$('advance').hidden=false;$('advance').textContent=active.id===stages.length?'Ver conquistas':'Próxima fase';$('advance').focus();
  }
  $('advance').addEventListener('click',()=>active.id<stages.length?open(active.id+1):show('recap'));

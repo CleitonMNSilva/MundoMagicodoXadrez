@@ -10,7 +10,12 @@ const coords=Array.from({length:64},(_,i)=>cols[i%8]+(8-Math.floor(i/8)));
 let completed=0, lesson=0, mode='explain', demoStep=0, part=0, picked=false, timer=0, done=false;
 try{const v=JSON.parse(localStorage.getItem(key)||'0');if(Number.isInteger(v)&&v>=0&&v<=aulas.length)completed=v;}catch{warn('O progresso anterior não pôde ser lido.');}
 const curr=()=>aulas[lesson];
-const practice=()=>curr().path[part];
+const practice=()=>{
+ if(part>=0)return curr().path[part];
+ const [pos,from,to,,prom]=curr().demo;
+ return [pos,from,[to],'Repita o exemplo. Toque em '+from+' e depois em '+to+'.',prom];
+};
+const tip=()=>part<0?practice()[3]:curr().hint;
 const name=piece=>names[piece?.toUpperCase()]||'peça';
 function warn(text){$('warning').hidden=false;$('warning').textContent=text;}
 function save(){try{localStorage.setItem(key,JSON.stringify(completed));}catch{warn('Este navegador não conseguiu salvar. Você pode continuar nesta página.');}}
@@ -24,7 +29,7 @@ function showBoard(pos,{from,to,trail=[],interactive=false,focus,highlight=false
   const value=pos[sq], side=value&&value===value.toUpperCase()?'branca':'preta';
   let spoken=sq;
   if(value){
-   const img=document.createElement('img');img.src='peca-'+side+'-'+assets[value.toUpperCase()]+'.svg';img.alt='';
+   const img=document.createElement('img');img.src='peca-'+side+'-'+assets[value.toUpperCase()]+'.svg?v=10';img.alt='';
    spoken+=', '+name(value)+(value.toUpperCase()==='Q'||value.toUpperCase()==='R'?(side==='branca'?' branca':' preta'):(side==='branca'?' branco':' preto'));
    b.append(img);
   }
@@ -98,7 +103,7 @@ function instructor(title,t){$('step').textContent=title;$('text').textContent=t
 function primary(t,hide=false){$('primary').textContent=t;$('primary').hidden=hide;}
 function open(i,feedback='',focus=true){
  if(i<0||i>completed||i>=aulas.length)return;
- clearTimeout(timer);clearReward();lesson=i;part=0;picked=false;demoStep=0;mode='explain';done=false;
+ clearTimeout(timer);clearReward();lesson=i;part=-1;picked=false;demoStep=0;mode='explain';done=false;
  const a=curr();
  $('chapter').textContent=label[a.group]+' · Aula '+(i+1);
  $('title').textContent=a.title;$('intro').textContent=a.why;
@@ -116,20 +121,20 @@ function demonstrate(){
  let next=move(pos,from,to,prom);mode='demo';demoStep=1;
  instructor('2. Veja como se joga',a.guide);
  showBoard(next,{from,to,trail:paths.flat(),highlight:true});
- status(reply?'Observe a resposta das pretas.':'Agora faça a jogada em outra posição.');
- primary(reply?'Ver a resposta das pretas':'Minha vez');$('primary').focus();
+ status('Agora repita a mesma jogada.');
+ primary('Minha vez');$('primary').focus();
 }
 function reply(){
  const [pos,from,to,,prom,replyMove]=curr().demo;
  const next=move(move(pos,from,to,prom),...replyMove);
- demoStep=2;showBoard(next,{from:replyMove[0],to:replyMove[1],highlight:true});
+ mode='demo';demoStep=2;showBoard(next,{from:replyMove[0],to:replyMove[1],highlight:true});
  status('Agora é a sua vez de encontrar a jogada seguinte.');
  primary('Minha vez');$('primary').focus();
 }
 function tryNow(focus=true,feedback=''){
  mode='practice';picked=false;
  const [pos,from,,goal]=practice();
- instructor('3. Faça a jogada',goal||curr().goal);
+ instructor(part<0?'3. Repita comigo':'4. Resolva o desafio',goal||curr().goal);
  status(feedback||'Toque na peça branca e depois no destino.');
  showBoard(pos,{from,interactive:true,focus:focus?from:undefined});
  primary('Rever a demonstração');$('help').hidden=false;
@@ -144,9 +149,13 @@ function choose(sq){
  }
  if(sq===from){picked=false;status('Seleção desfeita. Toque na peça para começar.');showBoard(pos,{from,interactive:true,focus:from});return;}
  if(!allowed.includes(sq)){
-  status((pos[sq]&&pos[sq]===pos[sq].toUpperCase()?'Ali tem uma peça branca. ':'Essa não é a jogada pedida. ')+a.hint+' Tente outro destino.');return;
+  status((pos[sq]&&pos[sq]===pos[sq].toUpperCase()?'Ali tem uma peça branca. ':'Essa não é a jogada pedida. ') +tip()+' Tente outro destino.');return;
  }
  mode='moving';primary('',true);$('help').hidden=true;showBoard(move(pos,from,sq,prom),{from,to:sq,highlight:true});
+ if(part<0){
+  part=0;mode='repeated';status('Isso! Você repetiu a jogada. Agora vamos ao desafio.');
+  primary(a.demo[5]?'Ver a resposta das pretas':'Tentar sozinho');return;
+ }
  if(part+1<a.path.length){
   celebrate(false);status('Isso! Agora pratique a captura.');
   timer=setTimeout(()=>{part++;tryNow(true,'Avanço certo. Agora pratique a captura.');},950);
@@ -169,12 +178,13 @@ function finish(){
  status('Use a trilha de aulas abaixo para revisar.');primary('Rever a primeira aula');outline();$('title').focus();
 }
 $('primary').addEventListener('click',()=>{
- if(mode==='practice'){picked=false;$('help').hidden=true;demonstrate();}
+ if(mode==='practice'){part=-1;picked=false;$('help').hidden=true;demonstrate();}
  else if(mode==='explain')demonstrate();
- else if(mode==='demo'&&demoStep===1&&curr().demo[5])reply();
+ else if(mode==='repeated'&&curr().demo[5])reply();
+ else if(mode==='repeated')tryNow();
  else if(mode==='demo')tryNow();
  else if(mode==='finished')open(0);
 });
-$('help').addEventListener('click',()=>{if(mode==='practice')status(curr().hint);});
+$('help').addEventListener('click',()=>{if(mode==='practice')status(tip());});
 if(completed>=aulas.length)finish();else open(completed,'',false);
 })();

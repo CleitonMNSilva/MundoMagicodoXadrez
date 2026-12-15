@@ -167,6 +167,7 @@
   }
   function updateTotal(){
     $("escola-total").textContent=state.progress.filter(x=>x.done).length+" de "+lessons.length+" aulas concluídas";
+    $("base70").textContent=$("escola-total").textContent;
     $("escola-adult-total").textContent=$("escola-total").textContent;
     $("escola-medidor").value=state.progress.filter(x=>x.done).length;
   }
@@ -243,3 +244,15 @@
   }
   show();
 })();
+
+function atualizarTrilhas(){
+  const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
+  const aulas=read('mmx-escola-guiada-2026-12-v1');
+  const fases=read('mmx-jornada-mapa-piloto-v1')?.progress;
+  document.getElementById('extra70').textContent=(Number.isInteger(aulas)&&aulas>=0&&aulas<=15?aulas:0)+' de 15 aulas guiadas';
+  const total=Array.isArray(fases)?Math.min(1000,fases.length):0;
+  document.getElementById('mapa70').textContent=total+' de 1.000 fases · '+(total*50).toLocaleString('pt-BR')+' XP';
+}
+atualizarTrilhas();
+window.addEventListener('pageshow',atualizarTrilhas);
+window.addEventListener('storage',atualizarTrilhas);
