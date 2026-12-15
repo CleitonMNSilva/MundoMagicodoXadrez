@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v68';
+const CACHE_NAME = 'mundo-magico-xadrez-v69';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -8,20 +8,22 @@ const APP_FILES = [
   "./voz-bispo.mp3.mp3",
   "./voz-cavalo.mp3.mp3",
   "./voz-torre.mp3.mp3",
+  "./jornada-magica.html","./jornada-magica.css","./jornada-magica.js","./jornada-fases.js",
+  "./escolinha-guiada.html","./escolinha-guiada.css","./escolinha-guiada.js?v=3","./escolinha-aulas.js?v=3",
   "./",
   "./index.html",
   "./numeros.js?v=37",
   
   "./aventuras40.js?v=62",
   
-  "./style.css?v=67",
-  "./script.js?v=67",
+  "./style.css?v=69",
+  "./script.js?v=69",
   "./pwa.js?v=10",
   "./escolinha60.js?v=68",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",
-  "./peao61.js?v=67",
+  "./peao61.js?v=69",
   "./manifest.webmanifest?v=51",
   "./personagem-peao.webp",
   "./mascote-valente-192.svg",
@@ -85,6 +87,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
+    if(['jornada-magica.html','escolinha-guiada.html'].includes(url.pathname.split('/').pop())){
+      event.respondWith(fetch(request).catch(()=>caches.match(request,{ignoreSearch:true})));
+      return;
+    }
     if(!['', 'index.html'].includes(url.pathname.split('/').pop()))return;
     event.respondWith(fetch(request,{cache:'no-cache'}).then((response) => {
       if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)); }
