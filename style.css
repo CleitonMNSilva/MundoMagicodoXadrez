@@ -375,3 +375,8 @@ img{max-width:100%}
 #pb #tutor-listen{background:#176b42;color:white}
 #tutor-status:empty{display:none}
 #tutor-status{color:#763800}
+.hero .songs{background:#fff9e6;color:#163854;text-shadow:none;max-width:440px;margin:14px auto;border:2px solid #ffce56;border-radius:18px;box-shadow:0 4px 0 #17557766}
+.hero .songs summary{padding:12px;cursor:pointer;font-weight:800;font-size:18px}
+.hero .songs label,.hero .songs small{display:block;padding:6px 14px 12px}
+.hero .songs select,.hero .songs button{display:block;margin:0 auto 10px;min-height:46px;width:92%;font:inherit;border:1px solid #86aaae;border-radius:12px;padding:6px;background:white;color:#163854}
+.hero .songs button{background:#16663f;color:white;font-weight:bold;cursor:pointer}
