@@ -6,7 +6,7 @@
       name: "Como o peão anda",
       rule: "O peão branco anda para a frente, na mesma coluna, se a casa estiver livre. No primeiro movimento, pode andar duas casas se as duas estiverem livres.",
       demo: {from:"e2", dest:"e3", text:"O peão vai de e2 para e3: uma casa para a frente."},
-      guided: {from:"d2", text:"Toque no peão. Depois escolha uma das casas destacadas."},
+      guided: {from:"e2", dest:"e3", text:"Repita o exemplo: toque no peão em e2 e leve-o até e3."},
       solo: {from:"c4", text:"Este peão já saiu da posição inicial. Mova-o uma casa para a frente."},
       success: "Isso! O peão andou para a frente sem mudar de coluna."
     },
@@ -14,7 +14,7 @@
       name: "Como o peão captura",
       rule: "O peão captura uma peça adversária uma casa na diagonal para a frente. Ele não pode capturar reto nem uma peça do mesmo lado.",
       demo: {from:"e4", dest:"d5", black:["d5"], text:"O peão branco sai de e4 e captura o peão preto em d5, na diagonal."},
-      guided: {from:"c4", black:["c5","d5"], text:"Há dois peões pretos. Selecione o peão branco e capture apenas o que está na diagonal."},
+      guided: {from:"e4", dest:"d5", black:["d5"], text:"Repita o exemplo: toque no peão branco em e4 e capture o peão preto em d5."},
       solo: {from:"f4", black:["e5"], white:["g5"], text:"Capture o peão preto. Cuidado: o outro peão branco é seu companheiro!"},
       success: "Isso! O peão capturou na diagonal uma peça do outro lado."
     }
@@ -75,6 +75,7 @@
   }
   function allowed(){
     const from=index(scenario.from),file=from%8;
+    if(current().step===1&&scenario.dest)return [index(scenario.dest)];
     if(state.current===0){
       const good=[];
       if(from>=8&&!position[from-8]){good.push(from-8);if(Math.floor(from/8)===6&&!position[from-16])good.push(from-16);}
@@ -117,13 +118,14 @@
       return;
     }
     if(!selected){report("select-first");setText("Primeiro toque no peão branco que vai se mover.");return;}
-    if(!allowed().includes(i)){report(errorCode(i));setText(explainWrong(i));return;}
+    if(!allowed().includes(i)){if(step===1&&scenario.dest){setText("Neste treino, repita a jogada mostrada: "+scenario.from+" até "+scenario.dest+".");return;}report(errorCode(i));setText(explainWrong(i));return;}
     report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2)p.done=true;persist();
     setText(active().success+(step===2?" Você concluiu a aula!":""));
     aid.hidden=true;next.hidden=false;next.textContent=step===2?"Ver conclusão":"Tentar sozinho";
   }
   function show(focus=false){
     const p=current(),l=active();
+    ruleButton.hidden=state.current!==0;
     played=false;selected=false;hint=false;lock=false;
     scenario=l[names[p.step]]??null;
     $("escola-aula").textContent=l.name;stage.textContent=labels[p.step];
