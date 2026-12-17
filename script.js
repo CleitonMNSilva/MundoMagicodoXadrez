@@ -221,30 +221,15 @@ lessons.push(["matrizes",/\b(matriz|matrizes|matematica)\b/,"Uma matriz organiza
 const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false,voiceRun=0;
 const greeting="Oi! Sou o Peão Valente. O que você quer descobrir? Escreva uma pergunta ou escolha uma aqui embaixo.";
-const listen=$("tutor-listen"),mute=$("tutor-mute"),notice=$("tutor-status");
-let utterance=null,lastReply="",automatic=true,watchdog,clip=null;
-const pawnRecording=new Audio("peao-regra-piloto.mp3");
-pawnRecording.preload="none";
-function readAnswer(text,manual=false,fallback=false){
+const listen=$("tutor-listen"),notice=$("tutor-status");
+let utterance=null,lastReply="",watchdog;
+function readAnswer(text,manual=false){
   lastReply=text;
   stop();
-  if(!manual&&!automatic)return;
-  if(!fallback&&text.startsWith("Anda uma casa para a frente se ela estiver livre. No primeiro movimento")){
-    document.dispatchEvent(new Event("mmx-stop-character"));
-    const run=voiceRun;
-    clip=pawnRecording;
-    restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;
-    if(restoreMusic)backgroundMusic.pause();
-    listen.textContent="⏹ Parar";
-    box.classList.add("speaking");
-    clip.onended=()=>{if(run===voiceRun)stop()};
-    clip.onerror=()=>{if(run===voiceRun)readAnswer(text,true,true)};
-    watchdog=setTimeout(clip.onerror,30000);
-    clip.play().catch(clip.onerror);
-    return;
-  }
+  listen.hidden=false;
+  if(!manual)return;
   const engine=window.speechSynthesis;
-  const unavailable=()=>{stop();notice.textContent="Não consegui falar. Confira o volume e a voz em português do aparelho. Toque em Ouvir para tentar de novo."};
+  const unavailable=()=>{stop();notice.textContent="Não consegui falar. Confira o volume e a voz em português do aparelho. Toque em Ler para tentar de novo."};
   if(!engine||!window.SpeechSynthesisUtterance){unavailable();return}
   try{
     document.dispatchEvent(new Event("mmx-stop-character"));
@@ -268,24 +253,18 @@ function readAnswer(text,manual=false,fallback=false){
     engine.speak(u);
   }catch{unavailable()}
 }
-listen.onclick=()=>utterance||clip?stop():readAnswer(lastReply||greeting,true);
-mute.onclick=()=>{
-  automatic=!automatic;
-  mute.setAttribute("aria-pressed",String(automatic));
-  mute.textContent=automatic?"🔊 Voz ligada":"🔇 Voz desligada";
-  if(!automatic)stop();else if(lastReply)readAnswer(lastReply);
-};
+listen.onclick=()=>utterance?stop():readAnswer(lastReply||greeting,true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 function stop(){
   voiceRun++;
   clearTimeout(watchdog);
-  if(clip){clip.pause();clip.currentTime=0;clip=null}
+
   if(utterance){utterance=null;window.speechSynthesis.cancel()}
-  listen.textContent="▶ Ouvir";
+  listen.textContent="▶ Ler com a voz do aparelho";
   notice.textContent="";
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
   box.classList.remove("speaking");
-  $("tutor-apresentacao").textContent="🔊 Ouvir apresentação";
+  $("tutor-apresentacao").textContent="🔊 Voz do Peão · apresentação";
   if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}
 }
 function playIntro(){
@@ -296,7 +275,7 @@ function playIntro(){
   $("tutor-apresentacao").textContent="⏹ Parar apresentação";
   recordedVoice.currentTime=0;recordedVoice.play().catch(()=>{if(run===voiceRun)stop();});
 }
-if(recordedVoice){recordedVoice.addEventListener("ended",()=>{if(!utterance&&!clip)stop()});recordedVoice.addEventListener("error",()=>{if(!utterance&&!clip)stop()});}
+if(recordedVoice){recordedVoice.addEventListener("ended",()=>{if(!utterance)stop()});recordedVoice.addEventListener("error",()=>{if(!utterance)stop()});}
 document.addEventListener("mmx-stop-tutor",stop);
 document.addEventListener("mmx-peao-intro",playIntro);
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d;}

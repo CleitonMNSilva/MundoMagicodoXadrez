@@ -77,7 +77,7 @@
     claimedMusicButton=false;
     const resume=resumeMusic;resumeMusic=false;
     if(resume&&music)music.play().catch(()=>{});
-    ruleButton.textContent="🔊 Ouvir a regra";
+    ruleButton.textContent="🔊 Narração da aula";
     ruleStatus.textContent=failed?"O áudio não abriu. A regra continua escrita acima.":"";
   }
   function playRule(){

@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
-const tracks=require('./trilhas.js').tunes;
+
 const check=(name,seconds,audio)=>{
  const src=name+'.mp4';
  const details=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',src]));
@@ -10,9 +10,9 @@ const check=(name,seconds,audio)=>{
  if(audio){assert.equal(a.codec_name,'aac');assert(Math.abs(Number(a.duration)-seconds)<.12)}
  execFileSync('ffmpeg',['-v','error','-xerror','-i',src,'-f','null','-']);
 };
-check('boas-vindas',20.6,true);check('viagem-xadrez',25,false);
+check('viagem-xadrez',25,false);
 for(let i=1;i<=15;i++)check('aula-'+i,7.8,false);
-['peao','rainha','rei','bispo','cavalo','torre'].forEach((name,i)=>{
- const t=tracks[i];check('clipe-'+name,t[5].replaceAll(' ','').length*30/t[2],true)
-});
-console.log('23 vídeos decodificados, duração e canais de áudio conferidos');
+for(const file of ['index.html','sw.js','cinema.js']){
+ assert.doesNotMatch(fs.readFileSync(file,'utf8'),/resgate[.]mp4|abrir-serie|boas-vindas|quarto[.](mp3|js)|trilhas[.]js|clipe-|#livros|cinema-song|O Quarto Bagunçado/)
+}
+console.log('15 vídeos das aulas e história do xadrez conferidos. Sem chamadas aos pilotos.')

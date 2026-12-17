@@ -375,11 +375,6 @@ img{max-width:100%}
 #pb #tutor-listen{background:#176b42;color:white}
 #tutor-status:empty{display:none}
 #tutor-status{color:#763800}
-.hero .songs{background:#fff9e6;color:#163854;text-shadow:none;max-width:440px;margin:14px auto;border:2px solid #ffce56;border-radius:18px;box-shadow:0 4px 0 #17557766}
-.hero .songs summary{padding:12px;cursor:pointer;font-weight:800;font-size:18px}
-.hero .songs label,.hero .songs small{display:block;padding:6px 14px 12px}
-.hero .songs select,.hero .songs button{display:block;margin:0 auto 10px;min-height:46px;width:92%;font:inherit;border:1px solid #86aaae;border-radius:12px;padding:6px;background:white;color:#163854}
-.hero .songs button{background:#16663f;color:white;font-weight:bold;cursor:pointer}
 #cinema{padding:12px;width:min(94vw,490px);max-height:95dvh;box-sizing:border-box;border:2px solid #ffd567;border-radius:22px;color:#fff7dc;background:#112747;text-align:center;overflow:auto}
 #cinema::backdrop{background:#091b32d9}
 #cinema>div{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px}
@@ -396,30 +391,6 @@ img{max-width:100%}
  @keyframes conversa-reino{to{transform:translateY(-4px) rotate(6deg);filter:drop-shadow(0 0 4px #ffca48)}}
 }
 @media(max-height:520px){#cinema-video{height:44dvh}.victory-panel .celebrant{display:none}}
-#abrir-serie{display:block;width:min(100%,444px);margin:18px auto;padding:14px 12px;border-radius:22px;border:2px solid #ffe091;box-shadow:0 5px 0 #122346;background:linear-gradient(135deg,#273167,#563296);color:white;font:800 20px/1.25 system-ui;cursor:pointer}
-#abrir-serie span,#abrir-serie small{display:block;color:#ffe79b;font-size:13px;letter-spacing:.5px;padding:5px 0}
-#serie{box-sizing:border-box;width:min(96vw,820px);max-height:96dvh;overflow:auto;background:#102544;color:white;border:1px solid #ffda88;border-radius:20px;padding:8px}
-#serie::backdrop{background:#071426ed}
-#serie>div{display:flex;align-items:center;justify-content:space-between;padding:0 5px 5px}
-#serie strong{font-size:16px;line-height:1.25}
-#sair-serie{border-radius:50%;background:#294764;color:#fff;min-width:44px;height:44px;border:none;font-size:20px}
-#palco{width:100%;height:auto;max-height:calc(96dvh - 155px);object-fit:contain;display:block;border-radius:12px}
-#voz-serie{width:100%;display:block}
-#serie-status{display:block;text-align:center;color:#ffedb5;font-size:13px;padding:5px}
-#livros{max-width:780px;margin:auto;padding:22px 14px 120px;text-align:center}
-#livros details{margin:14px auto;background:#fffefa;border:1px solid #afccc0;box-shadow:0 4px 0 #c5e3d6;border-radius:18px;text-align:left;overflow:hidden;color:#193555}
-#livros summary{cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px;font-weight:800;font-size:19px;line-height:1.25}
-#livros summary:after{content:'+';margin-left:auto;font-size:26px}
-#livros details[open] summary:after{content:'−'}
-#livros summary img{width:54px;height:70px;object-fit:contain}
-#livros small{display:block;color:#166448;font-size:14px;margin-bottom:4px}
-#livros article{padding:0 18px 18px}
-#livros article p,#livros blockquote,#livros aside{color:#193555;font-size:19px;line-height:1.5;text-align:left;margin:12px 0}
-#livros b{color:#146246}
-#livros blockquote,#livros aside{background:#e0f7ef;padding:14px;border-radius:14px}
-#livros aside{background:#fff0be;font-weight:bold}
-#resgate{display:block;width:min(100%,444px);margin:16px auto;padding:14px;border-radius:22px;border:2px solid #ffe091;box-shadow:0 5px 0 #122346;background:linear-gradient(135deg,#322970,#703799);color:white;font:800 20px/1.25 system-ui;cursor:pointer}
-#resgate span,#resgate small{display:block;color:#ffe79b;font-size:14px;padding:5px 0}
-#abrir-serie{padding:6px;margin:12px auto;font-size:14px}
-#abrir-serie span{display:inline}
-#cinema:has(video[src="resgate.mp4"]) video{height:min(66dvh,690px)}
+
+#pb #tutor-listen{grid-column:1/-1;background:#edf4fd;color:#183556;border-color:#86a6bf}
+#pb #tutor-listen[hidden]{display:none}
