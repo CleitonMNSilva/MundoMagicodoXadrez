@@ -28,6 +28,7 @@
  action.onclick=()=>{const fn=go;close();fn?.()};
  window.addEventListener('hashchange',close);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&modal.open)film.pause()});
+ $('resgate').onclick=()=>show('resgate','O Quarto Bagunçado do Peãozinho','E o seu brinquedo? Onde ele mora?','Ler as histórias',()=>location.hash='livros');
  $('cinema-open').onclick=()=>show('boas-vindas','Bem-vindo ao reino!','O Peão Valente apresenta o mundo do xadrez.','Quero aprender',()=>location.hash='escola');
  $('cinema-story').onclick=()=>show('viagem-xadrez','Uma viagem no tempo','Da Índia até o seu tabuleiro. História em cinco cenas com texto.','Ler a história',()=>$('historia').scrollIntoView());
  const names=['peao','rainha','rei','bispo','cavalo','torre'];

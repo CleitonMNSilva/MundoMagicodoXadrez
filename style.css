@@ -406,3 +406,20 @@ img{max-width:100%}
 #palco{width:100%;height:auto;max-height:calc(96dvh - 155px);object-fit:contain;display:block;border-radius:12px}
 #voz-serie{width:100%;display:block}
 #serie-status{display:block;text-align:center;color:#ffedb5;font-size:13px;padding:5px}
+#livros{max-width:780px;margin:auto;padding:22px 14px 120px;text-align:center}
+#livros details{margin:14px auto;background:#fffefa;border:1px solid #afccc0;box-shadow:0 4px 0 #c5e3d6;border-radius:18px;text-align:left;overflow:hidden;color:#193555}
+#livros summary{cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px;font-weight:800;font-size:19px;line-height:1.25}
+#livros summary:after{content:'+';margin-left:auto;font-size:26px}
+#livros details[open] summary:after{content:'−'}
+#livros summary img{width:54px;height:70px;object-fit:contain}
+#livros small{display:block;color:#166448;font-size:14px;margin-bottom:4px}
+#livros article{padding:0 18px 18px}
+#livros article p,#livros blockquote,#livros aside{color:#193555;font-size:19px;line-height:1.5;text-align:left;margin:12px 0}
+#livros b{color:#146246}
+#livros blockquote,#livros aside{background:#e0f7ef;padding:14px;border-radius:14px}
+#livros aside{background:#fff0be;font-weight:bold}
+#resgate{display:block;width:min(100%,444px);margin:16px auto;padding:14px;border-radius:22px;border:2px solid #ffe091;box-shadow:0 5px 0 #122346;background:linear-gradient(135deg,#322970,#703799);color:white;font:800 20px/1.25 system-ui;cursor:pointer}
+#resgate span,#resgate small{display:block;color:#ffe79b;font-size:14px;padding:5px 0}
+#abrir-serie{padding:6px;margin:12px auto;font-size:14px}
+#abrir-serie span{display:inline}
+#cinema:has(video[src="resgate.mp4"]) video{height:min(66dvh,690px)}
