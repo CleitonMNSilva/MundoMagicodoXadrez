@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="mmx-version" content="78">
+<meta name="mmx-version" content="79">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file: blob:; connect-src 'self'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" sizes="any" href="mascote-valente-192.svg">
 
@@ -18,6 +18,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Mundo Mágico do Xadrez</title>
 <link rel="stylesheet" href="style.css?v=78">
+<link rel="stylesheet" href="reino-logica.css?v=1">
 <meta property="og:title" content="Mundo Mágico do Xadrez"><meta property="og:description" content="Aprenda xadrez com o Peão Valente!"><meta property="og:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp"><meta property="og:url" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp">
 <style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style><style>nav .route-music{font-size:14px;padding:5px 12px;box-shadow:none;background:#234e35;border:1px solid #ffffff80}nav .route-music:disabled{opacity:.6;cursor:default}</style></head>
 <body>
@@ -154,7 +155,88 @@
 </section>
 <section id="aventura"><h2>🗺️ Aventura das seis peças</h2><p class="sub">Toque na casa correta para cumprir cada missão.</p><div class="card"><div class="lesson-guide"><img id="mission-guide" data-c="cavalo" alt="Guia da missão"><div><h3>Trilha das Medalhas</h3><p>Encontre a casa certa para ganhar uma medalha!</p></div></div><div id="missoes" class="tabs"></div><h3 id="missao-titulo"></h3><p id="missao-texto"></p><div id="treino-board" class="bd" aria-label="Tabuleiro de exercícios"></div><p id="treino-retorno" aria-live="polite"></p><button class="btn s" id="treino-dica">💡 Dica</button><button class="btn s" id="diario">📅 Desafio diário</button></div><div class="card"><h3>🏅 Minhas medalhas</h3><div id="medalhas" aria-live="polite"></div></div></section>
 
-<section id="matrix-lab"><h2>🗺️ Aventuras das Matrizes</h2><p class="sub">Explore linhas e colunas em quatro mundos!</p><div id="matrix-world" class="world"></div></section><section id="logica"><h2>🧩 Reino da Lógica</h2><p class="sub">Programe, investigue e descubra!</p><div id="logic-world" class="world"></div></section><section id="financas"><h2>🏘️ Vila Financeira do Reino</h2><p class="sub">Aprenda a gastar, guardar e ajudar. Apenas dinheiro fictício.</p><div id="finance-world" class="world"></div></section>
+<section id="matrix-lab"><h2>🗺️ Aventuras das Matrizes</h2><p class="sub">Explore linhas e colunas em quatro mundos!</p><div id="matrix-world" class="world"></div></section><section id="logica" class="rc-route" aria-labelledby="rc-page">
+  <h2 id="rc-page" class="rc-vh">Reino da Lógica</h2>
+  <article id="rc-case" class="rc-case" aria-labelledby="rc-title">
+    <header class="rc-head"><p>REINO DA LÓGICA</p><p><span>CASO 01</span> AGÊNCIA DOS DETETIVES DO CÓDIGO</p>
+      <h3 id="rc-title">A Torre que<br>abriu sozinha</h3></header>
+    <div class="rc-scene" id="rc-scene" data-door="closed">
+      <svg viewBox="0 0 440 182" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="rc-sky" x2="0" y2="1"><stop stop-color="#364770"/><stop offset="1" stop-color="#202d4e"/></linearGradient>
+        <clipPath id="rc-arch"><path d="M190 166v-41a30 30 0 0 1 60 0v41Z"/></clipPath></defs>
+        <path fill="url(#rc-sky)" d="M0 0h440v182H0z"/>
+        <circle cx="352" cy="48" r="31" fill="#f7d799"/><circle cx="345" cy="40" r="4" fill="#ebbf8a"/><circle cx="367" cy="56" r="3" fill="#ebbf8a"/>
+        <path fill="none" stroke="#efd293" stroke-width="2" stroke-linecap="round" d="M94 24v10m-5-5h10m41 44v8m-4-4h8m132-60v9m-4.5-4.5h9m125 88v8m-4-4h8"/>
+        <path fill="#2a3a5d" d="M0 139l61-54 53 52 55-36 62 41 60-36 59 21 56-43 34 45v53H0z"/>
+        <path fill="#233453" d="M0 151l53-17 66 15 40-25 72 28 102-12 77-25 30 29v38H0z"/>
+        <path fill="#627c9f" d="M172 56h96v110h-96z"/><path fill="#4a6389" d="M249 56h19v110h-19z"/>
+        <path fill="#8a9fb8" d="M162 40h18v11h11V40h18v11h12V40h18v11h12V40h18v11h9v13H162z"/>
+        <path stroke="#93a9c2" stroke-width="2" opacity=".65" d="M177 86h17m51 0h19m-82 62h12m56 0h14M177 104h20"/>
+        <rect x="211" y="72" width="18" height="19" rx="8" fill="#ffc677"/>
+        <path d="M186 166v-41a34 34 0 0 1 68 0v41Z" fill="#355172"/>
+        <path d="M190 166v-41a30 30 0 0 1 60 0v41Z" fill="#f7c36c"/>
+        <g clip-path="url(#rc-arch)" fill="#7e5148" stroke="#b17c5a" stroke-width="2">
+          <g class="rc-door-left"><path d="M188 93h32v74h-32z"/><path fill="none" d="M199 94v73m10-73v73"/></g>
+          <g class="rc-door-right"><path d="M220 93h32v74h-32z"/><path fill="none" d="M231 94v73m10-73v73"/><circle cx="228" cy="138" r="2" fill="#ffd389" stroke="none"/></g>
+        </g>
+        <path d="M268 103h33v12" fill="none" stroke="#a3adbf" stroke-width="3"/>
+        <g class="rc-bell" fill="#ffd389"><path d="M287 135l4-13a10 10 0 0 1 20 0l4 13Z"/><circle cx="301" cy="136" r="4"/></g>
+        <path fill="#1c303f" d="M0 166h440v16H0z"/>
+      </svg>
+      <p id="rc-caption"><strong>O cavalo de cristal sumiu.</strong><span>Descubra por que a porta abriu.</span></p>
+    </div>
+    <div class="rc-peao"><img src="personagem-peao.webp" alt="" width="48" height="48"><div><strong>PEÃO VALENTE</strong><p id="rc-peao">O robô seguiu as ordens. Será que a ordem estava errada?</p></div></div>
+    <div id="rc-investigate">
+      <div class="rc-sectiontitle"><h4>Diário de pistas</h4><span id="rc-progress">0 de 3 abertas</span></div>
+      <p>Toque nas três pistas para reconstituir a noite.</p>
+      <div id="rc-clues" class="rc-clues">
+        <button type="button" data-clue="wind" aria-pressed="false">🔔 O vento</button>
+        <button type="button" data-clue="knight" aria-pressed="false">🐴 Cavalinho</button>
+        <button type="button" data-clue="rook" aria-pressed="false">♜ A Torre</button>
+      </div>
+      <p class="rc-evidence" id="rc-evidence" aria-live="polite"></p>
+      <button class="rc-primary" type="button" id="rc-open-lesson" hidden>Aprender a regra</button>
+    </div>
+    <div id="rc-lesson" hidden>
+      <h4 tabindex="-1" id="rc-lesson-title">A lanterna de treino</h4>
+      <p>A lanterna do Peão só acende se tiver <strong>pilha e botão apertado</strong>.</p>
+      <div class="rc-demo"><span id="rc-lantern" aria-hidden="true">💡</span><p id="rc-example" aria-live="polite">Veja o que acontece com uma pilha só.</p></div>
+      <button type="button" id="rc-demo-next" class="rc-primary">Ver o exemplo</button>
+      <div id="rc-repeat" hidden>
+        <p><strong>Sua vez:</strong> monte a mesma regra: pilha <strong>___</strong> botão apertado.</p>
+        <div class="rc-options" id="rc-repeat-options"><button type="button" data-practice="or" aria-pressed="false">OU</button><button type="button" data-practice="and" aria-pressed="false">E</button></div>
+        <button type="button" id="rc-check-practice" class="rc-primary">Testar a lanterna</button>
+        <p class="rc-status" id="rc-lesson-feedback" role="status"></p>
+        <button type="button" id="rc-open-code" class="rc-primary" hidden>Voltar ao mistério</button>
+      </div>
+    </div>
+    <div id="rc-program" hidden>
+      <div class="rc-sectiontitle"><h4 id="rc-program-title" tabindex="-1">Programe o robô</h4><div class="rc-options rc-modes"><button type="button" id="rc-blocks-mode" aria-pressed="true">Blocos</button><button type="button" id="rc-python-mode" aria-pressed="false">Python</button></div></div>
+      <p>A porta só pode abrir se a visita tiver o selo <strong>e</strong> tocar o sino. Conserte a regra do robô.</p>
+      <div class="rc-code">
+        <div id="rc-blocks"><p>SE tem selo <strong id="rc-current-block">OU</strong> o sino tocou</p><p>Abra a porta. Senão, mantenha fechada.</p><div class="rc-options" id="rc-op-buttons"><button type="button" data-op="or" aria-pressed="true">OU</button><button type="button" data-op="and" aria-pressed="false">E</button></div></div>
+        <div id="rc-python" hidden>
+          <label for="rc-operator">Edite só a palavra destacada: <strong>and</strong> (e) ou <strong>or</strong> (ou).</label>
+          <pre class="rc-python-code"><code>if tem_selo <input id="rc-operator" value="or" maxlength="8" spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="Operador Python"> sino_tocou:
+    abrir_porta()
+else:
+    manter_fechada()</code></pre>
+        </div>
+      </div>
+      <button type="button" id="rc-test" class="rc-primary">▶ Testar as 4 situações</button>
+      <p id="rc-feedback" class="rc-status" role="status"></p>
+      <ol id="rc-results" class="rc-results" aria-label="Resultados dos quatro testes"></ol>
+      <div id="rc-solved" class="rc-solved" hidden>
+        <h4 tabindex="-1" id="rc-solved-title">Caso resolvido!</h4>
+        <p>Ninguém roubou o cavalo de cristal. O robô o encontrou no chão e o guardou no cofre. Seu programa provou quando a porta devia abrir.</p>
+        <button type="button" data-finish-scene="1">Ver a torre aberta</button>
+      </div>
+      <button type="button" id="rc-hint" class="rc-secondary">Pista do Peão</button>
+    </div>
+  </article>
+  <details class="rc-training"><summary>Outros desafios do Reino da Lógica</summary><div id="logic-world" class="world"></div></details>
+</section>
+<section id="financas"><h2>🏘️ Vila Financeira do Reino</h2><p class="sub">Aprenda a gastar, guardar e ajudar. Apenas dinheiro fictício.</p><div id="finance-world" class="world"></div></section>
 
 
 
@@ -231,7 +313,7 @@
 
 
 
-<section id="direitos"><h2>🛡️ Informações para responsáveis</h2><div class="card"><h3>Sobre o projeto</h3><p>Mundo Mágico do Xadrez é um projeto educacional em desenvolvimento, criado para estimular a aprendizagem por meio do xadrez, da matemática e da lógica.</p><h3>Privacidade e acompanhamento</h3><p>As atividades não exigem cadastro. O progresso fica no navegador. O Peão Valente utiliza respostas educativas locais, sem conexão com IA externa. A hospedagem pode processar dados técnicos. Não informe dados pessoais e acompanhe as crianças durante as atividades.</p><h3>Direitos autorais</h3><p>Versão 78 · © 2026 Cleiton M N Silva. Direitos reservados sobre os conteúdos originais de sua titularidade, respeitadas as licenças de terceiros e as permissões legais.</p></div></section><footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento atual assistido por ChatGPT (OpenAI) · Feito com carinho para pequenos campeões · Versão 78 · © 2026 · <a href="#direitos" style="color:white">Informações para responsáveis</a></footer>
+<section id="direitos"><h2>🛡️ Informações para responsáveis</h2><div class="card"><h3>Sobre o projeto</h3><p>Mundo Mágico do Xadrez é um projeto educacional em desenvolvimento, criado para estimular a aprendizagem por meio do xadrez, da matemática e da lógica.</p><h3>Privacidade e acompanhamento</h3><p>As atividades não exigem cadastro. O progresso fica no navegador. O Peão Valente utiliza respostas educativas locais, sem conexão com IA externa. A hospedagem pode processar dados técnicos. Não informe dados pessoais e acompanhe as crianças durante as atividades.</p><h3>Direitos autorais</h3><p>Versão 79 · © 2026 Cleiton M N Silva. Direitos reservados sobre os conteúdos originais de sua titularidade, respeitadas as licenças de terceiros e as permissões legais.</p></div></section><footer>♟ Mundo Mágico do Xadrez · Projeto idealizado e dirigido por Cleiton M N Silva · Desenvolvimento atual assistido por ChatGPT (OpenAI) · Feito com carinho para pequenos campeões · Versão 79 · © 2026 · <a href="#direitos" style="color:white">Informações para responsáveis</a></footer>
 
 <button aria-expanded="false" aria-controls="pb" id="pf" aria-label="Perguntar ao Peão Valente"><img data-c="peao" alt="">Pergunte!</button>
 <div id="pb" hidden role="dialog" aria-label="Peão Valente, seu tutor educativo"><div class="tutor-head"><img data-c="peao" alt=""><div><strong>Peão Valente</strong><small id="tutor-context">Guia do jogo</small></div><button id="tutor-close" type="button" aria-label="Fechar conversa">✕</button></div><audio id="audio-peao" preload="none" src="ElevenLabs_audio_elevenlabs-v4_Ol%C3%A1%2C%20pequeno%20ca_2026-12-03T05_22_23.mp3"></audio>
@@ -250,6 +332,7 @@
 <p id="cinema-note" role="status"></p><button class="btn" id="cinema-action"></button></dialog>
 <script src="cinema.js?v=78"></script><script src="pwa.js?v=72"></script>
 <script src="aventuras40.js?v=71" defer></script>
+<script src="reino-logica.js?v=1" defer></script>
 
 </body>
 </html>
