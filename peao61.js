@@ -47,11 +47,6 @@
   };
   const finance=()=>{
     const n=mode("#finance-world nav button");
-    if(n===0||n===4){
-      const cue=read("#logic-world .robot-game output");
-      const start=n===0?"Toque em uma seta. O robô anda na hora.":"Escolha as setas e toque em Executar para ver o robô andar.";
-      return pair("logica:"+n+":"+cue,"Lógica",start+" "+cue,[cue||start,"Use Voltar 1 para desfazer o último passo. A lâmpada mostra um caminho."]);
-    }
     const directions=["Decida para que serve cada pote: gastar agora, guardar para depois ou ajudar alguém. Distribua uma moeda de cada vez.","Comece pelo que a missão pediu. Confira a quantidade de cada item e some os preços antes de pagar.","Depois de cada troca, veja quantas moedas entraram e quantas saíram. Compare com o que você tinha antes.","Escolha um objetivo e veja o que já está guardado. Pense no quanto falta, sem confundir saldo com o tempo de espera."];
     const extra=["Quando colocar uma moeda num pote, confira que ela saiu da carteira.","Tire produtos a mais e confira se o dinheiro cobre o total. Só depois use o botão de pagar.","Se a compra usa mais dinheiro do que você tem, diminua a quantidade ou espere.","Veja a diferença entre o dinheiro guardado e o valor do seu objetivo."];
     return pair("financas:"+n,"Finanças","Aqui usamos dinheiro de brincadeira para praticar escolhas. Confira o objetivo e o valor que você tem.",[directions[n]||"Olhe o valor disponível antes de escolher.",extra[n]||"Faça uma escolha e confira o que mudou."]);

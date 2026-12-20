@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const reward=(msg)=>{if(typeof celebrateVictory==='function')celebrateVictory(msg,'star')},enc=()=>typeof mmxIncentivo==='function'?mmxIncentivo():'Tente novamente!';
+const reward=(msg)=>{window.mmxExperience?.cue("correct");if(typeof celebrateVictory==='function')celebrateVictory(msg,'star')},enc=()=>typeof mmxIncentivo==='function'?mmxIncentivo():'Tente novamente!';
 function world(id,names,draw){const root=document.getElementById(id),key='mmx40-'+id;let state=load(key,{mode:0,steps:{}});if(!names[state.mode])state.mode=0;const persist=()=>save(key,state);function render(){root.innerHTML='<nav aria-label="Escolha sua aventura"></nav><div class="scene"></div>';const nav=root.firstChild,scene=root.lastChild;names.forEach((name,i)=>{const b=button(nav,name,()=>{state.mode=i;persist();render()});b.setAttribute('aria-pressed',String(i===state.mode))});draw(scene,state,persist,render)}render()}
 function button(root,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;root.append(b);return b}
 function say(root,text){root.querySelector('output').textContent=text}

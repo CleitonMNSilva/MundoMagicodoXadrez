@@ -136,3 +136,16 @@ assert.doesNotMatch(said.at(-1).text,/Ana/)
 ids["tutor-close"].click()
 assert.equal(ids.pb.hidden,true)
 console.log("Leitura opcional, parada e privacidade ok")
+// Professor contextual: perguntas abertas e jogadas conferidas no tabuleiro real.
+location.hash='#jogar';
+ids.dois.click();
+assert.match(perguntar("Posso mover o peão de e2 para e4?"),/permitido/);
+assert.match(perguntar("Posso mover a torre de a1 para a3?"),/não pode/);
+assert.match(perguntar("Quem tem a vez?"),/brancas/);
+assert.match(perguntar("Qual é a melhor jogada?"),/Uma boa opção/);
+doMove("e2e4");doMove("d7d5");
+assert.match(perguntar("Quais peças posso capturar?"),/d5/);
+assert.match(perguntar("Minha última jogada"),/d7.*d5/);
+assert.match(perguntar("A jogada de e4 para d5 é boa?"),/captura/);
+assert.match(perguntar("Quais peças estão ameaçadas?"),/e4/);
+console.log("Professor contextual: 8 perguntas da posição real aprovadas");

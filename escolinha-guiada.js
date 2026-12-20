@@ -46,7 +46,7 @@ $('board').addEventListener('keydown',e=>{
  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];if(!delta||mode!=='practice')return;
  const i=coords.indexOf(e.target.dataset.square),j=i+delta;
  if(i<0||j<0||j>63||(Math.abs(delta)===1&&Math.floor(i/8)!==Math.floor(j/8)))return;
- e.preventDefault();e.target.tabIndex=-1;const dest=$('board').children[j];dest.tabIndex=0;dest.focus();
+ e.preventDefault();e.target.tabIndex=-1;const dest=$('board').children[j];dest.tabIndex=0;dest.focus({preventScroll:true});
 });
 let celebrationTimer=0, soundContext;
 function clearReward(){clearTimeout(celebrationTimer);$('reward').hidden=true;$('reward').replaceChildren();}
@@ -114,7 +114,7 @@ function open(i,feedback='',focus=true){
  $('source').hidden=!a.source;$('source').replaceChildren();
  if(a.source){const l=document.createElement('a');l.textContent='Registro: '+a.source[0];l.href=a.source[1];l.target='_blank';l.rel='noopener';$('source').append(l);}
  status(feedback);primary('Ver a jogada');outline();
- if(focus)$('title').focus();
+ if(focus){$('title').focus({preventScroll:true});window.mmxExperience?.reveal($('title'));}
 }
 function demonstrate(){
  const a=curr(),[pos,from,to,paths,prom,reply]=a.demo;
@@ -122,14 +122,14 @@ function demonstrate(){
  instructor('2. Veja como se joga',a.guide);
  showBoard(next,{from,to,trail:paths.flat(),highlight:true});
  status('Agora repita a mesma jogada.');
- primary('Minha vez');$('primary').focus();
+ primary('Minha vez');$('primary').focus({preventScroll:true});
 }
 function reply(){
  const [pos,from,to,,prom,replyMove]=curr().demo;
  const next=move(move(pos,from,to,prom),...replyMove);
  mode='demo';demoStep=2;showBoard(next,{from:replyMove[0],to:replyMove[1],highlight:true});
  status('Agora é a sua vez de encontrar a jogada seguinte.');
- primary('Minha vez');$('primary').focus();
+ primary('Minha vez');$('primary').focus({preventScroll:true});
 }
 function tryNow(focus=true,feedback=''){
  mode='practice';picked=false;
@@ -175,7 +175,7 @@ function finish(){
  $('intro').textContent='Você aprendeu a mover as peças, abriu partidas, estudou dois jogos clássicos, saiu de um xeque e deu xeque-mate.';
  instructor('Leve isso para a sua partida','Antes de tocar numa peça, procure uma ameaça, escolha duas jogadas possíveis e compare.');
  $('board').hidden=true;$('voice').hidden=true;$('help').hidden=true;$('source').hidden=true;
- status('Use a trilha de aulas abaixo para revisar.');primary('Rever a primeira aula');outline();$('title').focus();
+ status('Use a trilha de aulas abaixo para revisar.');primary('Rever a primeira aula');outline();$('title').focus({preventScroll:true});window.mmxExperience?.reveal($('title'));
 }
 $('primary').addEventListener('click',()=>{
  if(mode==='practice'){part=-1;picked=false;$('help').hidden=true;demonstrate();}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v80';
+const CACHE_NAME = 'mundo-magico-xadrez-v81';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -8,26 +8,30 @@ const APP_FILES = [
   "./voz-bispo.mp3.mp3",
   "./voz-cavalo.mp3.mp3",
   "./voz-torre.mp3.mp3",
-  "./jornada-magica.html","./jornada-magica.css?v=75","./jornada-magica.js?v=80","./jornada-fases.js?v=70",
-  "./escolinha-guiada.html","./escolinha-guiada.css","./escolinha-guiada.js?v=70","./escolinha-aulas.js?v=3",
+  "./jornada-magica.html","./jornada-magica.css?v=81","./jornada-magica.js?v=81","./jornada-fases.js?v=70",
+  "./escolinha-guiada.html","./escolinha-guiada.css?v=81","./escolinha-guiada.js?v=81","./escolinha-aulas.js?v=3",
   "./",
   "./index.html",
+  "./experiencia81.js?v=81",
+  ...Array.from({length:15},(_,i)=>"./narracao-aula-"+(i+1)+".mp3?v=81"),
+  ...Array.from({length:15},(_,i)=>"./aula-"+(i+1)+".mp4?v=81"),
+  "./viagem-xadrez.mp4?v=81",
   "./numeros.js?v=37",
   
-  "./aventuras40.js?v=71",
+  "./aventuras40.js?v=81",
   "./reino-logica.css?v=1",
-  "./reino-logica.js?v=1",
+  "./reino-logica.js?v=81",
   
-  "./style.css?v=78",
+  "./style.css?v=81",
   "./biblioteca.js?v=72",
-  "./script.js?v=80",
-  "./cinema.js?v=78",
+  "./script.js?v=81",
+  "./cinema.js?v=81",
   "./pwa.js?v=72",
-  "./escolinha60.js?v=80",
+  "./escolinha60.js?v=81",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",
-  "./peao61.js?v=73",
+  "./peao61.js?v=81",
   "./manifest.webmanifest?v=51",
   "./personagem-peao.webp",
   "./mascote-valente-192.svg",
@@ -72,19 +76,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   // Keep the small prerecorded class clip usable even when audio requests a range offline.
-  if(url.pathname.endsWith(".mp4"))return;
+
   const range=request.headers.get('range');
   if(range){
     const clip=url;
     const match=/^bytes=(\d+)-(\d*)$/.exec(range);
-    if(url.pathname.endsWith(".mp3")&&match){
+    if(/\.(mp3|mp4)$/.test(url.pathname)&&match){
       event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(clip.href)).then(async cached=>{
         if(!cached)return fetch(request);
         const buffer=await cached.arrayBuffer(),length=buffer.byteLength;
         const start=Number(match[1]),end=Math.min(length-1,match[2]?Number(match[2]):length-1);
         if(start>=length||end<start)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${length}`}});
         return new Response(buffer.slice(start,end+1),{status:206,headers:{
-          'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${length}`,'Content-Length':String(end-start+1)
+          'Content-Type':url.pathname.endsWith('.mp4')?'video/mp4':'audio/mpeg','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${length}`,'Content-Length':String(end-start+1)
         }});
       }));
     }

@@ -5,3 +5,7 @@
 .school-reward i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--spark-color);animation:estrela-foguete 1.02s cubic-bezier(.12,.8,.23,1) both}
 @keyframes estrela-foguete{0%{opacity:0;transform:rotate(var(--spark-dir)) translateX(0) scale(.35)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--spark-dir)) translateX(var(--spark-radius)) scale(.25)}}
 @media(prefers-reduced-motion:reduce){.school-reward i{display:none}}
+
+/* A prática não muda de lugar quando se seleciona uma peça. */
+#school-text{min-height:2.8em}
+#school-status{min-height:3.1em}

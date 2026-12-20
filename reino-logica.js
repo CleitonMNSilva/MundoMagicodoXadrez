@@ -14,7 +14,7 @@
  const evalRule=(op,seal,bell)=>op==='and'?seal&&bell:seal||bell;
  const visible=(id,show)=>{$(id).hidden=!show;};
  const text=(id,value)=>{$(id).textContent=value;};
- const focus=id=>$(id).focus();
+ const focus=id=>$(id).focus({preventScroll:true});
  function caption(title,subtitle){
    const a=document.createElement('strong'),b=document.createElement('span');a.textContent=title;b.textContent=subtitle;
    $('caption').replaceChildren(a,b);
@@ -83,7 +83,7 @@
    }else{
      tip(passed+' de 4 corretas. Compare as cenas do vento e do Cavalinho. Nelas, faltava um dos sinais.');
      const item=$('results').querySelector('[data-pass=false]');
-     if(item){item.tabIndex=-1;item.focus();}
+     if(item){item.tabIndex=-1;item.focus({preventScroll:true});}
    }
  }
  $('clues').addEventListener('click',e=>{
@@ -94,7 +94,7 @@
    visible('open-lesson',read.size===3);
  });
  $('open-lesson').addEventListener('click',()=>{
-   visible('investigate',false);visible('lesson',true);focus('lesson-title');
+   visible('investigate',false);visible('lesson',true);focus('lesson-title');window.mmxExperience?.reveal($('lesson-title'));
    text('peao','Vamos treinar com a minha lanterna. Pense no que precisa acontecer para ela acender.');
    stage(false,false);
  });
@@ -109,7 +109,7 @@
    }else{
      visible('demo-next',false);visible('repeat',true);$('lantern').classList.remove('rc-on');
      text('example','De volta ao começo: escolhemos uma regra para a mesma lanterna.');
-     $('repeat-options').querySelector('button').focus();
+     $('repeat-options').querySelector('button').focus({preventScroll:true});
    }
  });
  $('repeat-options').addEventListener('click',e=>{
@@ -130,7 +130,7 @@
  });
  $('open-code').addEventListener('click',()=>{
    if(practice!=='and')return;
-   visible('lesson',false);visible('program',true);focus('program-title');
+   visible('lesson',false);visible('program',true);focus('program-title');window.mmxExperience?.reveal($('program-title'));
    text('peao','A mesma ideia pode resolver o mistério da torre. Use as pistas para consertar a ordem.');
    caption('A ordem do robô','Compare as pistas e conserte a regra.');
  });
@@ -139,7 +139,7 @@
  $('operator').addEventListener('input',e=>{setOp(e.currentTarget.value);clearResults();});
  $('test').addEventListener('click',execute);
  $('hint').addEventListener('click',()=>tip('Quando o vento tocou o sino, ninguém tinha o selo. A regra aceita um sinal só ou precisa dos dois?'));
- $('solved').addEventListener('click',e=>{if(e.target.closest('[data-finish-scene]')){showTest(tests[2],true);$('scene').scrollIntoView({block:'start',behavior:'instant'});}});
+ $('solved').addEventListener('click',e=>{if(e.target.closest('[data-finish-scene]')){showTest(tests[2],true);window.mmxExperience?.reveal($('scene'));}});
  window.addEventListener('hashchange',()=>{
    if(location.hash==='#logica')return;
    if(running){++run;running=false;enableUI(true);clearResults();stage(false,false);}

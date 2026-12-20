@@ -85,7 +85,7 @@
    if(next!=='avatars')$('voice').pause();
    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===next?'true':'false'));
    if(next==='map'){$('realm').value=String(Math.floor((max()-1)/100));renderMap();}if(next==='recap')recap();
-   if(focus){const heading=$(next==='game'?'game-title':next+'-title');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start'});}
+   if(focus){const heading=$(next==='game'?'game-title':next+'-title');heading.focus({preventScroll:true});window.mmxExperience?.reveal(heading,true);}
  }
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
  $('realm').addEventListener('change',renderMap);$('period').addEventListener('change',recap);
@@ -117,12 +117,14 @@
  }
  function open(n){
    if(!Number.isInteger(n)||n<1||n>max()||n>stages.length)return;
+   const wasGame=view==='game',ux=window.mmxExperience,anchor=wasGame?ux?.anchor($('board')):null;
    $('episode').hidden=true;active=stages[n-1];attempts=0;hintUsed=false;finished=false;
    $('game-title').textContent='Fase '+n+' · '+active.title;
    $('lesson').textContent=active.lesson;$('task').textContent=active.task;
    $('hint').textContent=active.hint;$('hint').hidden=true;$('hint-button').hidden=false;
    $('game-status').textContent=n<=total()?'Modo treino: esta fase já deu XP.':'';
-   $('advance').hidden=true;board();show('game');
+   $('advance').hidden=true;board();show('game',!wasGame);
+   if(wasGame&&ux&&!ux.restore($('board'),anchor))ux.reveal($('task'));
  }
  function hint(){if(finished)return;hintUsed=true;$('hint').hidden=false;}
  $('hint-button').addEventListener('click',hint);
@@ -148,12 +150,12 @@
    if(finished||view!=='game')return;
    if(sq===active.from){$('game-status').textContent='Agora toque na casa de destino.';return;}
    if(!active.answers.includes(sq)){
-     attempts++;$('game-status').textContent='Ainda não. Veja a pista e tente outra casa.';hint();return;
+     window.mmxExperience?.cue("retry");attempts++;$('game-status').textContent='Ainda não. Veja a pista e tente outra casa.';hint();return;
    }
    const fresh=active.id===total()+1;
    if(fresh){data.progress.push({id:active.id,stars:!hintUsed?3:attempts<=1?2:1,at:Date.now()});save();}
    if(fresh&&[1,50,0].includes(active.id%100))episode(active.id);
-   finished=true;board(active.from?sq:null);
+   window.mmxExperience?.cue("correct");finished=true;board(active.from?sq:null);
    if(!active.from)$('board').querySelector('[data-square="'+sq+'"]').classList.add('target');
    $('game-status').textContent=(fresh?'Fase concluída! +50 XP.':'Você acertou no treino! O XP não foi contado de novo.')+(fresh&&active.id===24?' Medalha Guardião do Primeiro Caminho!':fresh&&active.id%100===0?' 🏅 Reino concluído!':'');
    const last=active.id===stages.length, id=active.id;

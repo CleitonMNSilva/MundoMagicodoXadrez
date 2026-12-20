@@ -4,3 +4,11 @@
 #episode img{float:left;height:76px;width:60px;object-fit:contain;margin-right:12px}
 #episode p{margin:4px 0}
 @media(prefers-reduced-motion:no-preference){#episode img{animation:pular .65s ease-out 2;animation-iteration-count:2}@keyframes pular{50%{transform:translateY(-10px) rotate(6deg)}}}
+
+/* v81 — tabuleiro firme durante o gesto. A rolagem fora dele continua normal. */
+html{scroll-behavior:auto;overscroll-behavior-y:none;overflow-anchor:none}body{min-height:100svh}
+.board{touch-action:none;overflow-anchor:none;overscroll-behavior:contain;grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1}
+.board button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game-status,#school-status{min-height:3em;overflow-anchor:none}
+.mmx-narration{min-height:44px;padding:.5rem .9rem;border:2px solid #56874b;border-radius:999px;background:#f1f8e8;color:#21462e;font:700 .95rem/1.25 system-ui;cursor:pointer;margin:.2rem 0 .5rem}
+.mmx-narration[aria-pressed=true]{background:#235e38;color:#fff}

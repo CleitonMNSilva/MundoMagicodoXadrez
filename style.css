@@ -394,3 +394,29 @@ img{max-width:100%}
 
 #pb #tutor-listen{grid-column:1/-1;background:#edf4fd;color:#183556;border-color:#86a6bf}
 #pb #tutor-listen[hidden]{display:none}
+
+/* v81: rolagem previsível; a área interativa não se desloca com o toque. */
+html{scroll-behavior:auto;overscroll-behavior-y:none;overflow-anchor:none}
+body{min-height:100svh}
+body>section:not([hidden]){overflow-anchor:none}
+.bd,.board,.robot-grid,.tiles{touch-action:none;overscroll-behavior:contain;overflow-anchor:none}
+.bd [role=button],.board button,.robot-grid button,.tiles button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.escola-aulas{scroll-snap-type:none}
+#escola-resposta{min-height:4.25em;max-height:4.25em;overflow:auto;overscroll-behavior:contain;margin:8px 0;scrollbar-width:thin}
+#escola-audio-status{display:block;min-height:1.3em;font-size:.78rem}
+#escola-audio-status:empty{visibility:hidden}
+.escola-aula header{position:relative}
+#escola-instrucao{min-height:2.8em;margin:.6rem 0}
+.mmx-narration,#escola-ouvir-regra{min-height:44px;padding:.5rem .9rem;border:2px solid #56874b;border-radius:999px;background:#f1f8e8;color:#21462e;font:700 .95rem/1.25 system-ui;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin:.2rem 0 .55rem}
+.mmx-narration[aria-pressed=true]{background:#235e38;color:#fff}
+.mmx-narration:focus-visible{outline:3px solid #ffb932;outline-offset:3px}
+#cinema-audio{display:flex;align-items:center;justify-content:center;margin:.2rem 0 .5rem}
+#cinema-audio button{min-height:44px;color:#fff;background:#28496e;border:1px solid #e9cc83;border-radius:99px;padding:.4rem 1rem;font-weight:700}
+#cinema-note{min-height:2.6em}
+@media(max-width:660px){
+ #escola-board{width:min(100%,calc(100svh - 180px));margin-inline:auto}
+ .escola-aula header .cinema-btn,#escola-ouvir-regra{padding:.5rem .8rem;font-size:.9rem;min-height:44px;margin:.15rem .2rem .15rem 0}
+ #escola-resposta{font-size:.95rem;line-height:1.25}
+ .escola-acoes{min-height:112px}
+ .escola-aula header p{margin:.3rem 0 .4rem}
+}

@@ -72,25 +72,28 @@
   function stopRule(failed=false){
     if(!playing)return;
     playing=false;audioTurn++;
+    window.mmxExperience?.stop();
     ruleAudio.pause();
     if(ruleAudio.readyState)ruleAudio.currentTime=0;
     if(claimedMusicButton&&musicButton)musicButton.disabled=false;
     claimedMusicButton=false;
     const resume=resumeMusic;resumeMusic=false;
     if(resume&&music)music.play().catch(()=>{});
-    ruleButton.textContent="🔊 Narração da aula";
+    ruleButton.textContent="🔊 Ouvir a aula";
     ruleStatus.textContent=failed?"O áudio não abriu. A regra continua escrita acima.":"";
   }
   function playRule(){
     if(playing){stopRule();return;}
     document.dispatchEvent(new Event("mmx-stop-character"));
     document.dispatchEvent(new Event("mmx-stop-tutor"));
+    window.mmxExperience?.stop();
     playing=true;const now=++audioTurn;
     resumeMusic=!!music&&!music.paused;if(resumeMusic)music.pause();
     claimedMusicButton=!!musicButton&&!musicButton.disabled;
     if(claimedMusicButton)musicButton.disabled=true;
     ruleStatus.textContent="";
     ruleButton.textContent="⏹ Parar áudio";
+    ruleAudio.src="narracao-aula-"+(state.current+1)+".mp3?v=81";
     ruleAudio.play().catch(()=>{if(now===audioTurn)stopRule(true);});
   }
   const index=s=>(8-Number(s[1]))*8+"abcdefgh".indexOf(s[0]);
@@ -166,8 +169,8 @@
       return;
     }
     if(!selected){if(state.current===7&&position[i]==="P"){setText("Há um peão na frente deste. Procure o caminho livre.");return;}report("select-first");setText("Primeiro toque na peça branca que vai se mover.");return;}
-    if(!allowed().includes(i)){if(scenario.dest&&(step===1||active().piece)){setText(step===1?"Repita de "+scenario.from+" até "+scenario.dest+".":active().rule+" Tente de novo ou peça uma pista.");return;}report(errorCode(i));setText(explainWrong(i));return;}
-    report(null);lock=true;move(i);const p=current();p.step=step+1;
+    if(!allowed().includes(i)){window.mmxExperience?.cue("retry");if(scenario.dest&&(step===1||active().piece)){setText(step===1?"Repita de "+scenario.from+" até "+scenario.dest+".":active().rule+" Tente de novo ou peça uma pista.");return;}report(errorCode(i));setText(explainWrong(i));return;}
+    report(null);lock=true;move(i);window.mmxExperience?.cue("correct");const p=current();p.step=step+1;
     const epoch=sceneEpoch;
     aid.hidden=true;next.hidden=true;
     if(step===2){
@@ -184,7 +187,7 @@
     }else{
       persist();
       setText(active().success+" Agora vamos tentar sozinho!");
-      stepTimer=setTimeout(()=>{if(epoch===sceneEpoch)show(!$("escola").hidden);},900);
+      stepTimer=setTimeout(()=>{if(epoch===sceneEpoch)show($("escola").hidden?false:"practice");},900);
     }
   }
   function updateTotal(){
@@ -194,14 +197,14 @@
     $("escola-medidor").value=state.progress.filter(x=>x.done).length;
   }
   function show(focus=false){
-    sceneEpoch++;clearTimeout(stepTimer);
+    const anchor=focus==="practice"?window.mmxExperience?.anchor(boardEl):null;
+    stopRule();sceneEpoch++;clearTimeout(stepTimer);
     const p=current(),l=active(),epoch=sceneEpoch;
     $("cinema-lesson").onclick=()=>window.filmeAula(state.current,l,()=>{
       if(epoch!==sceneEpoch||lock||current().step!==0)return;
-      current().step=1;persist();show(true);
-      boardEl.scrollIntoView({block:"center"});
+      current().step=1;persist();show("practice");
     });
-    ruleButton.hidden=state.current!==0;
+    ruleButton.hidden=false;
     played=false;selected=false;hint=false;lock=false;
     scenario=l[names[p.step]]??null;
     $("escola-aula").textContent=l.name;stage.textContent=labels[p.step];
@@ -232,12 +235,16 @@
     for(let i=0;i<64;i++)cell(i).tabIndex=scenario&&i===index(scenario.from)?0:-1;
     setText("");
     if(focus){
-      const tab=$("escola-aula-"+state.current);group.scrollLeft=tab.offsetLeft-group.offsetLeft-(group.clientWidth-tab.clientWidth)/2;
+      if(focus!=="practice"){
+        const tab=$("escola-aula-"+state.current);group.scrollLeft=tab.offsetLeft-group.offsetLeft-(group.clientWidth-tab.clientWidth)/2;
+      }
       stage.focus({preventScroll:true});
-      const title=$("escola-aula"),nav=document.querySelector("body > nav");
-      if(title.getBoundingClientRect&&typeof window.scrollTo==="function")
-        window.scrollTo({top:Math.max(0,window.scrollY+title.getBoundingClientRect().top-(nav?.offsetHeight||0)-12),behavior:"instant"});
-      else stage.scrollIntoView({block:"start"});
+      const ux=window.mmxExperience;
+      if(ux){
+        if(focus==="practice"&&scenario){if(!ux.restore(boardEl,anchor))ux.reveal($("escola-instrucao"));}
+        else ux.reveal($("escola-aula"),true);
+        // O leitor opcional anuncia a nova instrução; a gravação original fica no botão da aula.
+      }
     }
   }
   function choose(i){
@@ -265,12 +272,13 @@
     lessons.forEach((_,i)=>{$("escola-aula-"+i).onclick=()=>choose(i);});
     $("escola-exemplo").onclick=()=>{
       if(played)show();
-      played=true;move(index(scenario.dest));setText(scenario.text);
+      played=true;move(index(scenario.dest));setText(scenario.text);window.mmxExperience?.cue("move");
+      window.mmxExperience?.speech(scenario.text);
       $("escola-exemplo").textContent="Rever movimento";next.textContent="Praticar com ajuda";next.hidden=false;
     };
-    aid.onclick=()=>{hint=true;selected=true;showMarks();setText("Veja a peça selecionada e as casas destacadas. Tente uma delas.");};
+    aid.onclick=()=>{hint=true;selected=true;showMarks();setText("Veja a peça selecionada e as casas destacadas. Tente uma delas.");window.mmxExperience?.speech(feedback.textContent);};
     next.onclick=()=>{
-      if(played&&current().step===0){current().step=1;persist();show(true);return;}
+      if(played&&current().step===0){current().step=1;persist();show("practice");return;}
       if(lock)return;
       if(current().step===3){const target=nextLesson();if(target>=0)choose(target);}
     };
