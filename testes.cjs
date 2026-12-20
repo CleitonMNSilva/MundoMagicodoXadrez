@@ -42,10 +42,14 @@ class El{
  setAttribute(k,v){this[k]=v}
  addEventListener(){}focus(){}scrollIntoView(){}click(){this.onclick()}closest(){return null}
 }
-let medals=0;function celebrateVictory(){medals++}
+let medals=0,pendingCelebration;function celebrateVictory(name,type,next){medals++;pendingCelebration=next}
 const document={getElementById:id=>ids[id],createElement:tag=>new El(tag),addEventListener(){},querySelector:sel=>ids[sel.slice(1)]};
 for(const [,id] of read("index.html").matchAll(/id="([^"]+)"/g)){ids[id]=new El();ids[id].id=id}
 ids['escola-aula-0'].parentElement=new El();
+const phaseTimers=new Map();let phaseTimerId=0;
+const originalSetTimeout=global.setTimeout,originalClearTimeout=global.clearTimeout;
+global.setTimeout=(fn,ms)=>{const id=++phaseTimerId;phaseTimers.set(id,{fn:()=>{phaseTimers.delete(id);fn()},ms});return id};
+global.clearTimeout=id=>phaseTimers.delete(id);
 eval(cut("function Board(","function slide")+read('escolinha60.js')+read("peao61.js"))
 console.log((()=>{
   const el=id=>document.getElementById("escola-"+id), click=id=>el(id).click(), board=el("board");
@@ -54,20 +58,28 @@ console.log((()=>{
   const demo="e2e3 e4d5 a1a5 c1f4 b1c3 d1h5 e1f1 d2d4 a3a6 b1c3 b7b8 e1g1 e5d6 a1b1 g5g7".split(" ");
   const solo="c4c5 f4e5 d4g4 d4b6 d4f5 d4d7 d4e5 b2b4 c4f4 g1f3 g7g8 e1c1 c5d6 h1g1 b4b7".split(" ");
   for(let i=0;i<15;i++){
-    click("aula-"+i);click("exemplo");
+    expect(el("aula-"+i)["aria-pressed"]==="true","auto next "+i);
+    click("exemplo");
     const hint=window.mmxPeaoContext.answer("dica",()=>null);expect(!!hint,"hint");const view=()=>Array.from(board.querySelectorAll("img"),p=>[p.dataset.p,p.style.top,p.style.left].join()).sort().join();
     const shown=view(); click("seguir");
     window.filmeAula=(n,l,play)=>{assert.equal(n,i);assert.equal(l.demo.from+l.demo.dest,demo[i]);play()};ids["cinema-lesson"].click();
     for(const m of [demo[i],solo[i]]){
      tap(m.slice(0,2));tap("h6");expect(el("seguir").hidden,"wrong "+i);
-     tap(m.slice(2));expect(!el("seguir").hidden,"correct "+i);
-     if(m===demo[i])expect(view()===shown,"demo "+i);
-     else {expect(medals===i+1,"medal ");}
-     click("seguir")
+     tap(m.slice(2));expect(el("seguir").hidden,"automatic "+i);
+     if(m===demo[i]){
+       expect(view()===shown,"demo "+i);
+       const tick=[...phaseTimers.values()].find(t=>t.ms===900);assert(tick);tick.fn();
+     }else{
+       expect(medals===i+1,"medal ");
+       expect(resumeData.school60.progress[i].done,"saved "+i);
+       expect(resumeData.school60.current===Math.min(i+1,14),"saved next "+i);
+       const go=pendingCelebration;pendingCelebration=null;assert(go);go();
+     }
     }
   }
   return el("total").textContent
   })())
+global.setTimeout=originalSetTimeout;global.clearTimeout=originalClearTimeout;
 El.prototype.querySelector=function(){return new El()}
 El.prototype.append=El.prototype.appendChild
 El.prototype.close=function(){this.open=false}

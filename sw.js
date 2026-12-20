@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v79';
+const CACHE_NAME = 'mundo-magico-xadrez-v80';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -8,7 +8,7 @@ const APP_FILES = [
   "./voz-bispo.mp3.mp3",
   "./voz-cavalo.mp3.mp3",
   "./voz-torre.mp3.mp3",
-  "./jornada-magica.html","./jornada-magica.css?v=75","./jornada-magica.js?v=75","./jornada-fases.js?v=70",
+  "./jornada-magica.html","./jornada-magica.css?v=75","./jornada-magica.js?v=80","./jornada-fases.js?v=70",
   "./escolinha-guiada.html","./escolinha-guiada.css","./escolinha-guiada.js?v=70","./escolinha-aulas.js?v=3",
   "./",
   "./index.html",
@@ -20,10 +20,10 @@ const APP_FILES = [
   
   "./style.css?v=78",
   "./biblioteca.js?v=72",
-  "./script.js?v=78",
+  "./script.js?v=80",
   "./cinema.js?v=78",
   "./pwa.js?v=72",
-  "./escolinha60.js?v=78",
+  "./escolinha60.js?v=80",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",

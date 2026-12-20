@@ -730,8 +730,8 @@ function showVictory(name,type,done){
 }
 
 const victoryQueue=[];let victoryBusy=false;
-function celebrateVictory(name,type="medal"){victoryQueue.push([name,type]);nextVictory()}
-function nextVictory(){if(victoryBusy||!victoryQueue.length)return;victoryBusy=true;const [name,type]=victoryQueue.shift();showVictory(name,type,()=>{victoryBusy=false;nextVictory()})}
+function celebrateVictory(name,type="medal",onComplete){victoryQueue.push([name,type,onComplete]);nextVictory()}
+function nextVictory(){if(victoryBusy||!victoryQueue.length)return;victoryBusy=true;const [name,type,onComplete]=victoryQueue.shift();showVictory(name,type,()=>{victoryBusy=false;try{onComplete?.()}finally{nextVictory()}})}
 function rewardProgress(before,name,type){
  celebrateVictory(name,type);
  let p={};try{p=JSON.parse(localStorage.getItem("mmx-jornada-v1")||"{}")}catch(e){}

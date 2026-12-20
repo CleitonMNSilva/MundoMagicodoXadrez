@@ -58,7 +58,11 @@ Element.prototype.classList=undefined;
 const create=context.document.createElement;
 context.document.createElement=()=>{const el=create();el.classList.toggle=()=>{};return el};
 context.document.getElementById=k=>ids[k]??=context.document.createElement();
-const game=vm.runInNewContext(read('jornada-fases.js')+';'+read('jornada-magica.js').replace("setAvatar();show('map',false);","setAvatar();show('map',false);globalThis.game={open,answer,total,max,recap,score:()=>xp(data.progress)};")+';game',context);
+let pending=new Map(),clock=0;
+context.setTimeout=fn=>{const id=++clock;pending.set(id,fn);return id};
+context.clearTimeout=id=>pending.delete(id);
+const tick=()=>{for(const [id,fn] of Array.from(pending)){pending.delete(id);fn()}};
+const game=vm.runInNewContext(read('jornada-fases.js')+';'+read('jornada-magica.js').replace("setAvatar();show('map',false);","setAvatar();show('map',false);globalThis.game={open,answer,total,max,recap,show,active:()=>active.id,view:()=>view,score:()=>xp(data.progress)};")+';game',context);
 for(const stage of stages){
  assert.equal(game.max(),stage.id);
  game.open(stage.id+1);game.answer(stage.answers[0]);assert.equal(game.total(),stage.id-1);
@@ -67,6 +71,11 @@ for(const stage of stages){
  assert.equal(game.total(),stage.id-1);
  game.answer(stage.answers[0]);assert.equal(game.score(),stage.id*50);
  assert.equal(ids.episode.hidden,![1,50,0].includes(stage.id%100));
+ tick();
+ if(stage.id<stages.length){assert.equal(game.active(),stage.id+1);assert.equal(game.view(),'game');}
+ else assert.equal(game.view(),'recap');
  game.open(stage.id);game.answer(stage.answers[0]);assert.equal(game.score(),stage.id*50);
+ // Navigating away before the clock fires must not pull the child out of the map.
+ game.show('map');tick();assert.equal(game.view(),'map');
 }
 game.recap();console.log('1000 desbloqueios, erros e repetições, 50000 XP');

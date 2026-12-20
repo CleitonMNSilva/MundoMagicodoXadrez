@@ -61,6 +61,7 @@
   const group=$("escola-aula-0").parentElement;
   lessons.slice(2).forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.id="escola-aula-"+(i+2);b.textContent=l.name;group.appendChild(b);});
   let selected=false, played=false, hint=false, lock=false, scenario=null, position=[];
+  let sceneEpoch=0, stepTimer=0;
   const feedback=$("escola-resposta"), next=$("escola-seguir"), aid=$("escola-pista");
   const stage=$("escola-etapa"), boardEl=$("escola-board");
   const cell=i=>boardEl.children[i];
@@ -150,6 +151,11 @@
     if(i>from)return "O peão não volta para trás. Procure a próxima casa à frente.";
     return "Só no primeiro movimento o peão pode andar duas casas. Neste treino, escolha uma casa permitida logo à frente.";
   }
+  function nextLesson(){
+    if(state.progress.every(p=>p.done))return -1;
+    const later=state.progress.findIndex((p,i)=>i>state.current&&!p.done);
+    return later>=0?later:state.progress.findIndex(p=>!p.done);
+  }
   function tryMove(i){
     const step=current().step;
     if(lock||step===0||step===3||!scenario)return;
@@ -161,9 +167,25 @@
     }
     if(!selected){if(state.current===7&&position[i]==="P"){setText("Há um peão na frente deste. Procure o caminho livre.");return;}report("select-first");setText("Primeiro toque na peça branca que vai se mover.");return;}
     if(!allowed().includes(i)){if(scenario.dest&&(step===1||active().piece)){setText(step===1?"Repita de "+scenario.from+" até "+scenario.dest+".":active().rule+" Tente de novo ou peça uma pista.");return;}report(errorCode(i));setText(explainWrong(i));return;}
-    report(null);lock=true;move(i);const p=current();p.step=step+1;if(step===2){p.done=true;updateTotal();celebrateVictory(active().name,"medal");}persist();
-    setText(active().success+(step===2?" Você concluiu a aula!":""));
-    aid.hidden=true;next.hidden=false;next.textContent=step===2?"Ver conclusão":"Tentar sozinho";
+    report(null);lock=true;move(i);const p=current();p.step=step+1;
+    const epoch=sceneEpoch;
+    aid.hidden=true;next.hidden=true;
+    if(step===2){
+      p.done=true;updateTotal();
+      const target=nextLesson();
+      // Save before celebrating, including the next lesson if the app closes now.
+      remember("school60",{...state,current:target>=0?target:state.current});
+      setText(active().success+" Você concluiu a aula! "+(target>=0?"A próxima aula começa automaticamente.":"Parabéns! Você completou todas as aulas."));
+      celebrateVictory(active().name,"medal",()=>{
+        if(epoch!==sceneEpoch)return;
+        if(target>=0){stopRule();state.current=target;persist();}
+        show(!$("escola").hidden);
+      });
+    }else{
+      persist();
+      setText(active().success+" Agora vamos tentar sozinho!");
+      stepTimer=setTimeout(()=>{if(epoch===sceneEpoch)show(!$("escola").hidden);},900);
+    }
   }
   function updateTotal(){
     $("escola-total").textContent=state.progress.filter(x=>x.done).length+" de "+lessons.length+" aulas concluídas";
@@ -172,8 +194,10 @@
     $("escola-medidor").value=state.progress.filter(x=>x.done).length;
   }
   function show(focus=false){
-    const p=current(),l=active();
+    sceneEpoch++;clearTimeout(stepTimer);
+    const p=current(),l=active(),epoch=sceneEpoch;
     $("cinema-lesson").onclick=()=>window.filmeAula(state.current,l,()=>{
+      if(epoch!==sceneEpoch||lock||current().step!==0)return;
       current().step=1;persist();show(true);
       boardEl.scrollIntoView({block:"center"});
     });
@@ -182,7 +206,7 @@
     scenario=l[names[p.step]]??null;
     $("escola-aula").textContent=l.name;stage.textContent=labels[p.step];
     $("escola-regra").textContent=l.rule;
-    $("escola-instrucao").textContent=scenario?(p.step===0?"Toque em Mostrar movimento para ver no tabuleiro.":scenario.text):"Você demonstrou o movimento no tabuleiro. Pode repetir para treinar ou seguir.";
+    $("escola-instrucao").textContent=scenario?(p.step===0?"Toque em Mostrar movimento para ver no tabuleiro.":scenario.text):state.progress.every(x=>x.done)?"🏆 Parabéns! Você concluiu as 15 aulas da Escola do Peão Valente. Agora pode praticar na Aventura ou revisar uma aula.":"Você concluiu esta aula. Pode revisar ou seguir.";
     updateTotal();
     lessons.forEach((_,i)=>{
       const b=$("escola-aula-"+i);
@@ -192,7 +216,7 @@
     $("escola-exemplo").hidden=p.step!==0;
     $("escola-exemplo").textContent="Mostrar movimento";
     aid.hidden=!(p.step===1||p.step===2);
-    next.hidden=p.step!==3||state.current>=lessons.length-1;
+    next.hidden=p.step!==3||nextLesson()<0;
     next.textContent="Ir para a próxima aula";
     $("escola-repetir").hidden=p.step!==3;
     $("escola-missao").hidden=p.step!==3||!state.progress.every(x=>x.done);
@@ -207,7 +231,14 @@
     board.set(position);showMarks();
     for(let i=0;i<64;i++)cell(i).tabIndex=scenario&&i===index(scenario.from)?0:-1;
     setText("");
-    if(focus){const tab=$("escola-aula-"+state.current);group.scrollLeft=tab.offsetLeft-group.offsetLeft-(group.clientWidth-tab.clientWidth)/2;stage.focus({preventScroll:true});stage.scrollIntoView({block:"start"});}
+    if(focus){
+      const tab=$("escola-aula-"+state.current);group.scrollLeft=tab.offsetLeft-group.offsetLeft-(group.clientWidth-tab.clientWidth)/2;
+      stage.focus({preventScroll:true});
+      const title=$("escola-aula"),nav=document.querySelector("body > nav");
+      if(title.getBoundingClientRect&&typeof window.scrollTo==="function")
+        window.scrollTo({top:Math.max(0,window.scrollY+title.getBoundingClientRect().top-(nav?.offsetHeight||0)-12),behavior:"instant"});
+      else stage.scrollIntoView({block:"start"});
+    }
   }
   function choose(i){
     stopRule();state.current=i;persist();show(true);
@@ -240,12 +271,13 @@
     aid.onclick=()=>{hint=true;selected=true;showMarks();setText("Veja a peça selecionada e as casas destacadas. Tente uma delas.");};
     next.onclick=()=>{
       if(played&&current().step===0){current().step=1;persist();show(true);return;}
-      if(lock){show(true);return;}
-      if(current().step===3&&state.current<lessons.length-1)choose(state.current+1);
+      if(lock)return;
+      if(current().step===3){const target=nextLesson();if(target>=0)choose(target);}
     };
     $("escola-repetir").onclick=()=>{current().step=0;persist();show(true);};
     document.addEventListener("mmx-reset-school",()=>{state=empty();show();});
   }
+  if(current().step===3){const target=nextLesson();if(target>=0){state.current=target;persist();}}
   show();
 })();
 

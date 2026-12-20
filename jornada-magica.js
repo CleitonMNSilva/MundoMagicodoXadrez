@@ -9,7 +9,7 @@
  const key='mmx-jornada-mapa-piloto-v1';
  const $=id=>document.getElementById(id);
  const empty=()=>({avatar:0,progress:[]});
- let data=empty(),active=null,attempts=0,hintUsed=false,finished=false,view='map',storageOK=true;
+ let data=empty(),active=null,attempts=0,hintUsed=false,finished=false,view='map',storageOK=true,advanceTimer=0;
  function warns(s){$('storage').hidden=false;$('storage').textContent=s;}
  try {
    const raw=localStorage.getItem(key);
@@ -79,12 +79,13 @@
    $('recap-message').classList.toggle('medal',medal);
  }
  function show(next,focus=true){
+   clearTimeout(advanceTimer);advanceTimer=0;
    view=next;$('game').hidden=next!=='game';
    for(const item of ['map','avatars','recap'])$('view-'+item).hidden=next!==item;
    if(next!=='avatars')$('voice').pause();
    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===next?'true':'false'));
    if(next==='map'){$('realm').value=String(Math.floor((max()-1)/100));renderMap();}if(next==='recap')recap();
-   if(focus)$(next==='game'?'game-title':next+'-title').focus();
+   if(focus){const heading=$(next==='game'?'game-title':next+'-title');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start'});}
  }
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
  $('realm').addEventListener('change',renderMap);$('period').addEventListener('change',recap);
@@ -155,8 +156,18 @@
    finished=true;board(active.from?sq:null);
    if(!active.from)$('board').querySelector('[data-square="'+sq+'"]').classList.add('target');
    $('game-status').textContent=(fresh?'Fase concluída! +50 XP.':'Você acertou no treino! O XP não foi contado de novo.')+(fresh&&active.id===24?' Medalha Guardião do Primeiro Caminho!':fresh&&active.id%100===0?' 🏅 Reino concluído!':'');
-   $('hint-button').hidden=true;$('advance').hidden=false;$('advance').textContent=active.id===stages.length?'Ver conquistas':'Próxima fase';$('advance').focus();
+   const last=active.id===stages.length, id=active.id;
+   $('game-status').textContent+=last?' Suas conquistas vão abrir automaticamente.':' A próxima fase começa automaticamente.';
+   $('hint-button').hidden=true;$('advance').hidden=false;$('advance').textContent=last?'Ver conquistas agora':'Próxima fase agora';
+   // Stories stay visible longer. An explicit navigation cancels the pending advance.
+   advanceTimer=setTimeout(()=>{if(view==='game'&&finished&&active.id===id)advance();},!$('episode').hidden?3500:1600);
  }
- $('advance').addEventListener('click',()=>active.id<stages.length?open(active.id+1):show('recap'));
+ function advance(){
+   if(view!=='game'||!finished||!active)return;
+   clearTimeout(advanceTimer);advanceTimer=0;
+   if(active.id<stages.length)open(active.id+1);
+   else{$('period').value='all';show('recap');}
+ }
+ $('advance').addEventListener('click',advance);
  setAvatar();show('map',false);
 })();
