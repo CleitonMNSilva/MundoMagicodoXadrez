@@ -24,7 +24,7 @@
    }
  } catch{warns('Não foi possível ler o progresso salvo. Você pode jogar normalmente.');}
  function save(){
-   try{localStorage.setItem(key,JSON.stringify(data));}catch{storageOK=false;warns('O navegador não conseguiu guardar este progresso. Ele pode sumir ao fechar a página.');}
+   try{localStorage.setItem(key,JSON.stringify(data));window.MMXPass?.track(localStorage);}catch{storageOK=false;warns('O navegador não conseguiu guardar este progresso. Ele pode sumir ao fechar a página.');}
  }
  const total=()=>data.progress.length;
  const max=()=>Math.min(total()+1,stages.length);

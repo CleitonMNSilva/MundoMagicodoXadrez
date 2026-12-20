@@ -18,7 +18,7 @@ const practice=()=>{
 const tip=()=>part<0?practice()[3]:curr().hint;
 const name=piece=>names[piece?.toUpperCase()]||'peça';
 function warn(text){$('warning').hidden=false;$('warning').textContent=text;}
-function save(){try{localStorage.setItem(key,JSON.stringify(completed));}catch{warn('Este navegador não conseguiu salvar. Você pode continuar nesta página.');}}
+function save(){try{localStorage.setItem(key,JSON.stringify(completed));window.MMXPass?.track(localStorage);}catch{warn('Este navegador não conseguiu salvar. Você pode continuar nesta página.');}}
 function move(pos,from,to,prom){const p={...pos};p[to]=prom||p[from];delete p[from];return p;}
 function showBoard(pos,{from,to,trail=[],interactive=false,focus,highlight=false}={}){
  const nodes=coords.map((sq,i)=>{

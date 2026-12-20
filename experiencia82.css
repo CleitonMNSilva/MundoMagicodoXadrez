@@ -1,0 +1,17 @@
+/* Preferência de apresentação independente do nível e da idade. */
+html[data-experience=juvenil]{--p:#145f7c;--h:#104e69;--o:#b95817;--g:#17664b;--bg:#edf6fa}
+html[data-experience=profissional]{--p:#262e3f;--h:#273748;--o:#9c501b;--g:#226954;--bg:#eff2f6;--card:#fff;--ink:#243244;--mut:#526274}
+html[data-experience=profissional] body{font-family:system-ui,sans-serif;background:#eff2f6}
+html[data-experience=profissional] body>nav,html[data-experience=profissional] .top{background:#262e3f}
+html[data-experience=profissional] body>header.hero{background:linear-gradient(115deg,#20293b,#42566c);text-shadow:none;padding-bottom:24px}
+html[data-experience=profissional] .chars{margin-top:28px;background:transparent;gap:18px}
+html[data-experience=profissional] .chars figure{margin:0;animation:none}
+html[data-experience=profissional] .chars img{height:clamp(36px,9vw,95px)}
+html[data-experience=profissional] .btn,html[data-experience=profissional] .card{border-radius:12px;box-shadow:0 2px 8px #101a2818}
+html[data-experience=juvenil] body>header.hero{background:linear-gradient(120deg,#124e73e8,#1b758bd6),url("cenario-castelo-reino.svg") center/cover}
+html[data-experience=juvenil] .chars figure{animation:none}
+html[data-experience=juvenil] .top{background:#145f7c}
+html[data-experience=profissional] .school-head,html[data-experience=profissional] main>.hero{background:linear-gradient(110deg,#25364b,#485b70);color:white}
+html[data-experience=profissional] .school-head p,html[data-experience=profissional] main>.hero p{color:white}
+html[data-experience=profissional] .world-menu a{border-radius:12px}
+.mmx-pass-link{display:inline-block;text-decoration:none;color:inherit;font-weight:800}

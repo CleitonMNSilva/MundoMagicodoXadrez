@@ -78,6 +78,7 @@
    if(n!==run)return;
    running=false;enableUI(true);
    if(passed===tests.length){
+     try{localStorage.setItem('mmx-programacao-caso-v1','true');window.MMXPass?.track(localStorage)}catch{}
      tip('4 de 4 corretas. A porta só abriu quando os dois sinais aconteceram juntos!');
      visible('solved',true);focus('solved-title');
    }else{
