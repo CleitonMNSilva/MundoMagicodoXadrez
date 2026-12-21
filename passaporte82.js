@@ -57,8 +57,17 @@ function nextItem(){
  const idx=group.indexOf(active);
  const trail=[...group.slice(idx+1),...group.slice(0,idx+1)];return trail.find(x=>!solved(x))||(level==='auto'?P.suggested(d,bank):trail[0])||bank[0];
 }
+const guideButton=$('peao-guide'), guideAudio=$('peao-guide-audio'), guideStatus=$('peao-guide-status');
+let guideClip=null;
+function stopGuide(){if(!guideAudio||!guideButton)return;guideAudio.pause();if(guideAudio.readyState)guideAudio.currentTime=0;guideButton.textContent=guideClip?'🔊 Resumo do Peão: '+guideClip.topic:'🔊 Ouvir resumo do Peão';}
+if(guideButton&&guideAudio){
+ guideButton.onclick=()=>{if(!guideAudio.paused){stopGuide();return}if(!guideClip)return;window.mmxExperience?.stop();guideAudio.src=guideClip.src;guideButton.textContent='⏹ Parar voz do Peão';guideStatus.textContent='Resumo gravado da regra; a orientação específica está escrita acima.';guideAudio.play().catch(()=>{stopGuide();guideStatus.textContent='A gravação original não abriu.'});};
+ guideAudio.addEventListener('ended',stopGuide);guideAudio.addEventListener('error',()=>{stopGuide();guideStatus.textContent='A gravação original não abriu.'});
+ document.addEventListener('mmx-stop-experience',stopGuide);window.addEventListener('hashchange',stopGuide);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopGuide()});
+}
 function open(item,focus=false){
- clearTimeout(timer);epoch++;window.mmxExperience?.stop();active=item;position=item.position?E.position(item.position):null;selected=-1;turn=0;usedHint=false;hadError=false;done=false;mateStep=false;shownHint=false;hintCount=0;
+ clearTimeout(timer);epoch++;window.mmxExperience?.stop();active=item;stopGuide();guideClip=window.mmxVoiceGuide?.forArena(item.id)||null;if(guideButton){guideButton.hidden=!guideClip;guideButton.textContent=guideClip?'🔊 Resumo do Peão: '+guideClip.topic:'🔊 Ouvir resumo do Peão';guideStatus.textContent='';}position=item.position?E.position(item.position):null;selected=-1;turn=0;usedHint=false;hadError=false;done=false;mateStep=false;shownHint=false;hintCount=0;
  $('challenge-meta').textContent=P.SKILLS[item.skill]+' · Nível '+item.level+(solved(item)?' · Revisão':'');
  $('challenge-title').textContent=item.title;$('challenge-task').textContent=item.prompt;$('challenge-code').hidden=!item.code;$('challenge-code').textContent=item.code||'';
  $('challenge-feedback').textContent='';$('hint').disabled=false;$('next').hidden=true;$('challenge-board').hidden=!position;
@@ -132,12 +141,12 @@ $('hint').onclick=()=>{
  if(position&&hintCount>=2){shownHint=true;const m=E.legal(position).find(m=>validGoal(position,m));if(m){const from=E.coord(m.f),to=E.coord(m.t);advice+=' '+(hintCount>=3?'Experimente '+from+' → '+to+'.':'Observe a peça destacada em '+from+'.');}drawBoard();}
  $('challenge-feedback').textContent='Peão Valente: '+advice;
 };
-$('listen').onclick=()=>window.mmxExperience?.speech(($('challenge-feedback').textContent||$('challenge-task').textContent)+(active.code&&!$('challenge-feedback').textContent?' '+active.code:''),{manual:true,onError:()=>{$('challenge-feedback').textContent='A leitura em voz alta não está disponível neste aparelho. Você pode continuar usando o texto.'}});
+$('listen').onclick=()=>{stopGuide();window.mmxExperience?.speech($('challenge-task').textContent+(active.code?' '+active.code:''),{manual:true,onError:()=>{if(guideStatus)guideStatus.textContent='O leitor do aparelho não está disponível. A instrução continua escrita.'}});};
 $('next').onclick=()=>open(nextItem(),true);
 $('difficulty').onchange=()=>open(recommendation(),false);
 for(const b of $('styles').querySelectorAll('button'))b.onclick=()=>{saved(P.setMode(store,b.dataset.mode));drawDashboard();$('style-status').textContent='Visual salvo. Suas conquistas continuam as mesmas.';};
 $('download').onclick=()=>{
- const s=load(),r={versao:83,registradoEm:new Date().toISOString(),estilo:d.mode,nivel:P.LEVELS[P.rank(d)],conquistas:s,resultados:d.results,partidas:d.games,historico:d.history};
+ const s=load(),r={versao:84,registradoEm:new Date().toISOString(),estilo:d.mode,nivel:P.LEVELS[P.rank(d)],conquistas:s,resultados:d.results,partidas:d.games,historico:d.history};
  const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=el('a');a.download='passaporte-mundo-magico.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 window.addEventListener('storage',()=>{drawDashboard();list();});

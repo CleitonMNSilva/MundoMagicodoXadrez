@@ -108,3 +108,8 @@ Referência funcional: ChessKid, relatórios e planejador de aulas. Painel local
 
 ### v33 — Peão Valente, tutor de descobertas
 Desenvolvimento atual assistido por ChatGPT. Tutor local ampliado com dez tópicos, recompensas compartilhadas, incentivo e orientações de segurança. Créditos históricos preservados como registro da origem. Não é IA generativa; perguntas abertas universais exigem servidor seguro, controles infantis e autorização adequada. Sintaxe verificada; teste no navegador pendente.
+
+
+### Versão 84 — identidade vocal do Peão Valente
+
+A apresentação e os quinze resumos de xadrez usam gravações da mesma voz original já aprovada no ElevenLabs (voz `2SkYIfyzuRTrp5E5AUcL`, modelo `eleven_v4`). `voz-peao84.js` associa apenas resumos pertinentes às respostas. O tutor nunca usa `speechSynthesis`, nem transmite perguntas para um serviço externo. Uma resposta não gravada permanece em texto. O leitor opcional do aparelho fica identificado separadamente como recurso de acessibilidade, sem representar a voz do personagem. A Arena oferece os resumos gravados quando há regra pertinente. Não se deve colocar uma chave de API de voz no JavaScript público: resposta falada livre exige um serviço protegido, limites de uso e implantação segura. Nenhum crédito adicional é necessário para a versão 84.

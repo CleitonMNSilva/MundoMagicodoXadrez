@@ -222,61 +222,43 @@ const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false,voiceRun=0;
 const greeting="Oi! Sou o Peão Valente. O que você quer descobrir? Escreva uma pergunta ou escolha uma aqui embaixo.";
 const listen=$("tutor-listen"),notice=$("tutor-status");
-let utterance=null,lastReply="",watchdog;
-function readAnswer(text,manual=false){
-  if(manual)document.dispatchEvent(new Event("mmx-stop-experience"));
-  lastReply=text;
-  stop();
-  listen.hidden=false;
-  if(!manual)return;
-  const engine=window.speechSynthesis;
-  const unavailable=()=>{stop();notice.textContent="Não consegui falar. Confira o volume e a voz em português do aparelho. Toque em Ler para tentar de novo."};
-  if(!engine||!window.SpeechSynthesisUtterance){unavailable();return}
-  try{
-    document.dispatchEvent(new Event("mmx-stop-character"));
-    const run=voiceRun;
-    const spoken=text.replace(/[⭐🎉♟️]/gu," ").replace(/→/g," para ").replace(/\b([a-h])([1-8])\b/gi,"$1 $2");
-    const u=new window.SpeechSynthesisUtterance(spoken);
-    const voices=engine.getVoices().filter(v=>/^pt[-_]br$/i.test(v.lang));
-    u.lang="pt-BR";u.rate=0.93;
-    const local=voices.find(v=>v.localService);
-    if(local)u.voice=local;
-    utterance=u;
-    restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;
-    if(restoreMusic)backgroundMusic.pause();
-    listen.textContent="⏹ Parar";
-    box.classList.add("speaking");
-    u.onend=()=>{if(run===voiceRun)stop()};
-    u.onerror=()=>{if(run===voiceRun)unavailable()};
-    u.onstart=()=>{if(run===voiceRun){clearTimeout(watchdog);watchdog=setTimeout(u.onerror,Math.max(60000,text.length*200))}};
-    watchdog=setTimeout(u.onerror,12000);
-    if(engine.paused)engine.resume();
-    engine.speak(u);
-  }catch{unavailable()}
+let lastReply="",lastGuide=null,playingVoice=false,watchdog;
+function voiceState(){
+  listen.hidden=!lastGuide;
+  listen.textContent=playingVoice?"⏹ Parar voz do Peão":"🔊 Ouvir resumo: "+(lastGuide?.topic||"");
+  notice.textContent=lastReply?(lastGuide?"Resumo gravado na voz original. A resposta completa está na conversa.":"Esta resposta ainda está disponível apenas em texto."):"";
 }
-listen.onclick=()=>utterance?stop():readAnswer(lastReply||greeting,true);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+function readAnswer(text,manual=false){
+  stop();lastReply=text;lastGuide=window.mmxVoiceGuide?.forReply(text)||null;voiceState();
+  if(manual&&lastGuide)playRecorded(lastGuide.src,false);
+}
 function stop(){
-  voiceRun++;
-  clearTimeout(watchdog);
-
-  if(utterance){utterance=null;window.speechSynthesis.cancel()}
-  listen.textContent="▶ Ler com a voz do aparelho";
-  notice.textContent="";
+  voiceRun++;clearTimeout(watchdog);playingVoice=false;
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
   box.classList.remove("speaking");
   $("tutor-apresentacao").textContent="🔊 Voz do Peão · apresentação";
   if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}
+  voiceState();
 }
-function playIntro(){
-  if(box.hidden||!recordedVoice)return;
-  stop();document.dispatchEvent(new Event("mmx-stop-character"));const run=voiceRun;
+function playRecorded(src,intro=false){
+  if(!recordedVoice||!src)return;
+  document.dispatchEvent(new Event("mmx-stop-experience"));
+  document.dispatchEvent(new Event("mmx-stop-character"));
+  stop();const run=voiceRun;
   restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();
-  box.classList.add("speaking");
-  $("tutor-apresentacao").textContent="⏹ Parar apresentação";
-  recordedVoice.currentTime=0;recordedVoice.play().catch(()=>{if(run===voiceRun)stop();});
+  playingVoice=true;box.classList.add("speaking");
+  if(intro){$("tutor-apresentacao").textContent="⏹ Parar apresentação";listen.hidden=!lastGuide;}
+  else voiceState();
+  // A mesma mídia reproduz apenas os áudios gravados do personagem, nunca o TTS do navegador.
+  recordedVoice.src=src;recordedVoice.currentTime=0;
+  const failed=()=>{if(run===voiceRun){stop();notice.textContent="A gravação não abriu. Você ainda pode ler a resposta."}};
+  watchdog=setTimeout(failed,45000);
+  recordedVoice.play().catch(failed);
 }
-if(recordedVoice){recordedVoice.addEventListener("ended",()=>{if(!utterance)stop()});recordedVoice.addEventListener("error",()=>{if(!utterance)stop()});}
+listen.onclick=()=>playingVoice?stop():lastGuide&&playRecorded(lastGuide.src,false);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+function playIntro(){if(box.hidden)return;playRecorded(window.mmxVoiceGuide?.intro,true);}
+if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",()=>{if(playingVoice){stop();notice.textContent="Não consegui abrir a gravação original."}});}
 document.addEventListener("mmx-stop-tutor",stop);
 document.addEventListener("mmx-peao-intro",playIntro);
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d;}
@@ -284,7 +266,7 @@ function buttons(items){chips.replaceChildren();chips.hidden=!items.length;items
 function menu(){buttons([]);}
 function reply(t){
   add(t,"b");
-  if(t!==greeting)readAnswer(t);
+  if(t!==greeting)readAnswer(t,true);
   const avatar=box.querySelector(".tutor-head img");
   if(!box.classList.contains("speaking")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     avatar?.animate?.([{transform:"translateY(0)"},{transform:"translateY(-4px) rotate(-5deg)"},{transform:"translateY(0)"}],{duration:380,easing:"ease-out"});

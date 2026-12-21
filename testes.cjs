@@ -93,6 +93,8 @@ const setInterval=()=>{}
 let played="";class Audio{constructor(src){this.src=src}play(){played=this.src;return Promise.resolve()}pause(){}}
 document.dispatchEvent=()=>{}
 eval(read("biblioteca.js"))
+eval(read("voz-peao84.js"))
+const peaoAudio=ids["audio-peao"]; const originalClips=[];peaoAudio.play=function(){this.paused=false;originalClips.push(this.src);return Promise.resolve()};peaoAudio.pause=function(){this.paused=true};
 eval(cut("function Board(","function slide")+cut("const IMG=", "var SOM")+cut("let answerCurrentBoard=", " document.addEventListener(\"visibilitychange\",()=>{if(!document.hidden){lastT")+ "})();")
 ids.dois.click()
 const tap=s=>ids.pg.children[(8-s[1])*8+"abcdefgh".indexOf(s[0])].click()
@@ -120,23 +122,26 @@ assert.match(perguntar("e ele pode voltar?"),/Sim/)
 console.log('Prática e conversa ok')
 let said=[],cancelled=0
 window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}}
-window.speechSynthesis={getVoices:()=>[{localService:true,lang:"pt-BR"}],cancel(){cancelled++},speak(u){said.push(u);u.onstart()}}
+window.speechSynthesis={getVoices:()=>[{localService:true,lang:"pt-BR",name:"Voz feminina do Android"}],cancel(){cancelled++},speak(u){said.push(u);u.onstart()}}
 const bishop=perguntar("Quero saber como anda o bispo")
 assert.match(bishop,/diagonal/)
 assert.equal(said.length,0)
-ids["tutor-listen"].click()
-assert.equal(said[0].text,bishop)
-assert.equal(said[0].lang,"pt-BR")
-ids["tutor-listen"].click()
-assert.equal(cancelled,1)
+assert.equal(originalClips.at(-1),"narracao-aula-4.mp3?v=81")
+assert.match(ids["tutor-status"].textContent,/Resumo gravado/)
+ids["tutor-listen"].click();assert(peaoAudio.paused)
+ids["tutor-listen"].click();assert.equal(originalClips.at(-1),"narracao-aula-4.mp3?v=81")
 perguntar("Como o peão anda?")
-assert.equal(said.length,1)
+assert.equal(originalClips.at(-1),"narracao-aula-1.mp3?v=81")
+const number=originalClips.length;
 perguntar("me chamo Ana")
-ids["tutor-listen"].click()
-assert.doesNotMatch(said.at(-1).text,/Ana/)
-ids["tutor-close"].click()
-assert.equal(ids.pb.hidden,true)
-console.log("Leitura opcional, parada e privacidade ok")
+assert.equal(originalClips.length,number);assert(ids["tutor-listen"].hidden)
+assert.match(ids["tutor-status"].textContent,/apenas em texto/)
+assert.equal(said.length,0);assert.equal(cancelled,0)
+ids.pb.hidden=false;ids["tutor-apresentacao"].click();assert.equal(originalClips.at(-1),window.mmxVoiceGuide.intro)
+ids["tutor-close"].click();assert(peaoAudio.paused);assert.equal(ids.pb.hidden,true)
+assert.equal(window.mmxVoiceGuide.forArena('x1').number,4);assert.equal(window.mmxVoiceGuide.forArena('x2').number,5);assert.equal(window.mmxVoiceGuide.forArena('p1'),null)
+assert.equal(window.mmxVoiceGuide.forReply('Você pode mover o bispo de c1 para f4.'),null)
+console.log("Voz original: resumo gravado, privacidade, parada e bloqueio total de voz feminina do Android no tutor aprovados")
 // Professor contextual: perguntas abertas e jogadas conferidas no tabuleiro real.
 location.hash='#jogar';
 ids.dois.click();

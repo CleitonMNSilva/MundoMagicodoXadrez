@@ -63,7 +63,7 @@
   try{if(engine.paused)engine.resume();engine.speak(u);return true}catch{finish(true);return false}
  }
  function save(){try{localStorage.setItem('mmx-senses-v1',JSON.stringify({narration:enabled}))}catch{}}
- function updateControls(){for(const b of controls){const text=enabled&&activated?'🔇 Pausar leitura':'🔊 Ouvir instruções';if(b.textContent!==text)b.textContent=text;b.setAttribute('aria-pressed',String(enabled&&activated));}}
+ function updateControls(){for(const b of controls){const text=enabled&&activated?'🔇 Pausar leitor do aparelho':'🔊 Leitor do aparelho';if(b.textContent!==text)b.textContent=text;b.setAttribute('aria-pressed',String(enabled&&activated));}}
  function initAudio(){
   if(!effects())return;
   try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio??=new AC();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}
@@ -82,7 +82,7 @@
  function activate(){activated=true;enabled=true;updateControls();initAudio();}
  const targets=[
   ['#escolinha-pratica','#escola-instrucao'],['#jogar','#coach-text'],['#quiz','#qq'],['#aventura','#missao-texto'],
-  ['#matrix-lab','#matrix-world .scene h3,#matrix-world .scene p'],['#logica','#rc-peao,#logic-world .scene h3,#logic-world .scene p'],
+  ['#matrix-lab','#matrix-world .scene h3,#matrix-world .scene p'],['#logica','#logic-world .scene h3,#logic-world .scene p'],
   ['#financas','#finance-world .scene h3,#finance-world .scene p'],
   ['#historias','#say'],['#historia','#wheat-story,#wheat-question'],
   ['#reino','.q .bal'],['#pecas','.card p'],
@@ -94,7 +94,7 @@
  function addControls(){
   for(const [sel,selectors] of targets){
    const root=doc.querySelector(sel);if(!root)continue;
-   const b=doc.createElement('button');b.type='button';b.className='mmx-narration';b.textContent='🔊 Ouvir instruções';b.setAttribute('aria-pressed','false');b.title='Leitura opcional com a voz em português do aparelho';
+   const b=doc.createElement('button');b.type='button';b.className='mmx-narration';b.textContent='🔊 Leitor do aparelho';b.setAttribute('aria-pressed','false');b.title='Acessibilidade: leitor do próprio aparelho, não é a voz do Peão Valente';
    const host=sel==='#escolinha-pratica'?$('escola-instrucao'):root.querySelector('h2,h3')||root.firstElementChild;if(!host)continue;
    host.insertAdjacentElement('afterend',b);controls.push(b);
    b.onclick=()=>{
