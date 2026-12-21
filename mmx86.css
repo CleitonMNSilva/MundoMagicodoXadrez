@@ -47,3 +47,70 @@ body.mmx-v86>nav[aria-label="Navegação principal"]>a.mmx-navbrand{width:auto!i
 body.mmx-v86>nav[aria-label="Navegação principal"]>a.mmx-navprofile{width:auto!important;flex:0 0 auto;font-size:13px;white-space:nowrap;padding:8px 11px!important;min-height:40px}
 body.mmx-v86 .avatar-picture{box-sizing:border-box}
 #personalizar-reino .avatar-preview .mmx-actions{justify-content:center}
+
+/* v87 — a escolha inicia a partida, sem cartões ou mascote sobre o tabuleiro. */
+#jogar.mmx-match-ready:not(.mmx-match-active) .play{display:none}
+#jogar.mmx-match-active .mmx-match-choice{display:none!important}
+#jogar .mmx-match-toolbar[hidden],#jogar #mmx-match-resume[hidden]{display:none!important}
+.mmx-match-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:0 auto 8px;scroll-margin-top:80px}
+.mmx-match-heading{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}.mmx-match-heading strong{font-size:clamp(14px,3.7vw,18px)}
+.mmx-match-toolbar button{font-size:12px;min-height:33px;padding:6px 9px;border:1px solid #c5c7da;border-radius:8px;box-shadow:none;background:white;color:var(--ink);cursor:pointer}
+#jogar #mmx-match-resume{display:block;margin:12px auto}
+#jogar.mmx-match-active .clk[style*="visibility: hidden"],#jogar.mmx-match-active .clk[style*="visibility:hidden"]{display:none}
+body.mmx-v86[data-mmx-page="jogar"]:has(#jogar.mmx-match-active) #pf{display:none!important}
+#jogar.mmx-match-active #pg:focus{outline:none}
+@media(max-width:640px){
+ body.route-ready > #jogar.mmx-match-active{padding:8px 10px!important}
+ #jogar.mmx-match-active .play{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
+ #jogar.mmx-match-active .pwrap{width:min(100%, 540px, max(180px,calc(100dvh - 195px - env(safe-area-inset-bottom,0px))))!important;min-width:0;gap:4px}
+ #jogar.mmx-match-active #pg{width:100%!important;max-width:100%;height:auto;aspect-ratio:1/1}
+ #jogar.mmx-match-active .pside{width:100%;min-width:0}
+ .mmx-match-toolbar{margin-bottom:6px;min-height:34px}
+ .mmx-match-toolbar button{font-size:11px}
+ .mmx-match-heading{gap:2px 6px}
+ .mmx-match-heading strong{font-size:13px}
+}
+/* Avatars: layered original artwork, each style uses its own geometry and texture. */
+.avatar-v87{isolation:isolate;border-radius:27%;background:radial-gradient(circle at 50% 35%,#fff9,transparent 70%),var(--avatar-bg)}
+.avatar-picture.avatar-thumb{--sz:64px;border-radius:14px;box-shadow:none;border:1px solid #fff}
+.a87-art{position:absolute;inset:0;overflow:hidden}.a87-art>*{position:absolute;box-sizing:border-box}
+.a87-hair{background-color:var(--hair);display:block;box-shadow:inset 0 -.8px 2px #0003}
+.a87-hair.smooth{border-radius:48% 48% 34% 34%;background-image:repeating-linear-gradient(102deg,transparent 0 13%,#fff1 16%,transparent 19% 29%),radial-gradient(ellipse at 35% 8%,#fff2,transparent 70%)}
+.a87-hair.wave{border-radius:48% 40% 48% 35%;background-image:repeating-radial-gradient(ellipse at 60% 20%,transparent 0 16%,#0002 18% 22%,#fff2 24%,transparent 26% 34%)}
+.a87-hair.curl{border-radius:50%;background-image:radial-gradient(circle at 40% 37%,#fff2 0 10%,transparent 12% 24%,#0003 27% 34%,#ffffff28 36% 42%,transparent 45%);box-shadow:inset -1px -1px 2px #0006}
+.a87-hair.coil{border-radius:50%;background-image:radial-gradient(circle at 40% 36%,#fff2 0 13%,transparent 20% 37%,#0004 62%,transparent 76%);box-shadow:inset 0 -1px 1px #0004}
+.a87-hair.braid{border-radius:50% 50% 25% 25%;background-image:repeating-linear-gradient(38deg,#fff2 0 3%,transparent 4% 7%,#0004 8% 10%,transparent 11% 14%);border-bottom:2px solid #dea84a}
+.a87-hair.loc{border-radius:40% 40% 47% 47%;background-image:repeating-linear-gradient(15deg,transparent 0 6%,#0003 7% 9%,#fff1 10% 12%);box-shadow:inset -1px 0 3px #0005}
+.a87-hair.buzz{border-radius:50% 50% 25% 25%;background-image:radial-gradient(#fff3 13%,transparent 24%);background-size:5% 10%;opacity:.9}
+.a87-body{top:69%;left:11%;width:78%;height:38%;border-radius:42% 42% 0 0;background:linear-gradient(110deg,#0002,transparent 45%,#fff3),var(--outfit)}
+.a87-neck{top:60%;left:39%;width:22%;height:18%;border-radius:35%;background:linear-gradient(0deg,#0001,transparent),var(--skin)}
+.a87-ears{top:39%;left:18%;width:64%;height:17%;border-radius:48%;background:var(--skin);box-shadow:inset 0 -2px 3px #0002}
+.a87-face{top:24%;left:23%;width:54%;height:48%;border-radius:47% 47% 45% 45%;background:radial-gradient(circle at 40% 29%,#fff2,transparent 75%),var(--skin);box-shadow:inset 0 -2px 4px #0002}
+.a87-face.face-round{left:21%;width:58%;border-radius:48% 48% 49% 49%}.a87-face.face-square{border-radius:42% 42% 30% 30%}.a87-face.face-heart{border-radius:50% 50% 60% 60%;clip-path:polygon(0 0,100% 0,100% 65%,80% 91%,50% 100%,20% 91%,0 65%)}
+.a87-face>span{position:absolute;box-sizing:border-box}.a87-eye{width:19%;height:23%;top:31%;background:radial-gradient(circle at 52% 42%,#fff 0 8%,#18151d 11% 30%,var(--iris) 32% 51%,#fdfaf5 54%);border-radius:50%;border-top:1px solid #271f24}.a87-eye.left{left:17%}.a87-eye.right{right:17%}.eyes-almond .a87-eye{height:17%;top:34%;border-radius:65% 30%}.eyes-almond .a87-eye.right{border-radius:30% 65%}.eyes-soft .a87-eye{height:15%;top:36%;border-radius:50%}
+.a87-nose{left:44%;top:48%;width:12%;height:15%;background:#0002;border-radius:55% 55% 40% 40%;box-shadow:inset 0 -1px 1px #0002}.nose-small .a87-nose{left:47%;width:7%;height:10%}.nose-wide .a87-nose{left:39%;width:22%;height:15%}
+.a87-mouth{left:35%;top:71%;width:30%;height:12%;border-bottom:2px solid #752f3a;border-radius:0 0 50% 50%}.lips-small .a87-mouth{left:39%;width:22%;height:9%}.lips-full .a87-mouth{left:30%;width:40%;height:14%;border-bottom:3px solid #9c5860}.exp-happy .a87-mouth{border:0;background:linear-gradient(#fff 0 26%,#6f2935 27% 100%);height:15%}.exp-wink .a87-eye.right{height:5%;top:41%;background:#35282b;border:0}
+.a87-mark{pointer-events:none}.detail-freckles .a87-mark{top:57%;left:12%;width:76%;height:16%;background-image:radial-gradient(#753a29 14%,transparent 20%);background-size:15% 50%;opacity:.65}.detail-mole .a87-mark{top:69%;left:77%;width:5%;height:5%;border-radius:50%;background:#3b2724}.detail-vitiligo .a87-mark{top:38%;left:1%;width:30%;height:43%;border-radius:27% 60% 34% 48%;background:color-mix(in srgb,var(--skin) 25%,#ffe0c4);opacity:.85;z-index:-1}.detail-vitiligo{isolation:isolate}
+.a87-glasses{top:39%;left:29%;width:42%;height:15%;display:flex;justify-content:space-between;align-items:center}.a87-glasses::after{content:"";position:absolute;width:16%;height:2px;background:#302b3c;left:42%;top:41%}.a87-glasses i{width:43%;height:100%;border:2px solid #302b3c;border-radius:50%;background:#fff2}.a87-glasses.squareglasses i{border-radius:20%}
+.a87-hearing{top:43%;left:77%;width:7%;height:12%;border:2px solid #58b5d1;border-radius:60%;background:#e3f5fc}
+.a87-headwear.headband{top:25%;left:22%;width:56%;height:7%;border-radius:50%;background:var(--outfit);box-shadow:0 1px 3px #0002}
+.a87-headwear.cap{left:17%;top:8%;width:66%;height:24%;border-radius:60% 60% 12% 12%;background:var(--outfit)}.a87-headwear.cap::after{content:"";position:absolute;top:74%;left:4%;width:95%;height:30%;border-radius:50%;background:color-mix(in srgb,var(--outfit),#111 22%)}
+.a87-headwear.scarf{left:15%;top:8%;width:70%;height:34%;border-radius:50% 50% 15% 15%;background:linear-gradient(25deg,#0002,transparent),var(--outfit)}.a87-headwear.scarf::after{content:"";position:absolute;left:78%;top:65%;width:20%;height:165%;border-radius:0 0 30% 30%;background:var(--outfit)}
+.a87-accessory{font-size:calc(var(--sz)*.21);line-height:1;left:39%;top:1%}.a87-accessory.flower,.a87-accessory.star{left:70%;top:14%;font-size:calc(var(--sz)*.18)}
+.a87-badge{left:64%;top:79%;width:16%;aspect-ratio:1;border-radius:50%;background:#f7e095;color:#35304b;display:grid;place-items:center;font-size:calc(var(--sz)*.11)}
+.avatar-tiny .a87-glasses i,.avatar-thumb .a87-glasses i{border-width:1px}.avatar-tiny .a87-mouth,.avatar-thumb .a87-mouth{border-bottom-width:1px}
+.avatar-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.avatar-preset{display:grid;place-items:center;padding:5px;background:#fff;border:1px solid #d9dbeb;border-radius:12px;min-width:0;cursor:pointer}
+.avatar-hairstyles{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:6px}.avatar-hairstyles .avatar-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px 3px;min-width:0;white-space:normal;line-height:1.2}.avatar-hairstyles .avatar-choice.chosen{padding:5px 2px}.avatar-hair-thumb{display:block}
+.avatar-choice.swatch .avatar-swatch{width:20px;height:20px;border-radius:50%;outline:1px solid #0002}
+#personalizar-reino .avatar-preview #mmx-avatar-live{grid-row:span 2}
+@media(max-width:640px){
+ .avatar-editor{gap:12px}
+ .avatar-preview{position:sticky;top:59px;z-index:5;background:white;padding:8px;border:1px solid #e5e4ed;border-radius:12px;box-shadow:0 3px 9px #17243212}
+ .avatar-preview .avatar-large{--sz:94px}
+ .avatar-preview strong{font-size:15px}
+ #personalizar-reino .avatar-preview .mmx-actions{justify-content:start;gap:5px}
+ .avatar-preview .mmx-btn{font-size:11px;padding:5px 7px;min-height:33px}
+ .avatar-picture.avatar-thumb{--sz:54px}
+ .avatar-hairstyles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .avatar-preset{padding:4px 1px}
+}
