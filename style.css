@@ -175,7 +175,7 @@ img{max-width:100%}
 #adultos{max-width:1100px;margin-inline:auto;color:#233b4b}#adultos .adult-hero{background:linear-gradient(120deg,#173f47,#28665a);color:white;border-radius:22px;padding:clamp(22px,5vw,42px);margin-bottom:18px;text-align:left}#adultos .adult-hero h2{color:white;text-align:left;margin:8px 0}#adultos .adult-hero p{color:#fff;background:none;margin:0;text-align:left}#adultos .adult-kicker{font-size:.75rem;letter-spacing:.13em;font-weight:800;color:#e6d6a0}#adultos .adult-panel{background:#fff;border:1px solid #dce6e4;border-radius:18px;padding:clamp(16px,3vw,25px);margin-bottom:16px;box-shadow:0 4px 14px #183e4510;text-align:left}#adultos h3{margin:0 0 10px;color:#173f47}#adultos .adult-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}#adultos .adult-heading span,#adultos small{font-size:.85rem;color:#526570}#adultos .adult-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}#adultos .adult-stats article{background:#f2f7f6;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px}#adultos .adult-stats strong{font-size:2rem;color:#215c4c}#adultos progress{width:100%;height:12px;accent-color:#28785c}#adultos .adult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#adultos .adult-steps{padding-left:24px;margin:14px 0}#adultos .adult-steps li{margin-bottom:12px}#adultos .adult-link{color:#17674d;font-weight:800}#adultos .adult-award{border-left:5px solid #c49b40}#adultos .adult-settings summary{cursor:pointer;font-weight:700}#adultos #limpar-progresso{background:#fff;color:#a52d36;border:1px solid #a52d36;box-shadow:none;margin-top:12px}#adultos #certificado[hidden]{display:none!important}@media(max-width:650px){#adultos .adult-grid,#adultos .adult-stats{grid-template-columns:1fr}#adultos .adult-stats strong{font-size:1.6rem}}
 
 /* Celebração de conquistas v12 */
-.victory-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#10263dc9;padding:20px;box-sizing:border-box;animation:victory-fade 4.6s both}.victory-overlay canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.victory-panel{position:relative;z-index:1;text-align:center;color:#fff;max-width:95%;text-shadow:0 2px 8px #0008}.victory-panel strong{display:block;font-size:clamp(26px,6vw,48px);color:#ffe395}.victory-panel p{font-size:clamp(18px,4vw,28px);color:white;background:none;margin:8px 0 20px}.victory-medal{font-size:clamp(100px,25vw,220px);line-height:1.2;filter:drop-shadow(0 0 28px #ffce57aa);animation:victory-medal 4.6s both}.victory-panel button{margin:auto}@keyframes victory-medal{0%{transform:scale(.15);opacity:0}15%{transform:scale(1.18);opacity:1}25%,75%{transform:scale(1)}90%{transform:scale(.8)}100%{transform:scale(.15);opacity:0}}@keyframes victory-fade{0%,100%{opacity:0}8%,90%{opacity:1}}@media(prefers-reduced-motion:reduce){.victory-overlay,.victory-medal{animation:none}.victory-overlay canvas{display:none}}
+.victory-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#10263dc9;padding:20px;box-sizing:border-box;animation:victory-fade 4.6s both}.victory-overlay canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.victory-panel{position:relative;z-index:1;text-align:center;color:#fff;max-width:95%;text-shadow:0 2px 8px #0008}.victory-panel strong{display:block;font-size:clamp(26px,6vw,48px);color:#ffe395}.victory-panel p{font-size:clamp(18px,4vw,28px);color:white;background:none;margin:8px 0 20px}.victory-medal{font-size:clamp(100px,25vw,220px);line-height:1.2;filter:drop-shadow(0 0 28px #ffce57aa);animation:victory-medal 4.6s both}.victory-panel button{margin:auto}@keyframes victory-medal{0%{transform:scale(.15);opacity:0}15%{transform:scale(1.18);opacity:1}25%,75%{transform:scale(1)}90%{transform:scale(.8)}100%{transform:scale(.15);opacity:0}}@keyframes victory-fade{0%{opacity:0;visibility:visible}8%,90%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){.victory-overlay,.victory-medal{animation:none}.victory-overlay canvas{display:none}}
 
 .victory-panel button:focus-visible{outline:3px solid #ffe395;outline-offset:4px}
 
@@ -396,13 +396,13 @@ img{max-width:100%}
 #pb #tutor-listen[hidden]{display:none}
 
 /* v81: rolagem previsível; a área interativa não se desloca com o toque. */
-html{scroll-behavior:auto;overscroll-behavior-y:none;overflow-anchor:none}
+html{scroll-behavior:auto;overscroll-behavior-y:auto;overflow-anchor:none}
 body{min-height:100svh}
 body>section:not([hidden]){overflow-anchor:none}
-.bd,.board,.robot-grid,.tiles{touch-action:none;overscroll-behavior:contain;overflow-anchor:none}
-.bd [role=button],.board button,.robot-grid button,.tiles button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bd,.board,.robot-grid,.tiles{touch-action:manipulation;overscroll-behavior:auto;overflow-anchor:none}
+.bd [role=button],.board button,.robot-grid button,.tiles button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .escola-aulas{scroll-snap-type:none}
-#escola-resposta{min-height:4.25em;max-height:4.25em;overflow:auto;overscroll-behavior:contain;margin:8px 0;scrollbar-width:thin}
+#escola-resposta{min-height:2em;max-height:none;overflow:visible;overscroll-behavior:auto;margin:6px 0}#escola-resposta:empty{min-height:0;margin:0}
 #escola-audio-status{display:block;min-height:1.3em;font-size:.78rem}
 #escola-audio-status:empty{visibility:hidden}
 .escola-aula header{position:relative}
@@ -417,6 +417,12 @@ body>section:not([hidden]){overflow-anchor:none}
  #escola-board{width:min(100%,calc(100svh - 180px));margin-inline:auto}
  .escola-aula header .cinema-btn,#escola-ouvir-regra{padding:.5rem .8rem;font-size:.9rem;min-height:44px;margin:.15rem .2rem .15rem 0}
  #escola-resposta{font-size:.95rem;line-height:1.25}
- .escola-acoes{min-height:112px}
+ .escola-acoes{min-height:0}
  .escola-aula header p{margin:.3rem 0 .4rem}
 }
+
+/* v83: o tabuleiro aceita o gesto de rolagem; toques breves continuam jogadas. */
+.bd{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));grid-auto-rows:0;aspect-ratio:1/1;min-width:0;min-height:0}
+#escola-board{max-width:100%;height:auto}
+#escola-voltar{min-height:44px;background:transparent;border:1px solid #759069;color:#254b32;border-radius:12px;padding:.55rem .85rem;font-weight:700;cursor:pointer;margin:8px 0}
+@media(pointer:coarse){#pf{touch-action:manipulation;cursor:pointer}#pb #pl{overscroll-behavior-y:auto}}

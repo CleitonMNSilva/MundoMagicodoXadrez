@@ -62,6 +62,7 @@ console.log((()=>{
     click("exemplo");
     const hint=window.mmxPeaoContext.answer("dica",()=>null);expect(!!hint,"hint");const view=()=>Array.from(board.querySelectorAll("img"),p=>[p.dataset.p,p.style.top,p.style.left].join()).sort().join();
     const shown=view(); click("seguir");
+    if(i===3){assert.match(window.mmxSchoolHelp("posso mover de c1 para f4"),/cumpre o objetivo/);assert.match(window.mmxSchoolHelp("posso mover de c1 para c4"),/não cumpre o objetivo/);assert.match(window.mmxSchoolHelp("que peca movo nesta aula"),/c1/);}
     window.filmeAula=(n,l,play)=>{assert.equal(n,i);assert.equal(l.demo.from+l.demo.dest,demo[i]);play()};ids["cinema-lesson"].click();
     for(const m of [demo[i],solo[i]]){
      tap(m.slice(0,2));tap("h6");expect(el("seguir").hidden,"wrong "+i);

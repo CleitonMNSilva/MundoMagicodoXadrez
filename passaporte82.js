@@ -5,7 +5,7 @@ let store;try{store=localStorage}catch{store={getItem:()=>null,setItem:()=>{thro
 const fmt=n=>n.toLocaleString('pt-BR'),el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const icons={xadrez:'♞',estrategia:'♜',logica:'🧩',matematica:'∑',programacao:'⌘',financas:'◉'};
 const links={xadrez:['Praticar no tabuleiro','index.html#escola'],estrategia:['Praticar aberturas','escolinha-guiada.html'],logica:['Reino da lógica','index.html#logica'],matematica:['Laboratório de matrizes','index.html#matrix-lab'],programacao:['Desafio do robô','index.html#logica'],financas:['Vila financeira','index.html#financas']};
-let d=P.load(store),active=null,position=null,selected=-1,turn=0,usedHint=false,hadError=false,done=false,timer=0,epoch=0,mateStep=false,shownHint=false;
+let d=P.load(store),active=null,position=null,selected=-1,turn=0,usedHint=false,hadError=false,done=false,timer=0,epoch=0,mateStep=false,shownHint=false,hintCount=0;
 const skillItems=k=>bank.filter(x=>x.skill===k),solved=item=>!!d.results[item.id]?.first;
 function saved(ok){if(!ok)$('storage').hidden=false;}
 function load(){d=P.load(store);return P.snapshot(store,d);}
@@ -58,7 +58,7 @@ function nextItem(){
  const trail=[...group.slice(idx+1),...group.slice(0,idx+1)];return trail.find(x=>!solved(x))||(level==='auto'?P.suggested(d,bank):trail[0])||bank[0];
 }
 function open(item,focus=false){
- clearTimeout(timer);epoch++;window.mmxExperience?.stop();active=item;position=item.position?E.position(item.position):null;selected=-1;turn=0;usedHint=false;hadError=false;done=false;mateStep=false;shownHint=false;
+ clearTimeout(timer);epoch++;window.mmxExperience?.stop();active=item;position=item.position?E.position(item.position):null;selected=-1;turn=0;usedHint=false;hadError=false;done=false;mateStep=false;shownHint=false;hintCount=0;
  $('challenge-meta').textContent=P.SKILLS[item.skill]+' · Nível '+item.level+(solved(item)?' · Revisão':'');
  $('challenge-title').textContent=item.title;$('challenge-task').textContent=item.prompt;$('challenge-code').hidden=!item.code;$('challenge-code').textContent=item.code||'';
  $('challenge-feedback').textContent='';$('hint').disabled=false;$('next').hidden=true;$('challenge-board').hidden=!position;
@@ -97,7 +97,7 @@ function validGoal(s,m){
 }
 function drawBoard(){
  if(!position)return;const board=$('challenge-board'),legal=done?[]:E.legal(position),targets=legal.filter(m=>m.f===selected).map(m=>m.t);
- const hinted=shownHint?legal.filter(m=>validGoal(position,m)).map(m=>m.f):[];
+ const goals=shownHint?legal.filter(m=>validGoal(position,m)):[];const hinted=goals.flatMap(m=>hintCount>=3?[m.f,m.t]:[m.f]);
  const nodes=position.b.map((p,i)=>{
   const b=el('button',undefined,((i%8+(i>>3))%2?'dark':'light'));b.type='button';b.dataset.square=E.coord(i);b.disabled=done;
   if(selected===i)b.classList.add('selected');if(targets.includes(i))b.classList.add('legal');if(hinted.includes(i))b.classList.add('hint');
@@ -116,7 +116,7 @@ function tap(i){
  if(!moves.length){error('Esse movimento não é legal. Confira os destinos marcados e proteja o rei.');return;}
  const m=moves.find(m=>m.promotion==='Q')||moves[0];
  if(!validGoal(position,m)){error('É um lance legal, mas ainda não cumpre o objetivo. Observe a posição e tente outra casa.');return;}
- position=E.make(position,m);selected=-1;shownHint=false;
+ position=E.make(position,m);selected=-1;shownHint=false;hintCount=0;
  if(active.goal==='mate2'&&!mateStep){
   mateStep=true;turn=1;drawBoard();$('challenge-task').textContent='Boa primeira jogada! Veja a resposta preta e encontre o xeque-mate.';
   $('challenge-feedback').textContent='O primeiro lance força mate. Agora as pretas respondem.';
@@ -126,13 +126,18 @@ function tap(i){
  }
  success();drawBoard();
 }
-$('hint').onclick=()=>{if(done||turn)return;usedHint=true;shownHint=true;$('challenge-feedback').textContent=mateStep?'Procure uma jogada de dama que dê xeque e não deixe nenhuma fuga.':active.hint;if(position)drawBoard();};
-$('listen').onclick=()=>window.mmxExperience?.speech($('challenge-task').textContent+(active.code?' '+active.code:''),{manual:true,onError:()=>{$('challenge-feedback').textContent='A leitura em voz alta não está disponível neste aparelho. Você pode continuar usando o texto.'}});
+$('hint').onclick=()=>{
+ if(done||turn)return;usedHint=true;hintCount++;
+ let advice=mateStep?'Procure uma jogada de dama que dê xeque e não deixe nenhuma fuga.':active.hint;
+ if(position&&hintCount>=2){shownHint=true;const m=E.legal(position).find(m=>validGoal(position,m));if(m){const from=E.coord(m.f),to=E.coord(m.t);advice+=' '+(hintCount>=3?'Experimente '+from+' → '+to+'.':'Observe a peça destacada em '+from+'.');}drawBoard();}
+ $('challenge-feedback').textContent='Peão Valente: '+advice;
+};
+$('listen').onclick=()=>window.mmxExperience?.speech(($('challenge-feedback').textContent||$('challenge-task').textContent)+(active.code&&!$('challenge-feedback').textContent?' '+active.code:''),{manual:true,onError:()=>{$('challenge-feedback').textContent='A leitura em voz alta não está disponível neste aparelho. Você pode continuar usando o texto.'}});
 $('next').onclick=()=>open(nextItem(),true);
 $('difficulty').onchange=()=>open(recommendation(),false);
 for(const b of $('styles').querySelectorAll('button'))b.onclick=()=>{saved(P.setMode(store,b.dataset.mode));drawDashboard();$('style-status').textContent='Visual salvo. Suas conquistas continuam as mesmas.';};
 $('download').onclick=()=>{
- const s=load(),r={versao:82,registradoEm:new Date().toISOString(),estilo:d.mode,nivel:P.LEVELS[P.rank(d)],conquistas:s,resultados:d.results,partidas:d.games,historico:d.history};
+ const s=load(),r={versao:83,registradoEm:new Date().toISOString(),estilo:d.mode,nivel:P.LEVELS[P.rank(d)],conquistas:s,resultados:d.results,partidas:d.games,historico:d.history};
  const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=el('a');a.download='passaporte-mundo-magico.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 window.addEventListener('storage',()=>{drawDashboard();list();});

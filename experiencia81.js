@@ -8,7 +8,7 @@
  const engine=window.speechSynthesis, controls=[];
  const effects=()=>read().effects!==false;
  const isVisible=el=>!!el&&!el.closest('[hidden]')&&el.getClientRects().length>0;
- const topBar=()=>{const nav=doc.querySelector('body > nav');return nav&&getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().height:0};
+ const topBar=()=>{const nav=doc.querySelector('body > nav, body > header.top');return nav&&['sticky','fixed'].includes(getComputedStyle(nav).position)?nav.getBoundingClientRect().height:0};
  // Só chama em uma mudança explícita de etapa. Toques comuns não rolam a página.
  function reveal(el,force=false){
   if(!isVisible(el))return;
@@ -20,7 +20,7 @@
  function anchor(el){
   if(!isVisible(el))return null;
   const top=el.getBoundingClientRect().top;
-  return top+el.getBoundingClientRect().height>topBar()&&top<innerHeight?top:null;
+  return top>=topBar()&&top+el.getBoundingClientRect().height<=(window.visualViewport?.height||innerHeight)?top:null;
  }
  function restore(el,position){
   if(position===null||position===undefined||!isVisible(el))return false;
@@ -115,6 +115,30 @@
   }
   updateControls();
  }
+ // Rolagem nativa, sem preventDefault em pointerdown/move. Ignore apenas clique residual de um deslize.
+ let gesture=null,suppressed=null;
+ const playSurface=t=>t?.closest?.('.bd,.board,.robot-grid,.tiles');
+ doc.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse')return;
+   suppressed=null;
+   const surface=playSurface(e.target);
+   gesture=surface?{id:e.pointerId,x:e.clientX,y:e.clientY,surface,drag:false}:null;
+ },{capture:true,passive:true});
+ doc.addEventListener('pointermove',e=>{
+   if(gesture?.id===e.pointerId&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>12)gesture.drag=true;
+ },{capture:true,passive:true});
+ function endGesture(e,cancel=false){
+   if(gesture?.id!==e.pointerId)return;
+   if(cancel||gesture.drag)suppressed={surface:gesture.surface,at:performance.now()};
+   gesture=null;
+ }
+ doc.addEventListener('pointerup',e=>endGesture(e),{capture:true,passive:true});
+ doc.addEventListener('pointercancel',e=>endGesture(e,true),{capture:true,passive:true});
+ doc.addEventListener('click',e=>{
+   if(e.detail!==0&&suppressed&&performance.now()-suppressed.at<550&&playSurface(e.target)===suppressed.surface){
+     e.preventDefault();e.stopImmediatePropagation();suppressed=null;
+   }
+ },true);
  // Tocar uma peça é uma interação, a tela continua no mesmo lugar.
  doc.addEventListener('pointerdown',e=>{
    if(e.target.closest?.('.bd,.board,.robot-grid,.tiles,.choices,.opt,#qo,.mmx-narration,#escola-ouvir-regra'))initAudio();

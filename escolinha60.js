@@ -154,6 +154,25 @@
     if(i>from)return "O peão não volta para trás. Procure a próxima casa à frente.";
     return "Só no primeiro movimento o peão pode andar duas casas. Neste treino, escolha uma casa permitida logo à frente.";
   }
+  // O Peão consulta a atividade que está na tela, não a partida que ficou em outra seção.
+  window.mmxSchoolHelp=(q)=>{
+    if($("escola").hidden||!scenario||!location.hash.startsWith("#escola"))return null;
+    const coords=[...q.matchAll(/\b([a-h])\s*([1-8])\b/g)].map(m=>m[1]+m[2]);
+    const refers=/\b(aula|exercicio|atividade|desafio|aqui|essa|esta|esse|este)\b/.test(q);
+    const asksMove=/\b(mover|movo|andar|anda|ir|vou|jogar|capturar|capturo|casa|peca|destino)\b/.test(q);
+    if(!asksMove||!coords.length&&!refers)return null;
+    const l=active(),from=scenario.from,step=current().step;
+    if(lock||step===3)return "Boa! A próxima etapa vai começar automaticamente.";
+    if(step===0)return "Primeiro veja o exemplo desta aula. "+l.rule+" Toque em Mostrar movimento ou assista ao vídeo.";
+    if(coords.length>=2&&coords[0]!==from)return "Neste exercício, comece pela peça em "+from+". "+l.rule;
+    if(coords.length===1&&!/\b(para|pra|ate)\b/.test(q))return coords[0]===from?"É a peça certa! "+l.rule+" "+scenario.text:"A peça que precisamos mover está em "+from+". "+l.rule;
+    if(coords.length){
+      const to=index(coords[coords.length-1]);
+      if(allowed().includes(to))return "Sim, essa casa cumpre o objetivo desta atividade. Toque em "+from+" e depois em "+coord(to)+".";
+      return "Essa casa não cumpre o objetivo deste exercício. "+l.rule+" "+scenario.text;
+    }
+    return "Comece tocando na peça em "+from+". "+l.rule+" "+scenario.text+" Se precisar, toque em Quero uma pista.";
+  };
   function nextLesson(){
     if(state.progress.every(p=>p.done))return -1;
     const later=state.progress.findIndex((p,i)=>i>state.current&&!p.done);
@@ -252,6 +271,7 @@
   }
   listeners();
   function listeners(){
+    const back=$("escola-voltar");if(back)back.onclick=()=>window.mmxExperience?.reveal($("escola-aula"),true);
     ruleButton.onclick=playRule;
     ruleAudio.addEventListener("ended",()=>stopRule());
     ruleAudio.addEventListener("error",()=>stopRule(true));

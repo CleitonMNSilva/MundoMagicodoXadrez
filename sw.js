@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v82';
+const CACHE_NAME = 'mundo-magico-xadrez-v83';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -8,12 +8,12 @@ const APP_FILES = [
   "./voz-bispo.mp3.mp3",
   "./voz-cavalo.mp3.mp3",
   "./voz-torre.mp3.mp3",
-  "./jornada-magica.html","./jornada-magica.css?v=81","./jornada-magica.js?v=82","./jornada-fases.js?v=70",
+  "./jornada-magica.html","./jornada-magica.css?v=83","./jornada-magica.js?v=82","./jornada-fases.js?v=70",
   "./escolinha-guiada.html","./escolinha-guiada.css?v=81","./escolinha-guiada.js?v=82","./escolinha-aulas.js?v=3",
   "./",
   "./index.html",
-  "./experiencia81.js?v=81",
-  "./passaporte.html","./passaporte82-core.js?v=82","./passaporte82.css?v=82","./passaporte82.js?v=82","./experiencia82.css?v=82","./motor82.js?v=82","./desafios82.js?v=82",
+  "./experiencia81.js?v=83",
+  "./passaporte.html","./passaporte82-core.js?v=82","./passaporte82.css?v=83","./passaporte82.js?v=83","./experiencia82.css?v=82","./motor82.js?v=82","./desafios82.js?v=82",
   ...Array.from({length:15},(_,i)=>"./narracao-aula-"+(i+1)+".mp3?v=81"),
   ...Array.from({length:15},(_,i)=>"./aula-"+(i+1)+".mp4?v=81"),
   "./viagem-xadrez.mp4?v=81",
@@ -23,12 +23,12 @@ const APP_FILES = [
   "./reino-logica.css?v=1",
   "./reino-logica.js?v=82",
   
-  "./style.css?v=81",
+  "./style.css?v=83",
   "./biblioteca.js?v=72",
-  "./script.js?v=82",
+  "./script.js?v=83",
   "./cinema.js?v=81",
   "./pwa.js?v=72",
-  "./escolinha60.js?v=81",
+  "./escolinha60.js?v=83",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",
