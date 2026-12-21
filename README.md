@@ -113,3 +113,7 @@ Desenvolvimento atual assistido por ChatGPT. Tutor local ampliado com dez tópic
 ### Versão 84 — identidade vocal do Peão Valente
 
 A apresentação e os quinze resumos de xadrez usam gravações da mesma voz original já aprovada no ElevenLabs (voz `2SkYIfyzuRTrp5E5AUcL`, modelo `eleven_v4`). `voz-peao84.js` associa apenas resumos pertinentes às respostas. O tutor nunca usa `speechSynthesis`, nem transmite perguntas para um serviço externo. Uma resposta não gravada permanece em texto. O leitor opcional do aparelho fica identificado separadamente como recurso de acessibilidade, sem representar a voz do personagem. A Arena oferece os resumos gravados quando há regra pertinente. Não se deve colocar uma chave de API de voz no JavaScript público: resposta falada livre exige um serviço protegido, limites de uso e implantação segura. Nenhum crédito adicional é necessário para a versão 84.
+
+### Versão 85 — piloto protegido da resposta falada
+
+O tutor pode reproduzir respostas didáticas completas na voz original do Peão por meio do serviço Worker documentado em `voice-server/`. Só a resposta local elegível é enviada, quando o responsável ativa a voz ao vivo com código. Não há transmissão das perguntas das crianças. Se desativado, offline, sem chave ou sem quota, o jogo continua em texto e resumos gravados; nunca usa outra voz como se fosse a do Peão. A configuração e teste real dependem da chave restrita do responsável.

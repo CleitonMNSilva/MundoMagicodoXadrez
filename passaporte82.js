@@ -146,7 +146,7 @@ $('next').onclick=()=>open(nextItem(),true);
 $('difficulty').onchange=()=>open(recommendation(),false);
 for(const b of $('styles').querySelectorAll('button'))b.onclick=()=>{saved(P.setMode(store,b.dataset.mode));drawDashboard();$('style-status').textContent='Visual salvo. Suas conquistas continuam as mesmas.';};
 $('download').onclick=()=>{
- const s=load(),r={versao:84,registradoEm:new Date().toISOString(),estilo:d.mode,nivel:P.LEVELS[P.rank(d)],conquistas:s,resultados:d.results,partidas:d.games,historico:d.history};
+ const s=load(),r={versao:85,registradoEm:new Date().toISOString(),estilo:d.mode,nivel:P.LEVELS[P.rank(d)],conquistas:s,resultados:d.results,partidas:d.games,historico:d.history};
  const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));const a=el('a');a.download='passaporte-mundo-magico.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 window.addEventListener('storage',()=>{drawDashboard();list();});

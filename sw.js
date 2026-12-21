@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v84';
+const CACHE_NAME = 'mundo-magico-xadrez-v85';
 const APP_FILES = [
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -13,7 +13,7 @@ const APP_FILES = [
   "./",
   "./index.html",
   "./experiencia81.js?v=84","./voz-peao84.js?v=84",
-  "./passaporte.html","./passaporte82-core.js?v=82","./passaporte82.css?v=83","./passaporte82.js?v=84","./experiencia82.css?v=82","./motor82.js?v=82","./desafios82.js?v=82",
+  "./passaporte.html","./passaporte82-core.js?v=82","./passaporte82.css?v=83","./passaporte82.js?v=85","./experiencia82.css?v=82","./motor82.js?v=82","./desafios82.js?v=82",
   ...Array.from({length:15},(_,i)=>"./narracao-aula-"+(i+1)+".mp3?v=81"),
   ...Array.from({length:15},(_,i)=>"./aula-"+(i+1)+".mp4?v=81"),
   "./viagem-xadrez.mp4?v=81",
@@ -23,9 +23,9 @@ const APP_FILES = [
   "./reino-logica.css?v=1",
   "./reino-logica.js?v=82",
   
-  "./style.css?v=83",
+  "./style.css?v=85",
   "./biblioteca.js?v=72",
-  "./script.js?v=84",
+  "./script.js?v=85","./voz-piloto85.js?v=85",
   "./cinema.js?v=81",
   "./pwa.js?v=72",
   "./escolinha60.js?v=83",

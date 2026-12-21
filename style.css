@@ -426,3 +426,6 @@ body>section:not([hidden]){overflow-anchor:none}
 #escola-board{max-width:100%;height:auto}
 #escola-voltar{min-height:44px;background:transparent;border:1px solid #759069;color:#254b32;border-radius:12px;padding:.55rem .85rem;font-weight:700;cursor:pointer;margin:8px 0}
 @media(pointer:coarse){#pf{touch-action:manipulation;cursor:pointer}#pb #pl{overscroll-behavior-y:auto}}
+
+/* v85: controles de configuração de responsáveis — fora da conversa principal */
+#tutor-pilot{margin:4px 10px 8px;font-size:.82rem;max-height:170px;overflow:auto;background:#f0f5ec;border:1px solid #829e77;border-radius:10px;padding:6px 9px;color:#24513b}#tutor-pilot summary{cursor:pointer;font-weight:700}#tutor-pilot p{margin:6px 0;font-size:.82rem}#tutor-pilot input,#tutor-pilot button{font-size:1rem;width:100%;box-sizing:border-box;margin:3px 0}#tutor-pilot small{display:block}

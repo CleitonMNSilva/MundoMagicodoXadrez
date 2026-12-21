@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import worker from './voice-server/index.mjs';
+const origin='https://cleitonmnsilva.github.io',service='https://mundo-magico-voz-peao-piloto.placidsparrow512.chatgpt.site',fakeKey='FAKE_TEST_KEY_ONLY_01234567890';let row=null,total=0,calls=[];
+const DB={prepare(sql){let args=[];return {bind(...a){args=a;return this},async first(){if(sql.includes('pilot_quota')){if(total+args[0]>args[1])return null;total+=args[0];return {chars:total};}return row;},async run(){if(row)return {meta:{changes:0}};row={iv:args[0],ciphertext:args[1]};return {meta:{changes:1}};}}}};
+const env={DB,PEAO_SETUP_CODE:'a-test-setup-code',PEAO_PILOT_CODE:'a-test-parent-code',PEAO_WRAP_KEY:Buffer.alloc(32,17).toString('base64')};
+function request(text,code=env.PEAO_PILOT_CODE,o=origin){return new Request(service+'/api/voz',{method:'POST',headers:{Origin:o,'X-Peao-Code':code,'Content-Type':'application/json'},body:JSON.stringify({text})});}
+const realFetch=globalThis.fetch;globalThis.fetch=async(url,opts)=>{calls.push({url:String(url),body:JSON.parse(opts.body)});assert.equal(opts.headers['xi-api-key'],fakeKey);return new Response(new Uint8Array([1,2,3]),{headers:{'Content-Type':'audio/mpeg'}})};
+assert.equal((await worker.fetch(request('O bispo anda na diagonal.'),env)).status,503);assert.equal(calls.length,0);
+assert.equal((await worker.fetch(request('O bispo anda na diagonal.','wrong'),env)).status,403);
+assert.equal((await worker.fetch(request('O bispo anda na diagonal.',env.PEAO_PILOT_CODE,'https://other.example'),env)).status,403);
+const setup=code=>new Request(service+'/configurar',{method:'POST',headers:{Origin:service,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({setup:code,api:fakeKey})});
+assert.equal((await worker.fetch(setup('wrong'),env)).status,403);assert(!row);
+assert.equal((await worker.fetch(setup(env.PEAO_SETUP_CODE),env)).status,200);assert(row&&row.ciphertext!==fakeKey&&!row.ciphertext.includes(fakeKey));assert.equal((await worker.fetch(setup(env.PEAO_SETUP_CODE),env)).status,409);
+assert.equal((await worker.fetch(request('meu telefone é 999999999'),env)).status,400);assert.equal(calls.length,0);
+const response=await worker.fetch(request('A torre anda em linha reta.'),env);assert.equal(response.status,200);assert.match(calls[0].url,/2SkYIfyzuRTrp5E5AUcL/);assert.equal(calls[0].body.model_id,'eleven_v4');assert.equal(calls[0].body.text,'A torre anda em linha reta.');assert.equal(response.headers.get('Access-Control-Allow-Origin'),origin);
+assert.equal((await worker.fetch(request('a'.repeat(450)),env)).status,200);assert.equal((await worker.fetch(request('a'.repeat(450)),env)).status,200);assert.equal((await worker.fetch(request('a'.repeat(100)),env)).status,429);assert.equal(calls.length,3);
+let clientCalls=0;const context={window:{},fetch:async(url,opts)=>{clientCalls++;assert.match(url,/api\/voz$/);assert.deepEqual(JSON.parse(opts.body),{text:'O peão anda para a frente.'});return new Response(new Uint8Array([1,2,3]),{headers:{'Content-Type':'audio/mpeg','X-Peao-Remaining':'50'}})},Blob};vm.runInNewContext(fs.readFileSync('voz-piloto85.js','utf8'),context);const p=context.window.mmxVoicePilot;assert(!p.enabled());assert(!p.eligible('Informe seu CPF.'));assert(p.enable('adult-pilot-code'));await p.speak('O peão anda para a frente.');await p.speak('O peão anda para a frente.');assert.equal(clientCalls,1);assert.equal(p.remaining(),50);p.disable();await assert.rejects(p.speak('O peão anda para a frente.'));
+globalThis.fetch=realFetch;console.log('Piloto: chave criptografada e configuração única; restrição de origem e código; privacidade, mesma voz e modelo; limite de 1.000 caracteres e reuso sem nova chamada aprovados. Nenhum crédito real utilizado.');

@@ -222,43 +222,56 @@ const recordedVoice=$("audio-peao"), backgroundMusic=$("audio-tema");
 let restoreMusic=false,voiceRun=0;
 const greeting="Oi! Sou o Peão Valente. O que você quer descobrir? Escreva uma pergunta ou escolha uma aqui embaixo.";
 const listen=$("tutor-listen"),notice=$("tutor-status");
-let lastReply="",lastGuide=null,playingVoice=false,watchdog;
+let lastReply="",lastGuide=null,playingVoice=false,watchdog,pendingVoice=null,exactURL=null,exactPlaying=false;
+const pilot=window.mmxVoicePilot;
+const canPilot=()=>!!pilot?.enabled()&&pilot.eligible(lastReply);
 function voiceState(){
-  listen.hidden=!lastGuide;
-  listen.textContent=playingVoice?"⏹ Parar voz do Peão":"🔊 Ouvir resumo: "+(lastGuide?.topic||"");
-  notice.textContent=lastReply?(lastGuide?"Resumo gravado na voz original. A resposta completa está na conversa.":"Esta resposta ainda está disponível apenas em texto."):"";
+  listen.hidden=!lastGuide&&!canPilot();
+  listen.textContent=pendingVoice?"⏹ Cancelar voz":playingVoice?"⏹ Parar voz do Peão":canPilot()?"🔊 Ouvir resposta completa":"🔊 Ouvir resumo: "+(lastGuide?.topic||"");
+  notice.textContent=pendingVoice?"Preparando a resposta com a voz original…":exactPlaying?"Resposta completa com a voz original.":lastReply?(canPilot()?"Voz ao vivo do Peão ativada pelo responsável.":lastGuide?"Resumo gravado na voz original. A resposta completa está na conversa.":"Esta resposta ainda está disponível apenas em texto."):"";
 }
+function fallbackVoice(){if(lastGuide){playRecorded(lastGuide.src,false);notice.textContent="Voz ao vivo indisponível. O Peão vai falar o resumo gravado.";}else{voiceState();notice.textContent="Voz ao vivo indisponível. A resposta está na conversa.";}}
 function readAnswer(text,manual=false){
   stop();lastReply=text;lastGuide=window.mmxVoiceGuide?.forReply(text)||null;voiceState();
-  if(manual&&lastGuide)playRecorded(lastGuide.src,false);
+  if(!manual)return;
+  if(canPilot()){
+    const run=voiceRun, controller=new AbortController();pendingVoice=controller;voiceState();
+    const timeout=setTimeout(()=>controller.abort(),25000);
+    pilot.speak(text,controller.signal).then(blob=>{if(run!==voiceRun)return;pendingVoice=null;playRecorded(URL.createObjectURL(blob),false,true);}).catch(err=>{if(run!==voiceRun)return;pendingVoice=null;if(err.message==='codigo'){pilot.disable();syncPilot('Código incorreto. Confira com o responsável.');}fallbackVoice();if(err.message==='limite')notice.textContent="Limite do piloto atingido. Use os resumos gravados ou leia a resposta.";}).finally(()=>clearTimeout(timeout));return;
+  }
+  if(lastGuide)playRecorded(lastGuide.src,false);
 }
 function stop(){
-  voiceRun++;clearTimeout(watchdog);playingVoice=false;
+  voiceRun++;clearTimeout(watchdog);playingVoice=false;exactPlaying=false;
+  if(pendingVoice){pendingVoice.abort();pendingVoice=null;}
   if(recordedVoice&&!recordedVoice.paused){recordedVoice.pause();recordedVoice.currentTime=0;}
+  if(exactURL){URL.revokeObjectURL(exactURL);exactURL=null;}
   box.classList.remove("speaking");
   $("tutor-apresentacao").textContent="🔊 Voz do Peão · apresentação";
   if(restoreMusic&&backgroundMusic){restoreMusic=false;backgroundMusic.play().catch(()=>{});}
   voiceState();
 }
-function playRecorded(src,intro=false){
-  if(!recordedVoice||!src)return;
+function playRecorded(src,intro=false,exact=false){
+  if(!recordedVoice||!src){if(exact&&src)URL.revokeObjectURL(src);return;}
   document.dispatchEvent(new Event("mmx-stop-experience"));
   document.dispatchEvent(new Event("mmx-stop-character"));
   stop();const run=voiceRun;
+  if(exact){exactURL=src;exactPlaying=true;}
   restoreMusic=!!backgroundMusic&&!backgroundMusic.paused;if(restoreMusic)backgroundMusic.pause();
   playingVoice=true;box.classList.add("speaking");
-  if(intro){$("tutor-apresentacao").textContent="⏹ Parar apresentação";listen.hidden=!lastGuide;}
+  if(intro){$("tutor-apresentacao").textContent="⏹ Parar apresentação";listen.hidden=!lastGuide&&!canPilot();}
   else voiceState();
-  // A mesma mídia reproduz apenas os áudios gravados do personagem, nunca o TTS do navegador.
   recordedVoice.src=src;recordedVoice.currentTime=0;
-  const failed=()=>{if(run===voiceRun){stop();notice.textContent="A gravação não abriu. Você ainda pode ler a resposta."}};
-  watchdog=setTimeout(failed,45000);
+  const failed=()=>{if(run===voiceRun){stop();notice.textContent=exact?"Toque em ouvir resposta para tentar novamente. O texto está disponível.":"A gravação não abriu. Você ainda pode ler a resposta."}};
+  watchdog=setTimeout(failed,65000);
   recordedVoice.play().catch(failed);
 }
-listen.onclick=()=>playingVoice?stop():lastGuide&&playRecorded(lastGuide.src,false);
+function syncPilot(message){const b=$("tutor-pilot-toggle"),s=$("tutor-pilot-status"),input=$("tutor-pilot-code");if(!b||!s||!input)return;b.textContent=pilot?.enabled()?"Desativar voz ao vivo":"Ativar piloto";input.hidden=!!pilot?.enabled();s.textContent=message||(pilot?.enabled()?"Piloto ativado nesta sessão. Apenas respostas didáticas são enviadas.":"Piloto protegido por código; as gravações continuam disponíveis.");voiceState();}
+if($("tutor-pilot-toggle"))$("tutor-pilot-toggle").onclick=()=>{const input=$("tutor-pilot-code");stop();if(pilot?.enabled()){pilot.disable();syncPilot();return;}if(!pilot?.enable(input.value)){syncPilot("Digite o código de responsável do piloto.");return;}input.value="";syncPilot();};
+listen.onclick=()=>playingVoice||pendingVoice?stop():lastReply&&readAnswer(lastReply,true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 function playIntro(){if(box.hidden)return;playRecorded(window.mmxVoiceGuide?.intro,true);}
-if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",()=>{if(playingVoice){stop();notice.textContent="Não consegui abrir a gravação original."}});}
+if(recordedVoice){recordedVoice.addEventListener("ended",stop);recordedVoice.addEventListener("error",()=>{if(playingVoice){stop();notice.textContent="Não consegui abrir o áudio original."}});}
 document.addEventListener("mmx-stop-tutor",stop);
 document.addEventListener("mmx-peao-intro",playIntro);
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);while(log.children.length>24)log.firstChild.remove();log.scrollTop=log.scrollHeight;return d;}

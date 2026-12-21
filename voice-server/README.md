@@ -1,0 +1,7 @@
+# Serviço piloto de voz original
+
+Cloudflare Worker ESM. O serviço recebe somente respostas didáticas geradas pelo tutor; jamais a pergunta digitada, áudio do usuário, nome, contato ou senha da criança. A chave ElevenLabs não é incluída neste repositório. O responsável fornece uma chave com escopo TTS, quota de 1.000 créditos e validade de 24h, em formulário HTTPS de configuração única. A credencial é criptografada em D1 com AES-256-GCM; a chave de encapsulamento e os códigos são segredos do ambiente. A opção ELEVENLABS_API_KEY como segredo nativo tem precedência.
+
+Bindings: D1 `DB` (migração em drizzle), segredos `PEAO_WRAP_KEY` (32 bytes base64), `PEAO_SETUP_CODE`, `PEAO_PILOT_CODE`, opcional `ELEVENLABS_API_KEY`. Nenhum segredo deve ir ao JavaScript público. O servidor limita cumulativamente a 1.000 caracteres, reserva atomicamente antes de uma chamada e não repete cobranças incertas. Limite independente no ElevenLabs: 1.000 créditos. Voice ID fixo 2SkYIfyzuRTrp5E5AUcL, eleven_v4. Sem voz alternativa quando indisponível. Somente responsáveis com código podem ativar o piloto; a publicação pública do servidor não dá acesso à geração. Revogue a chave de piloto no ElevenLabs ao terminar o teste.
+
+A implantação hospedada está separada do GitHub Pages, que continua servindo o jogo. O usuário precisa completar a configuração de sua chave no serviço antes do teste real. Não há sincronização de usuários nem dados pessoais. Os limites do piloto não se renovam automaticamente.
