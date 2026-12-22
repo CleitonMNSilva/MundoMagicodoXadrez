@@ -1,0 +1,6 @@
+.gestao-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#gestao-opinioes label{display:block;margin:8px 0;line-height:1.4}
+#gestao-opinioes select{display:block;width:100%;max-width:480px;margin:5px 0;padding:10px;border:1px solid #a7b9cd;border-radius:8px;font:inherit}
+#gestao-opinioes input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+#gestao-opinioes [hidden]{display:none!important}
+#gestao-opinioes p{line-height:1.5}

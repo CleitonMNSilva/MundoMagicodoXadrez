@@ -117,3 +117,8 @@ A apresentação e os quinze resumos de xadrez usam gravações da mesma voz ori
 ### Versão 85 — piloto protegido da resposta falada
 
 O tutor pode reproduzir respostas didáticas completas na voz original do Peão por meio do serviço Worker documentado em `voice-server/`. Só a resposta local elegível é enviada, quando o responsável ativa a voz ao vivo com código. Não há transmissão das perguntas das crianças. Se desativado, offline, sem chave ou sem quota, o jogo continua em texto e resumos gravados; nunca usa outra voz como se fosse a do Peão. A configuração e teste real dependem da chave restrita do responsável.
+
+
+## v93 — Mundos e gestão
+
+Novo visual Arena nos mundos de lógica, matrizes e finanças, sem substituir as regras existentes. Central de gestão preparada para Supabase, ainda sem coleta ou pagamentos conectados. Consulte [GESTAO-v93.md](GESTAO-v93.md) para ativação e limites.

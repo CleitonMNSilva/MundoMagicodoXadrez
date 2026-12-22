@@ -1,5 +1,7 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v92';
+const CACHE_NAME = 'mundo-magico-xadrez-v93';
 const APP_FILES = [
+  "./mundos93.css?v=93","./gestao93.css?v=93","./gestao-config.js?v=93","./gestao93.js?v=93",
+  "./central-gestao.html","./central-gestao.css?v=93","./central-gestao.js?v=93",
   "./audio91.js?v=91","./audio91.css?v=91",
   "./arena-magica-3d.html","./arena-magica-3d.css?v=90","./arena-magica-3d.js?v=91",
   ...["branca","preta"].flatMap(c=>["rei","rainha","torre","bispo","cavalo","peao"].map(p=>"./peca-"+c+"-"+p+".svg")),
@@ -25,7 +27,7 @@ const APP_FILES = [
   "./viagem-xadrez.mp4?v=81",
   "./numeros.js?v=37",
   
-  "./aventuras40.js?v=82",
+  "./aventuras40.js?v=93",
   "./reino-logica.css?v=1",
   "./reino-logica.js?v=82",
   
@@ -103,7 +105,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    if(['jornada-magica.html','escolinha-guiada.html','passaporte.html','arena-magica-3d.html'].includes(url.pathname.split('/').pop())){
+    if(['jornada-magica.html','escolinha-guiada.html','passaporte.html','arena-magica-3d.html','central-gestao.html'].includes(url.pathname.split('/').pop())){
       event.respondWith(fetch(request).catch(()=>caches.match(request,{ignoreSearch:true})));
       return;
     }
@@ -120,5 +122,6 @@ self.addEventListener('fetch', (event) => {
     return response;
   })));
 });
+
 
 

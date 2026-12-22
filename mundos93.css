@@ -1,0 +1,84 @@
+/* A mesma linguagem visual da Arena, sem inclinar textos nem controles. */
+body.route-ready > #matrix-lab,body.route-ready > #logica,body.route-ready > #financas{
+ max-width:1060px;width:100%;margin:auto;padding:clamp(12px,3vw,24px) clamp(10px,3vw,24px) 24px;box-sizing:border-box;
+}
+#matrix-lab,#logica,#financas{--world-gold:#f8ca72;--world-text:#f9f0e0;--world-muted:#c7d5e1;--world-line:#d8e8fa25;--world-dark:#14263a}
+.world-hero{position:relative;isolation:isolate;min-height:146px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;text-align:left;padding:clamp(16px,4vw,28px);margin:0 0 12px;border:1px solid #eec37e80;border-radius:20px;background:linear-gradient(90deg,#14253bf8 0%,#14253bdc 43%,#17263b38 100%),var(--world-scene) center 48%/cover;box-shadow:0 8px 24px #0b182840;overflow:hidden}
+.matrix-hero{--world-scene:url('scene-ocean.webp')}.logic-hero{--world-scene:url('scene-royal.webp')}.finance-hero{--world-scene:url('scene-sun.webp')}
+.world-hero h2{font:700 clamp(1.75rem,4.5vw,3rem)/1.08 Georgia,serif!important;color:#fff2d3!important;text-align:left!important;text-shadow:0 2px 8px #122034;margin:0!important;padding:0!important}
+.world-hero p{font-size:clamp(.9rem,2.5vw,1.04rem);line-height:1.4;color:#e2eaf0!important;max-width:440px;margin:0}
+.world-simulation{font-size:.78rem;color:#ffe6ab;display:inline-block;border-radius:99px;padding:4px 9px;background:#0b1829b0}
+:is(#matrix-world,#logic-world,#finance-world).world{max-width:none;width:100%;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0%,#36516b,#172c40 62%,#132334);border:1px solid #536f826e;border-radius:22px;box-shadow:0 14px 35px #0c203c30;color:var(--world-text);padding:clamp(10px,2.8vw,20px)}
+:is(#matrix-world,#logic-world,#finance-world) nav{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:8px;background:none;box-shadow:none;border:0;padding:0;margin:0 0 14px;overflow:visible}
+:is(#matrix-world,#logic-world,#finance-world) button,:is(#matrix-world,#logic-world,#finance-world) select{font:inherit;font-weight:750;color:#f9f0e0;background:linear-gradient(145deg,#39556a,#20364b);border:1px solid #95afc23b;box-shadow:0 3px 0 #101e2d;border-radius:12px;min-height:44px;padding:10px 8px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+:is(#matrix-world,#logic-world,#finance-world) nav button{font-size:.88rem;min-height:54px}
+:is(#matrix-world,#logic-world,#finance-world) button[aria-pressed=true]{color:#3e2b11;background:linear-gradient(155deg,#ffe2a4,#eeb65c);border-color:#ffe2a6;box-shadow:0 3px 0 #9e6c32}
+:is(#matrix-world,#logic-world,#finance-world) button:focus-visible,:is(#matrix-world,#logic-world,#finance-world) select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+:is(#matrix-world,#logic-world,#finance-world) .scene{color:#f8efdf;background:linear-gradient(145deg,#1c3448,#122439);border:1px solid #a2c2d52d;border-radius:18px;padding:clamp(10px,3vw,24px);box-shadow:inset 0 0 22px #0002;min-width:0}
+:is(#matrix-world,#logic-world,#finance-world) .scene h3{color:#ffe0a2;font-size:clamp(1.2rem,3.6vw,1.65rem);line-height:1.2;margin:4px 0 10px;font-family:Georgia,serif}
+:is(#matrix-world,#logic-world,#finance-world) .scene p{color:#d6e2ec;line-height:1.45}
+:is(#matrix-world,#logic-world,#finance-world) .scene output{border-radius:12px;background:#132237;color:#fee8b3;border:1px solid #eec37e45;padding:9px 12px;min-height:42px;margin:10px auto;max-width:620px;line-height:1.35}
+.world-guide{display:flex;align-items:center;gap:14px;background:linear-gradient(140deg,#2c4559,#21354b);border:1px solid #d8e8fa25;border-radius:15px;text-align:left;margin:0 0 14px;padding:10px 14px;color:#dce8ef}
+.world-guide img{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 5px 4px #0008);flex:none;border-radius:13px;background:radial-gradient(#f7cb7255,transparent 70%)}
+.world-guide strong{display:block;font-size:.78rem;color:#f8ca72;margin-bottom:3px}.world-guide span{display:block;font-size:.92rem;line-height:1.35}
+.world-back{display:block;color:#224b72;text-align:center;font-weight:750;padding:16px;text-decoration:none}
+#matrix-world .tiles,#logic-world .robot-grid{background:linear-gradient(145deg,#b27b3e,#ffe3a5 28%,#936027 90%);border:2px solid #ffe0a2;box-shadow:0 6px 0 #634425,0 10px 0 #302920,0 15px 24px #0007;padding:6px;border-radius:14px;gap:3px;width:100%;max-width:480px;margin:14px auto 22px}
+#matrix-world .tiles{--tile:#35556b;gap:2px}
+#matrix-world .tiles span{color:#302410;font-weight:900;font-size:clamp(.77rem,2.4vw,1rem);aspect-ratio:1}
+#matrix-world .tiles button,#logic-world .robot-grid button{min-width:0;min-height:0;aspect-ratio:1;padding:0;border:1px solid #ffffff43;background:linear-gradient(145deg,#466e7b,#264452);border-radius:5px;color:#fff5d8;box-shadow:inset 0 1px 0 #fff2;font-size:clamp(15px,4vw,32px);text-shadow:0 2px 4px #0005}
+#matrix-world .tiles button:nth-child(even),#logic-world .robot-grid .grass:nth-child(even){background:linear-gradient(135deg,#fff0c9,#d2b580);color:#263e45;text-shadow:none}
+#matrix-world .tiles button.row-hint{box-shadow:inset 0 0 0 3px #47d3b4}
+#matrix-world .tiles button.col-hint{box-shadow:inset 0 0 0 3px #ecb548}
+#matrix-world .tiles button.row-hint.col-hint{box-shadow:inset 0 0 0 3px #fce493;background:#427b68}
+#matrix-world .tiles button.found{background:#f9cb67;color:#352712;box-shadow:inset 0 0 0 3px #fff3c5;animation:world-pop .45s ease}
+#matrix-world .tiles button.miss{outline:2px solid #ff9b8a;outline-offset:-3px}
+.matrix-tools{display:flex;justify-content:center;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.matrix-tools label{display:flex;align-items:center;gap:6px;font-size:.9rem;color:#d6e2ec}
+.matrix-target{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto}
+.matrix-target span{border:1px solid #77dfc66b;background:#245349;border-radius:10px;padding:6px 12px;color:#d6fff0;font-weight:800}
+.matrix-target span+span{border-color:#f0c36f6b;background:#654d29;color:#fff0cb}
+#logic-world .robot-grid{max-width:380px;width:min(100%,48svh,380px)}
+#logic-world .robot-grid .rock{background:linear-gradient(145deg,#858b93,#424a5a);color:#fff}
+#logic-world .robot-grid .here{background:linear-gradient(145deg,#84edd4,#36876d);color:#163c35;border-color:#e1fff2;box-shadow:inset 0 0 0 2px #acffe8}
+#logic-world .robot-grid .cup{background:linear-gradient(145deg,#fff1b1,#d6a74e);color:#523c1b}
+#logic-world .robot-grid .trail{background:linear-gradient(145deg,#7aaf95,#316a55)}
+#logic-world .robot-grid .suggest,#logic-world .robot-arrows .suggest{background:linear-gradient(145deg,#ffe9a7,#f1ba55);color:#3b2b15;box-shadow:inset 0 0 0 3px #c48b30}
+#logic-world .robot-arrows button{background:linear-gradient(145deg,#3f607a,#223c51);min-height:57px}
+#logic-world .robot-arrows .blocked{background:#263448;color:#b2bec8}
+#logic-world .robot-game output{background:#132237;color:#fee8b3;max-width:480px}
+#logic-world .robot-task{font-size:1rem}
+#logica .rc-training{background:linear-gradient(145deg,#2a4058,#192b42);border:1px solid #bc995966;color:#ffe5ae;padding:15px;border-radius:16px;margin:18px 0 0}
+#logica .rc-training summary{font-size:1rem;color:#ffe5ae;line-height:1.3}
+#logica .rc-case{margin-top:12px;padding:clamp(10px,3vw,24px);box-shadow:none;background:linear-gradient(150deg,#1e3450,#142339)}
+#logica .rc-head h3{font-size:clamp(1.7rem,5vw,2.8rem);color:#fff1ce}
+#logica .rc-peao{color:#f8efd9}
+.finance-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.finance-stat{border:1px solid #d8e8fa25;background:linear-gradient(145deg,#334b61,#1e3045);border-radius:14px;padding:11px 5px;display:flex;flex-direction:column;gap:6px;min-width:0;font-size:.77rem;color:#d5e0ea}
+.finance-stat strong{color:#ffe4a7;font-size:clamp(.95rem,2.5vw,1.3rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.finance-track{height:14px;background:#0c1d2d;border:1px solid #fff2;border-radius:99px;display:flex;overflow:hidden;margin:10px auto}
+.finance-track span{display:block;transition:width .25s ease;background:#e9bb6a}
+.finance-track span:nth-child(2){background:#6fceb0}.finance-track span:nth-child(3){background:#81aadd}
+#finance-world .pots{gap:7px;margin:16px 0}
+#finance-world .pots>div{padding:9px 4px;background:#0f2135b0;border:1px solid #bfd4ed21;border-radius:13px;min-width:0}
+#finance-world .pots>div>b{color:#f8e2aa;font-size:.88rem}
+#finance-world .jar{height:clamp(92px,20vw,145px);background:linear-gradient(90deg,#263e52,#57718470,#192c3d);border:2px solid #a2b6c884;border-radius:10px 10px 24px 24px;margin:9px auto;width:min(90%,108px);color:#fff1c5}
+#finance-world .jar span{background:repeating-linear-gradient(0deg,#a76c26 0 2px,#e8be64 2px 8px,#ffdda0 8px 10px)}
+#finance-world .jar b{background:#132638d9;position:relative}
+#finance-world .pots button{width:43%;padding:7px 2px;font-size:.85rem;margin:2px;min-height:44px}
+#finance-world .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:9px}
+.finance-product{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px;background:linear-gradient(150deg,#344d60,#1a2e42);border:1px solid #c1d9e32d;border-radius:15px}
+.finance-product .product-icon{grid-column:1/-1;font-size:2.8rem;filter:drop-shadow(0 5px 3px #0005)}
+.finance-product strong,.finance-product small{grid-column:1/-1}.finance-product small{color:#f8d593}
+#finance-world .scene .finance-primary{width:100%;background:linear-gradient(145deg,#ffe4a0,#e8b456);color:#332511;border-color:#ffdaa0;box-shadow:0 3px 0 #95652d}
+#finance-world .scene .finance-visual{display:grid;place-items:center;min-height:110px;background:radial-gradient(ellipse,#48697a,#213b4f 55%,#15273a);border-radius:16px;font-size:3.7rem;margin:10px 0;text-shadow:0 7px 5px #0005}
+@keyframes world-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-width:520px){.world-hero{min-height:110px;padding:14px}.world-hero p{max-width:90%}.world-guide{padding:7px 10px;gap:9px}.world-guide img{width:54px;height:54px}.world-guide span{font-size:.86rem}#matrix-world .tiles,#logic-world .robot-grid{padding:4px;gap:1px}#matrix-world .tiles span{font-size:.7rem}#logica .rc-case{border-radius:13px}#matrix-world nav,#logic-world nav,#finance-world nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+@media(prefers-reduced-motion:reduce){#matrix-world *,#logic-world *,#finance-world *{animation:none!important;transition:none!important}}
+
+/* O Peão Valente permanece acessível no rodapé, inclusive durante o mistério. */
+body.rc-case-in-view #pf[aria-expanded=false]{visibility:visible}
+#logic-world .logic-puzzle{display:grid;grid-template-columns:minmax(76px,120px) minmax(0,1fr);align-items:center;gap:14px;text-align:left;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 12% 55%,#f6c76c45,transparent 44%),linear-gradient(145deg,#30495d,#152b3b);border:1px solid #efc57940}
+#logic-world .logic-puzzle img{width:100%;height:110px;object-fit:contain;filter:drop-shadow(0 7px 4px #0007);border-radius:12px}
+#logic-world .logic-puzzle p{font-size:clamp(1rem,3vw,1.15rem);font-weight:650;margin:0}
+.logic-pattern{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:9px}.logic-pattern span{display:grid;place-items:center;aspect-ratio:1;max-height:56px;background:linear-gradient(145deg,#ffe4a3,#dcae59);color:#402c14;box-shadow:0 3px 0 #8b612a;border-radius:10px;font-weight:900}.logic-pattern span:last-child{background:#274c5d;color:#ffe4a3;border:1px dashed #f8ca72;box-shadow:none}
+@media(max-width:420px){#logic-world .logic-puzzle{grid-template-columns:66px minmax(0,1fr);gap:8px;padding:9px}#logic-world .logic-puzzle img{height:80px}}
