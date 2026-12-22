@@ -1,9 +1,9 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v95';
+const CACHE_NAME = 'mundo-magico-xadrez-v96';
 const APP_FILES = [
   "./mundos93.css?v=93","./gestao93.css?v=93","./gestao-config.js?v=93","./gestao-config.js?v=95","./gestao93.js?v=93",
   "./central-gestao.html","./central-gestao.css?v=94","./central-gestao.js?v=94",
   "./audio91.js?v=91","./audio91.css?v=91",
-  "./arena-magica-3d.html","./arena-magica-3d.css?v=90","./arena-magica-3d.js?v=91",
+  "./arena-magica-3d.html","./arena-magica-3d.css?v=90","./arena-magica-3d.js?v=96","./cinema-arena96.js?v=96","./cinema-arena96.css?v=96","./o-despertar-do-peao.mp4",
   ...["branca","preta"].flatMap(c=>["rei","rainha","torre","bispo","cavalo","peao"].map(p=>"./peca-"+c+"-"+p+".svg")),
   "./reino-voz88.js?v=91","./reino-rei.mp3?v=88","./reino-rainha.mp3?v=88","./reino-peao.mp3?v=88",
   "./mmx86.css?v=92","./mmx86.js?v=91","./personalization86.js?v=87","./lessons86.js?v=87",

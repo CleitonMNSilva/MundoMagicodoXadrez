@@ -1,0 +1,11 @@
+.arena-cinema{padding:16px;border:1px solid #a8874c;border-radius:16px;background:linear-gradient(145deg,#192b3e,#101c2a);color:#fff7e7;box-shadow:0 8px 20px #0002;min-width:0}
+.arena-cinema-head{display:flex;align-items:center;gap:10px}
+.arena-cinema-head img{width:52px;height:64px;object-fit:contain;flex-shrink:0}
+.arena-cinema h3{margin:4px 0 0;color:#f7da9e;font-size:1.1rem;line-height:1.2}
+.arena-cinema p{font-size:.91rem;line-height:1.5;margin:10px 0;color:#f3e9d5}
+.arena-cinema button{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid #a8874c;font-weight:700;font-size:.93rem;color:#142335;background:#f4d69a;cursor:pointer}
+.arena-cinema button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.arena-cinema video{display:block;width:100%;aspect-ratio:16/9;background:#09111c;border-radius:9px;margin-top:12px}
+.arena-cinema [hidden]{display:none!important}
+.arena-cinema.promotion-ready{border-color:#ffe395;box-shadow:0 0 12px #f5bb5055}
+@media(prefers-reduced-motion:reduce){.arena-cinema{transition:none}}

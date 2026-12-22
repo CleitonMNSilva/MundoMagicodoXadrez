@@ -73,7 +73,7 @@ function schedule(){if(over||level==='local'||state.t!=='b')return;const ticket=
 function commit(m){
  const allowed=M.legal(state).find(x=>x.f===m.f&&x.t===m.t&&x.promotion===m.promotion);if(!allowed||over)return;
  const before=state;state=M.make(before,allowed);const event=classify(before,allowed,state);records.push({before,m:allowed,event});last=[allowed.f,allowed.t];selected=null;options=[];hinted=[];over=!!M.status(state);
- render();const moved=cells[allowed.t];moved.style.setProperty('--dx',((allowed.f%8)-(allowed.t%8))*108+'%');moved.style.setProperty('--dy',((allowed.f>>3)-(allowed.t>>3))*108+'%');moved.classList.remove('moving');void moved.offsetWidth;moved.classList.add('moving');react(event);rivalReaction(event,before.t);schedule();
+ render();const moved=cells[allowed.t];moved.style.setProperty('--dx',((allowed.f%8)-(allowed.t%8))*108+'%');moved.style.setProperty('--dy',((allowed.f>>3)-(allowed.t>>3))*108+'%');moved.classList.remove('moving');void moved.offsetWidth;moved.classList.add('moving');react(event);rivalReaction(event,before.t);if(allowed.promotion&&before.t==='w'&&allowed.promotion.toLowerCase()==='q')document.dispatchEvent(new CustomEvent('mmx-arena-queen-promotion'));schedule();
 }
 function click(i){
  if(over||level!=='local'&&state.t==='b'||promo.open)return;
