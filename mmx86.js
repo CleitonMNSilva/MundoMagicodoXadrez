@@ -32,6 +32,18 @@ const shade=add('<div class="mmx-menu-shade" id="mmx-menu-shade" hidden></div>',
 const drawer=add('<aside class="mmx-drawer" id="mmx-drawer" aria-label="Menu do reino" hidden><div class="mmx-drawer-head">Explore o reino<button id="mmx-close" aria-label="Fechar menu">×</button></div>'+menuLink("inicio","🏠 Início")+menuLink("jogar","♟️ Jogar xadrez")+'<a href="jornada-magica.html">🏅 Minha jornada</a><details open><summary>📚 Aprender</summary>'+menuLink("escola","Escolinha de Xadrez")+menuLink("treino-reforco","15 desafios rápidos")+menuLink("pecas","Conhecer as peças")+menuLink("quiz","Quiz")+'<a href="escolinha-guiada.html">Aberturas e partidas</a></details><details><summary>🗺️ Outros mundos</summary>'+menuLink("historias","Historinhas")+menuLink("historia","História do xadrez")+menuLink("reino","Reino bagunçado")+menuLink("aventura","Aventura")+menuLink("matrix-lab","Matrizes")+menuLink("logica","Lógica e Python")+menuLink("financas","Vila financeira")+'</details><details><summary>👤 Meu reino</summary>'+menuLink("personalizar-reino","Cenários, companheiro e avatar")+menuLink("perfil-reino","Perfil neste aparelho")+menuLink("adultos","Pais e professores")+menuLink("planos-reino","Planos em preparação")+menuLink("privacidade","Privacidade")+menuLink("direitos","Direitos e créditos")+'</details><a href="passaporte.html">🏆 Passaporte e Arena</a><div id="mmx-music-slot"></div></aside>',document.body);
 const music=$("musica-hero");if(music)$("mmx-music-slot").append(music);
 const footer=add('<div class="mmx-footer" role="navigation" aria-label="Atalhos">'+[["inicio","🏠","Início"],["jogar","♟️","Jogar"],["escola","📚","Aprender"],["perfil-reino","👤","Conta"]].map(([id,ic,label])=>'<a href="#'+id+'"><span>'+ic+'</span>'+label+'</a>').join("")+'<button id="mmx-menu-bottom" type="button"><span>☰</span>Menu</button></div>',document.body);
+// Keep the original tutor button (and its event handlers) in a reserved navigation slot.
+const pawn=$("pf"),mobileDock=matchMedia("(max-width:640px)");
+if(pawn){
+ const image=pawn.querySelector("img"),label=document.createElement("span");
+ label.className="mmx-pawn-label";pawn.replaceChildren(image,label);pawn.classList.add("mmx-pawn-docked");pawn.title="Conversar com o Peão Valente";
+ pawn.setAttribute("aria-label","Conversar com o Peão Valente");
+ const dock=()=>{const mobile=mobileDock.matches;label.textContent=mobile?"Peão":"Peão Valente";if(mobile)footer.insertBefore(pawn,$("mmx-menu-bottom"));else nav.append(pawn);};
+ dock();mobileDock.addEventListener("change",dock);
+ const measureFooter=()=>document.documentElement.style.setProperty("--mmx-footer-height",footer.getBoundingClientRect().height+"px");
+ if(window.ResizeObserver)new ResizeObserver(measureFooter).observe(footer);
+ window.addEventListener("resize",measureFooter);measureFooter();
+}
 add('<div class="mmx-status" id="mmx86-status" role="status" aria-live="polite" hidden></div>',document.body);
 toggle.onclick=openMenu;shade.onclick=closeMenu;$("mmx-close").onclick=()=>{closeMenu();toggle.focus()};$("mmx-menu-bottom").onclick=openMenu;
 drawer.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden){closeMenu();toggle.focus()}});

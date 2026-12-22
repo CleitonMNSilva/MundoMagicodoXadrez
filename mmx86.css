@@ -57,7 +57,6 @@ body.mmx-v86 .avatar-picture{box-sizing:border-box}
 .mmx-match-toolbar button{font-size:12px;min-height:33px;padding:6px 9px;border:1px solid #c5c7da;border-radius:8px;box-shadow:none;background:white;color:var(--ink);cursor:pointer}
 #jogar #mmx-match-resume{display:block;margin:12px auto}
 #jogar.mmx-match-active .clk[style*="visibility: hidden"],#jogar.mmx-match-active .clk[style*="visibility:hidden"]{display:none}
-body.mmx-v86[data-mmx-page="jogar"]:has(#jogar.mmx-match-active) #pf{display:none!important}
 #jogar.mmx-match-active #pg:focus{outline:none}
 @media(max-width:640px){
  body.route-ready > #jogar.mmx-match-active{padding:8px 10px!important}
@@ -116,8 +115,6 @@ body.mmx-v86[data-mmx-page="jogar"]:has(#jogar.mmx-match-active) #pf{display:non
 }
 
 /* v88 — histórias narradas e central pedagógica, layout compacto para celular. */
-body.mmx-v86[data-mmx-page="adultos"] #pf,
-body.mmx-v86[data-mmx-page="privacidade"] #pf{display:none!important}
 body.route-ready > #reino,body.route-ready > #privacidade,body.route-ready > #adultos{
  max-width:1050px;margin-inline:auto;padding:18px 16px 24px!important;color:var(--mmx-ink);
 }
@@ -238,5 +235,25 @@ body.route-ready > #reino,body.route-ready > #privacidade,body.route-ready > #ad
 #adultos .adult-school-progress{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;background:var(--mmx-paper);border-radius:9px;padding:10px;margin:9px 0}
 #adultos .adult-school-progress>span{font-size:13px;font-weight:750}
 #adultos .adult-school-progress #escola-adult-total{margin:0;font-size:13px}
-body.mmx-v86[data-mmx-page="reino"] #pf{display:none!important}
 #reino .mmx-story-actions #reino-help{color:#fff!important;background:#142a48d9!important;border:1px solid #fff9!important}
+
+/* v89: o tutor fica sempre na navegação, nunca em cima do tabuleiro. */
+body.mmx-v86 #pf.mmx-pawn-docked{
+ position:static!important;inset:auto!important;display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:5px;
+ width:auto;min-width:0;min-height:44px;padding:4px 9px;border:1px solid #fff8;border-radius:10px;
+ color:#fff;background:#ffffff20;box-shadow:none;font:800 13px/1.1 system-ui;cursor:pointer;touch-action:manipulation;white-space:nowrap;
+}
+body.mmx-v86 #pf.mmx-pawn-docked img{display:block;width:30px;height:36px;object-fit:contain;margin:0;animation:none!important;}
+body.mmx-v86 #pf.mmx-pawn-docked:focus-visible{outline:3px solid var(--mmx-gold);outline-offset:-3px}
+body.mmx-v86 #pf.mmx-pawn-docked[aria-expanded=true]{background:var(--mmx-gold);color:#25233d}
+body.mmx-v86 #pb:not([hidden]){top:76px;bottom:auto;max-height:min(560px,calc(var(--tutor-visible-height,100dvh) - 88px));z-index:65;}
+@media(max-width:640px){
+ body.mmx-v86{padding-bottom:calc(var(--mmx-footer-height,62px) + 12px)}
+ body.mmx-v86 .mmx-footer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:0}
+ body.mmx-v86 .mmx-footer>a,body.mmx-v86 .mmx-footer>button{min-width:0;width:100%;min-height:48px;padding:3px 0;font-size:clamp(10px,2.9vw,12px);white-space:nowrap}
+ body.mmx-v86 .mmx-footer #pf.mmx-pawn-docked{flex-direction:column;gap:0;background:#fff3cf;color:#473015;border:0;border-radius:9px;font-size:clamp(10px,2.9vw,12px);padding:2px 0;min-height:48px}
+ body.mmx-v86 .mmx-footer #pf.mmx-pawn-docked img{width:29px;height:29px}
+ body.mmx-v86 .mmx-footer #pf.mmx-pawn-docked .mmx-pawn-label{font-size:inherit;line-height:1.2}
+ body.mmx-v86 .mmx-footer #pf.mmx-pawn-docked[aria-expanded=true]{background:var(--mmx-gold)}
+ body.mmx-v86 #pb:not([hidden]){left:8px;right:8px;width:auto;top:calc(var(--tutor-visible-top,0px) + 8px);bottom:auto;height:min(520px,calc(var(--tutor-visible-height,100dvh) - var(--mmx-footer-height,62px) - 16px));max-height:calc(var(--tutor-visible-height,100dvh) - var(--mmx-footer-height,62px) - 16px);z-index:65}
+}

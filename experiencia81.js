@@ -9,10 +9,11 @@
  const effects=()=>read().effects!==false;
  const isVisible=el=>!!el&&!el.closest('[hidden]')&&el.getClientRects().length>0;
  const topBar=()=>{const nav=doc.querySelector('body > nav, body > header.top');return nav&&['sticky','fixed'].includes(getComputedStyle(nav).position)?nav.getBoundingClientRect().height:0};
+ const bottomBar=()=>{const footer=doc.querySelector(".mmx-footer");return footer&&getComputedStyle(footer).position==="fixed"?footer.getBoundingClientRect().height:0;};
  // Só chama em uma mudança explícita de etapa. Toques comuns não rolam a página.
  function reveal(el,force=false){
   if(!isVisible(el))return;
-  const rect=el.getBoundingClientRect(), top=topBar()+10, bottom=(window.visualViewport?.height||innerHeight)-12;
+  const rect=el.getBoundingClientRect(), top=topBar()+10, bottom=(window.visualViewport?.height||innerHeight)-bottomBar()-12;
   if(!force && rect.top>=top-2 && rect.bottom<=bottom+2)return;
   if(!force && rect.top>=top-2 && rect.top<bottom-80 && rect.height>bottom-top)return;
   window.scrollTo({top:Math.max(0,window.scrollY+rect.top-top),behavior:'instant'});
@@ -20,7 +21,7 @@
  function anchor(el){
   if(!isVisible(el))return null;
   const top=el.getBoundingClientRect().top;
-  return top>=topBar()&&top+el.getBoundingClientRect().height<=(window.visualViewport?.height||innerHeight)?top:null;
+  return top>=topBar()&&top+el.getBoundingClientRect().height<=(window.visualViewport?.height||innerHeight)-bottomBar()?top:null;
  }
  function restore(el,position){
   if(position===null||position===undefined||!isVisible(el))return false;

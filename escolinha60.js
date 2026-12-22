@@ -163,7 +163,7 @@
     if(!asksMove||!coords.length&&!refers)return null;
     const l=active(),from=scenario.from,step=current().step;
     if(lock||step===3)return "Boa! A próxima etapa vai começar automaticamente.";
-    if(step===0)return "Primeiro veja o exemplo desta aula. "+l.rule+" Toque em Mostrar movimento ou assista ao vídeo.";
+    if(step===0)return played?"Você já viu o movimento. A prática começa automaticamente em instantes.":"Primeiro veja o exemplo desta aula. "+l.rule+" Toque em Mostrar movimento ou assista ao vídeo.";
     if(coords.length>=2&&coords[0]!==from)return "Neste exercício, comece pela peça em "+from+". "+l.rule;
     if(coords.length===1&&!/\b(para|pra|ate)\b/.test(q))return coords[0]===from?"É a peça certa! "+l.rule+" "+scenario.text:"A peça que precisamos mover está em "+from+". "+l.rule;
     if(coords.length){
@@ -266,6 +266,12 @@
       }
     }
   }
+  // Advance only the demonstration that is still on screen; replay or changing lessons cancels its timer.
+  function advanceDemo(epoch){
+    if(epoch!==sceneEpoch||current().step!==0||!played)return;
+    if($("cinema")?.open){stepTimer=setTimeout(()=>advanceDemo(epoch),350);return;}
+    current().step=1;persist();show($("escola").hidden?false:"practice");
+  }
   function choose(i){
     stopRule();state.current=i;persist();show(true);
   }
@@ -292,13 +298,15 @@
     lessons.forEach((_,i)=>{$("escola-aula-"+i).onclick=()=>choose(i);});
     $("escola-exemplo").onclick=()=>{
       if(played)show();
-      played=true;move(index(scenario.dest));setText(scenario.text);window.mmxExperience?.cue("move");
+      if(current().step!==0||!scenario)return;
+      played=true;move(index(scenario.dest));setText(scenario.text+" Agora é sua vez! A prática começa automaticamente.");window.mmxExperience?.cue("move");
       window.mmxExperience?.speech(scenario.text);
-      $("escola-exemplo").textContent="Rever movimento";next.textContent="Praticar com ajuda";next.hidden=false;
+      $("escola-exemplo").textContent="Rever movimento";next.textContent="Praticar agora";next.hidden=false;
+      const epoch=sceneEpoch;stepTimer=setTimeout(()=>advanceDemo(epoch),1800);
     };
     aid.onclick=()=>{hint=true;selected=true;showMarks();setText("Veja a peça selecionada e as casas destacadas. Tente uma delas.");window.mmxExperience?.speech(feedback.textContent);};
     next.onclick=()=>{
-      if(played&&current().step===0){current().step=1;persist();show("practice");return;}
+      if(played&&current().step===0){advanceDemo(sceneEpoch);return;}
       if(lock)return;
       if(current().step===3){const target=nextLesson();if(target>=0)choose(target);}
     };

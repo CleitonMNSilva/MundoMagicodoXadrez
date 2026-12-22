@@ -1,7 +1,7 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v88';
+const CACHE_NAME = 'mundo-magico-xadrez-v89';
 const APP_FILES = [
   "./reino-voz88.js?v=88","./reino-rei.mp3?v=88","./reino-rainha.mp3?v=88","./reino-peao.mp3?v=88",
-  "./mmx86.css?v=88","./mmx86.js?v=88","./personalization86.js?v=87","./lessons86.js?v=87",
+  "./mmx86.css?v=89","./mmx86.js?v=89","./personalization86.js?v=87","./lessons86.js?v=87",
   "./scene-magic.webp","./scene-forest.webp","./scene-ocean.webp","./scene-royal.webp","./scene-space.webp","./scene-sun.webp","./personagem-torre.webp?v=86",
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -15,7 +15,7 @@ const APP_FILES = [
   "./escolinha-guiada.html","./escolinha-guiada.css?v=81","./escolinha-guiada.js?v=82","./escolinha-aulas.js?v=3",
   "./",
   "./index.html",
-  "./experiencia81.js?v=88","./voz-peao84.js?v=84",
+  "./experiencia81.js?v=89","./voz-peao84.js?v=84",
   "./passaporte.html","./passaporte82-core.js?v=82","./passaporte82.css?v=83","./passaporte82.js?v=85","./experiencia82.css?v=82","./motor82.js?v=82","./desafios82.js?v=82",
   ...Array.from({length:15},(_,i)=>"./narracao-aula-"+(i+1)+".mp3?v=81"),
   ...Array.from({length:15},(_,i)=>"./aula-"+(i+1)+".mp4?v=81"),
@@ -28,10 +28,10 @@ const APP_FILES = [
   
   "./style.css?v=85",
   "./biblioteca.js?v=72",
-  "./script.js?v=85","./voz-piloto85.js?v=85",
+  "./script.js?v=89","./voz-piloto85.js?v=85",
   "./cinema.js?v=81",
   "./pwa.js?v=72",
-  "./escolinha60.js?v=83",
+  "./escolinha60.js?v=89",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
   "./peao-regra-piloto.mp3",

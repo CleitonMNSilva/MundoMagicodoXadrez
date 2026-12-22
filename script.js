@@ -794,6 +794,8 @@ function rewardProgress(before,name,type){
 
 (function movablePawn(){
 const fab=document.getElementById("pf"),box=document.getElementById("pb");if(!fab||!box)return;
+// The v86 navigation docks the original button; saved drag coordinates must never overlap its controls.
+if(document.getElementById("personalizar-reino"))return;
 let drag=null,moved=false;const clamp=(n,max)=>Math.max(8,Math.min(n,Math.max(8,max-8)));
 function place(x,y){x=clamp(x,innerWidth-fab.offsetWidth);y=clamp(y,innerHeight-fab.offsetHeight);Object.assign(fab.style,{left:x+"px",top:y+"px",right:"auto",bottom:"auto"});}
 fab.title="Toque para conversar";fab.setAttribute("aria-label","Peão Valente: toque para conversar");
