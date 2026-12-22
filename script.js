@@ -233,7 +233,8 @@ function voiceState(){
 function fallbackVoice(){if(lastGuide){playRecorded(lastGuide.src,false);notice.textContent="Voz ao vivo indisponível. O Peão vai falar o resumo gravado.";}else{voiceState();notice.textContent="Voz ao vivo indisponível. A resposta está na conversa.";}}
 function readAnswer(text,manual=false){
   stop();lastReply=text;lastGuide=window.mmxVoiceGuide?.forReply(text)||null;voiceState();
-  if(!manual)return;
+  if(window.MMXAudio?.allowed("voice")===false)return;
+  if(!manual){if(lastGuide)playRecorded(lastGuide.src,false);return;}
   if(canPilot()){
     const run=voiceRun, controller=new AbortController();pendingVoice=controller;voiceState();
     const timeout=setTimeout(()=>controller.abort(),25000);
@@ -252,6 +253,7 @@ function stop(){
   voiceState();
 }
 function playRecorded(src,intro=false,exact=false){
+  if(window.MMXAudio?.allowed("voice")===false){if(exact&&src)URL.revokeObjectURL(src);return;}
   if(!recordedVoice||!src){if(exact&&src)URL.revokeObjectURL(src);return;}
   document.dispatchEvent(new Event("mmx-stop-experience"));
   document.dispatchEvent(new Event("mmx-stop-character"));
@@ -279,7 +281,7 @@ function buttons(items){chips.replaceChildren();chips.hidden=!items.length;items
 function menu(){buttons([]);}
 function reply(t){
   add(t,"b");
-  if(t!==greeting)readAnswer(t,true);
+  if(t!==greeting)readAnswer(t,false);
   const avatar=box.querySelector(".tutor-head img");
   if(!box.classList.contains("speaking")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     avatar?.animate?.([{transform:"translateY(0)"},{transform:"translateY(-4px) rotate(-5deg)"},{transform:"translateY(0)"}],{duration:380,easing:"ease-out"});
@@ -561,9 +563,9 @@ if(sel!==null&&(!p||isW(p)!==(st.t==="w"))){
   }
   report(code);
 }if(p&&isW(p)===(st.t==="w")){if(i!==sel)report(null);sel=i;mv=legal(st).filter(x=>x.f===i);if(guide.checked)coach.textContent=mv.length?pieceNames[p.toLowerCase()]+": "+shortRules[p.toLowerCase()]+" Escolha um ponto.":"Essa peça está bloqueada. Escolha outra."}else{if(guide.checked&&sel!==null){coach.textContent="Tente uma casa com ponto!";return}sel=null;mv=[];if(guide.checked)coaching()}marks()}
-function go(m){window.mmxExperience?.cue("move");const old=st;const next=make(old,m);const threats=legal(next).filter(x=>x.t===m.t);feedback=threats.length?'Atenção: sua peça pode ser capturada. Observe as ameaças.':old.b[m.t]||m.x==='e'?'Você conseguiu uma captura! Observe a resposta.':'';hist.push(old);playerTrace=lastTrace={before:old,m};st=make(old,m);last=[m.f,m.t];sel=null;mv=[];hint=null;if(tm&&!run){run=true;lastT=Date.now()}apply(m,old);marks();after();coaching()}
+function go(m){const old=st;const next=make(old,m);window.MMXAudio?.cue(inCheck(next)?"check":m.promotion?"promotion":old.b[m.t]||m.x==="e"?"capture":"move");const threats=legal(next).filter(x=>x.t===m.t);feedback=threats.length?'Atenção: sua peça pode ser capturada. Observe as ameaças.':old.b[m.t]||m.x==='e'?'Você conseguiu uma captura! Observe a resposta.':'';hist.push(old);playerTrace=lastTrace={before:old,m};st=make(old,m);last=[m.f,m.t];sel=null;mv=[];hint=null;if(tm&&!run){run=true;lastT=Date.now()}apply(m,old);marks();after();coaching()}
 function after(){const r=status(st);if(r){finish(r);return}
-if(local){say((st.t==="w"?"Vez das brancas":"Vez das pretas")+(inCheck(st)?" — Xeque!":""));return}if(st.t==="b"){const g=gid;think=true;say(["Hmm… estou pensando 🤔","Boa jogada! Agora é a minha vez…","Deixa eu pensar…"][Math.floor(Math.random()*3)]);setTimeout(()=>{if(g!==gid)return;const m=choose(st,oi);think=false;if(over||!m)return;const old=st;lastTrace={before:old,m};st=make(old,m);last=[m.f,m.t];apply(m,old);marks();const r2=status(st);if(r2)finish(r2);else {say(inCheck(st)?"Xeque! Proteja o seu rei! 👑":"Sua vez!");coaching(inCheck(st)?"Seu rei está em xeque!":"Agora é sua vez!")}},450)}}
+if(local){say((st.t==="w"?"Vez das brancas":"Vez das pretas")+(inCheck(st)?" — Xeque!":""));return}if(st.t==="b"){const g=gid;think=true;say(["Hmm… estou pensando 🤔","Boa jogada! Agora é a minha vez…","Deixa eu pensar…"][Math.floor(Math.random()*3)]);setTimeout(()=>{if(g!==gid)return;const m=choose(st,oi);think=false;if(over||!m)return;const old=st;lastTrace={before:old,m};st=make(old,m);window.MMXAudio?.cue(inCheck(st)?"check":m.promotion?"promotion":old.b[m.t]||m.x==="e"?"capture":"move");last=[m.f,m.t];apply(m,old);marks();const r2=status(st);if(r2)finish(r2);else {say(inCheck(st)?"Xeque! Proteja o seu rei! 👑":"Sua vez!");coaching(inCheck(st)?"Seu rei está em xeque!":"Agora é sua vez!")}},450)}}
 function finish(r,w){if(r==="time"&&!st.b.some(p=>p&&isW(p)!==(w==="w")&&p.toLowerCase()!=="k"))r="draw";if(over)return;promotion.close();claim.hidden=true;over=true;run=false;think=false;let t;
 if(!local){try{const loser=r==="mate"?st.t:r==="time"?w:null;window.MMXPass?.game(localStorage,loser==="b"?"won":loser==="w"?"lost":"drawn")}catch{}}
 if(r==="mate")t=st.t==="b"?OPP[oi].lose:OPP[oi].win;else if(r==="time")t=w==="w"?"O seu tempo acabou! Mas você jogou bem. Vamos de novo?":"O meu tempo acabou! Você ganhou! 🎉";else t="Empatamos! Foi um jogo bem legal.";
@@ -584,7 +586,7 @@ $("board-theme").onchange=e=>document.documentElement.dataset.board=e.target.val
 
 
 // Controle musical único, no cabeçalho.
-(function(){const a=document.getElementById("audio-tema"),b=document.getElementById("musica-hero");if(!a||!b)return;a.volume=.35;function update(){b.textContent=a.paused?"🎵 Ligar música":"🎵 Pausar música";b.setAttribute("aria-pressed",String(!a.paused))}b.onclick=async()=>{if(a.paused){try{await a.play()}catch(e){b.textContent="🎵 Tentar novamente"}}else a.pause()};a.addEventListener("play",update);a.addEventListener("pause",update);update()})();
+(function(){const b=document.getElementById("musica-hero");if(!b)return;b.onclick=()=>window.MMXAudio?.set("music",!window.MMXAudio.allowed("music"));})();
 // Jornada educativa 2.0 — armazenamento exclusivamente local.
 (function(){
 const $=id=>document.getElementById(id);if(!$("niveis"))return;
@@ -705,8 +707,8 @@ function nextSoundVariant(){let deck=Array.isArray(resumeData.soundDeck)?resumeD
 let victoryAudio=null;
 function unlockVictoryAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!victoryAudio||victoryAudio.state==="closed")victoryAudio=new AC();if(victoryAudio.state==="suspended")victoryAudio.resume().catch(()=>{});}catch(e){}}
 document.addEventListener("pointerdown",unlockVictoryAudio,{capture:true,passive:true});document.addEventListener("keydown",unlockVictoryAudio,true);
-function victorySound(type,volume=.65){
- if(type==="effort"||document.getElementById("victory-sound")?.getAttribute("aria-pressed")==="false")return;
+function victorySound(type,volume=.28){
+ if(type==="effort"||window.MMXAudio?.allowed("rewards")===false)return;
  unlockVictoryAudio();const ac=victoryAudio;if(!ac)return;
  const play=()=>{try{
  const start=ac.currentTime+.025,master=ac.createGain(),limiter=ac.createDynamicsCompressor();master.gain.value=volume;master.connect(limiter);limiter.connect(ac.destination);
@@ -715,7 +717,7 @@ function victorySound(type,volume=.65){
  const root=440*Math.pow(2,(variant%12)/12);const patterns=[[0,4,7],[0,7,12],[0,3,7,12],[0,5,9,12],[0,4,7,11,12]];const notes=patterns[Math.floor(variant/10)].map(n=>root*Math.pow(2,n/12));notes.forEach((hz,i)=>{const t=start+.16+i*.14,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)});setTimeout(()=>{master.disconnect();limiter.disconnect()},2300);
  }catch(e){}};if(ac.state==="running")play();else ac.resume().then(play).catch(()=>{});
 }
-(function(){const music=document.getElementById("musica-hero");if(!music)return;const btn=document.createElement("button");btn.type="button";btn.id="victory-sound";btn.className=music.className;let enabled=resumeData.effects!==false;function render(){btn.textContent=enabled?"🎆 Efeitos ligados":"🔇 Efeitos desligados";btn.setAttribute("aria-pressed",String(enabled))}btn.onclick=()=>{enabled=!enabled;remember("effects",enabled);render();if(enabled)victorySound("star")};render();music.insertAdjacentElement("afterend",btn)})();
+
 
 function showVictory(name,type,done){
  const art=victoryArt(type);
@@ -754,7 +756,7 @@ function showVictory(name,type,done){
 }
 
 const victoryQueue=[];let victoryBusy=false;
-function celebrateVictory(name,type="medal",onComplete){if(type!=="effort"&&resumeData.effects!==false&&typeof navigator!=="undefined"&&typeof navigator.vibrate==="function")navigator.vibrate(22);victoryQueue.push([name,type,onComplete]);nextVictory()}
+function celebrateVictory(name,type="medal",onComplete){if(type!=="effort"&&window.MMXAudio?.allowed("rewards")!==false&&typeof navigator!=="undefined"&&typeof navigator.vibrate==="function")navigator.vibrate(22);victoryQueue.push([name,type,onComplete]);nextVictory()}
 function nextVictory(){if(victoryBusy||!victoryQueue.length)return;victoryBusy=true;const [name,type,onComplete]=victoryQueue.shift();showVictory(name,type,()=>{victoryBusy=false;try{onComplete?.()}finally{nextVictory()}})}
 function rewardProgress(before,name,type){
  celebrateVictory(name,type);
@@ -867,10 +869,11 @@ if(voice){voice.addEventListener("play",()=>{b.disabled=true;});for(const event 
 /* v49: apresentações gravadas dos personagens */
 (function(){
 const music=document.getElementById("audio-tema"),tutor=document.getElementById("audio-peao"),control=document.getElementById("musica-hero");
-const names=["rei","rainha","bispo","cavalo","torre"];const audio=new Audio();audio.preload="none";let resume=false,token=0;
+const names=["rei","rainha","bispo","cavalo","torre"];const audio=new Audio();window.MMXAudio?.registerVoice(audio);audio.preload="none";let resume=false,token=0;
 function stop(){token++;audio.pause();audio.currentTime=0;if(resume&&music){resume=false;music.play().catch(()=>{});}if(control)control.disabled=false;}
 document.addEventListener("mmx-stop-character",stop);window.addEventListener("hashchange",stop);audio.addEventListener("ended",stop);audio.addEventListener("error",stop);
-function play(name){document.dispatchEvent(new Event("mmx-stop-experience"));if(!audio.paused&&audio.src.endsWith("voz-"+name+".mp3.mp3")){stop();return}if(name==="peao"&&tutor&&!tutor.paused){document.dispatchEvent(new Event("mmx-stop-tutor"));return}stop();document.dispatchEvent(new Event("mmx-stop-tutor"));if(name==="peao"){if(document.getElementById("pb").hidden)document.getElementById("pf").click();document.dispatchEvent(new Event("mmx-peao-intro"));return;}const run=token;resume=!!music&&!music.paused;if(resume)music.pause();if(control)control.disabled=true;audio.src="voz-"+name+".mp3.mp3";audio.play().catch(()=>{if(run===token)stop()});}
+function play(name){if(window.MMXAudio?.allowed("voice")===false)return;document.dispatchEvent(new Event("mmx-stop-experience"));if(!audio.paused&&audio.src.endsWith("voz-"+name+".mp3.mp3")){stop();return}if(name==="peao"&&tutor&&!tutor.paused){document.dispatchEvent(new Event("mmx-stop-tutor"));return}stop();document.dispatchEvent(new Event("mmx-stop-tutor"));if(name==="peao"){if(document.getElementById("pb").hidden)document.getElementById("pf").click();document.dispatchEvent(new Event("mmx-peao-intro"));return;}const run=token;resume=!!music&&!music.paused;if(resume)music.pause();if(control)control.disabled=true;audio.src="voz-"+name+".mp3.mp3";audio.play().catch(()=>{if(run===token)stop()});}
 document.querySelectorAll(".hero .chars figure,#pecas .card").forEach(el=>{const img=el.querySelector("img[data-c]");if(!img)return;const name=img.dataset.c;if(!names.includes(name)&&name!=="peao")return;el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Ouvir "+img.alt);el.style.cursor="pointer";el.addEventListener("click",()=>play(name));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play(name)}});});
 })();
+
 

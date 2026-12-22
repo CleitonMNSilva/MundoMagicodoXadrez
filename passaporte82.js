@@ -58,10 +58,12 @@ function nextItem(){
  const trail=[...group.slice(idx+1),...group.slice(0,idx+1)];return trail.find(x=>!solved(x))||(level==='auto'?P.suggested(d,bank):trail[0])||bank[0];
 }
 const guideButton=$('peao-guide'), guideAudio=$('peao-guide-audio'), guideStatus=$('peao-guide-status');
-let guideClip=null;
+let guideClip=null,lastAutoClip=null;
+function autoGuide(){if(!guideClip||!guideAudio||!guideButton||!window.MMXAudio?.isUnlocked()||window.MMXAudio.allowed('voice')===false||!guideAudio.paused||guideClip.src===lastAutoClip)return;lastAutoClip=guideClip.src;guideButton.click()}
+document.addEventListener('mmx-audio-unlocked',()=>queueMicrotask(autoGuide));
 function stopGuide(){if(!guideAudio||!guideButton)return;guideAudio.pause();if(guideAudio.readyState)guideAudio.currentTime=0;guideButton.textContent=guideClip?'🔊 Resumo do Peão: '+guideClip.topic:'🔊 Ouvir resumo do Peão';}
 if(guideButton&&guideAudio){
- guideButton.onclick=()=>{if(!guideAudio.paused){stopGuide();return}if(!guideClip)return;window.mmxExperience?.stop();guideAudio.src=guideClip.src;guideButton.textContent='⏹ Parar voz do Peão';guideStatus.textContent='Resumo gravado da regra; a orientação específica está escrita acima.';guideAudio.play().catch(()=>{stopGuide();guideStatus.textContent='A gravação original não abriu.'});};
+ guideButton.onclick=()=>{if(!guideAudio.paused){stopGuide();return}if(!guideClip||window.MMXAudio?.allowed('voice')===false)return;window.mmxExperience?.stop();guideAudio.src=guideClip.src;guideButton.textContent='⏹ Parar voz do Peão';guideStatus.textContent='Resumo gravado da regra; a orientação específica está escrita acima.';guideAudio.play().catch(()=>{stopGuide();guideStatus.textContent='A gravação original não abriu.'});};
  guideAudio.addEventListener('ended',stopGuide);guideAudio.addEventListener('error',()=>{stopGuide();guideStatus.textContent='A gravação original não abriu.'});
  document.addEventListener('mmx-stop-experience',stopGuide);window.addEventListener('hashchange',stopGuide);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopGuide()});
@@ -75,7 +77,7 @@ function open(item,focus=false){
  if(position){drawBoard();}else item.options.forEach((option,i)=>{
    const b=el('button',option);b.type='button';b.onclick=()=>choice(i,b);$('challenge-options').append(b);
  });
- list();if(focus){$('challenge-title').focus({preventScroll:true});window.mmxExperience?.reveal($('challenge-title'));}
+ list();if(focus)queueMicrotask(autoGuide);if(focus){$('challenge-title').focus({preventScroll:true});window.mmxExperience?.reveal($('challenge-title'));}
 }
 function success(){
  if(done)return;done=true;$('hint').disabled=true;
@@ -153,3 +155,4 @@ window.addEventListener('storage',()=>{drawDashboard();list();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawDashboard();});
 saved(P.track(store));drawDashboard();open(recommendation());
 })();
+

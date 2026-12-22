@@ -39,7 +39,7 @@
  names.forEach((name,i)=>{
    const b=el('button');b.type='button';const img=el('img');img.src='personagem-'+ids[i]+'.webp';img.alt='';b.append(img,el('span',name));b.addEventListener('click',()=>{
      data.avatar=i;save();setAvatar();$('avatar-status').textContent=name+' acompanha sua jornada.';
-     $('voice').pause();$('voice').src=voices[i];$('voice').hidden=false;
+     $('voice').pause();$('voice').src=voices[i];$('voice').hidden=false;if(window.MMXAudio?.allowed('voice')!==false)$('voice').play().catch(()=>{});
    });$('avatar-list').append(b);
  });
  realms.forEach((name,i)=>{const o=el('option',name+' · '+(i*100+1)+'–'+format((i+1)*100));o.value=i;$('realm').append(o);});
@@ -173,3 +173,4 @@
  $('advance').addEventListener('click',advance);
  setAvatar();show('map',false);
 })();
+

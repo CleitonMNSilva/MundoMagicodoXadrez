@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="mmx-version" content="90">
+<meta name="mmx-version" content="91">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file: blob:; connect-src 'self' https://mundo-magico-voz-peao-piloto.placidsparrow512.chatgpt.site; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" sizes="any" href="mascote-valente-192.svg">
 
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="style.css?v=85"><link rel="stylesheet" href="experiencia82.css?v=82">
 <link rel="stylesheet" href="reino-logica.css?v=1">
 <meta property="og:title" content="Mundo Mágico do Xadrez"><meta property="og:description" content="Aprenda xadrez com o Peão Valente!"><meta property="og:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp"><meta property="og:url" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://cleitonmnsilva.github.io/MundoMagicodoXadrez/personagem-peao.webp">
-<style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style><style>nav .route-music{font-size:14px;padding:5px 12px;box-shadow:none;background:#234e35;border:1px solid #ffffff80}nav .route-music:disabled{opacity:.6;cursor:default}</style><link rel="stylesheet" href="mmx86.css?v=89"></head>
+<style>body.route-ready > section[hidden],body.route-ready > header.hero[hidden]{display:none!important}.world-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}.world-menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;padding:12px;text-align:center;background:var(--card);color:var(--ink);border:2px solid var(--p);border-radius:18px;text-decoration:none;box-shadow:0 4px 0 #0002;font-size:16px}.world-menu a span{font-size:32px}.world-menu a:nth-child(3n+2){border-color:#3477c3}.world-menu a:nth-child(3n){border-color:#d95f00}.world-menu a:focus-visible,nav a:focus-visible{outline:3px solid #f5b700;outline-offset:3px}nav a[aria-current="page"]{background:#ffffff35}body.route-ready > section{padding-top:24px}body.route-ready > #mundos{padding-top:24px}body.route-ready > #jogar{padding-top:24px}</style><style>nav .route-music{font-size:14px;padding:5px 12px;box-shadow:none;background:#234e35;border:1px solid #ffffff80}nav .route-music:disabled{opacity:.6;cursor:default}</style><link rel="stylesheet" href="mmx86.css?v=89"><link rel="stylesheet" href="audio91.css?v=91"></head>
 <body>
 <nav aria-label="Navegação principal"><a href="#inicio">🏠 Início</a><a href="#jogar">♟ Jogar</a><a href="#escola">🎓 Aprender</a><a href="#mundos">🗺️ Mundos</a><a href="jornada-magica.html">🏅 Minha Jornada</a></nav>
 
@@ -31,13 +31,13 @@
 <a class="btn" href="#jogar">Quero jogar!</a>
 <a class="btn cinema-btn" href="#escola">Quero aprender!</a>
 <a class="btn s" href="passaporte.html">🏅 Meu Passaporte</a>
-<button id="musica-hero" class="btn music-hero" type="button">🎵 Ligar música</button>
+<button id="musica-hero" class="btn music-hero" type="button">🎵 Música ligada</button>
 <p class="store-note">📱 Instalação no celular pelo navegador · Google Play e App Store em preparação</p>
 
 <div class="app-actions">
   <button id="installApp" class="btn s" type="button" hidden>📲 Instalar aplicativo</button></div>
 <div class="chars"><figure><img data-c="peao" alt="Peão Valente"><figcaption>Peão Valente</figcaption></figure><figure><img data-c="rainha" alt="Rainha Estrela"><figcaption>Rainha Estrela</figcaption></figure><figure><img data-c="rei" alt="Rei Sábio"><figcaption>Rei Sábio</figcaption></figure><figure><img data-c="bispo" alt="Bispo Sorriso"><figcaption>Bispo Sorriso</figcaption></figure><figure><img data-c="cavalo" alt="Cavalo Faísca"><figcaption>Cavalo Faísca</figcaption></figure><figure><img data-c="torre" alt="Torre Forte"><figcaption>Torre Forte</figcaption></figure></div>
-<audio id="audio-tema" preload="none" loop src="New%20music%20node.mp3"></audio></header>
+<audio id="audio-tema" preload="metadata" loop src="New%20music%20node.mp3"></audio></header>
 <section id="jogar">
 <h2>♟ Jogue xadrez</h2>
 <p class="sub"><a class="btn" href="arena-magica-3d.html">✦ Jogar Arena Mágica 3D</a></p>
@@ -329,8 +329,8 @@ else:
 <section id="perfil-reino" class="mmx-v86-section" hidden></section>
 <section id="planos-reino" class="mmx-v86-section" hidden></section>
 <section id="treino-reforco" class="mmx-v86-section" hidden></section>
-<script src="passaporte82-core.js?v=82"></script><script src="voz-peao84.js?v=84"></script><script src="experiencia81.js?v=89"></script><script src="numeros.js?v=37"></script><script src="biblioteca.js?v=72"></script><script src="voz-piloto85.js?v=85"></script><script src="script.js?v=89"></script>
-<script src="escolinha60.js?v=89" defer></script>
+<script src="audio91.js?v=91"></script><script src="passaporte82-core.js?v=82"></script><script src="voz-peao84.js?v=84"></script><script src="experiencia81.js?v=91"></script><script src="numeros.js?v=37"></script><script src="biblioteca.js?v=72"></script><script src="voz-piloto85.js?v=85"></script><script src="script.js?v=91"></script>
+<script src="escolinha60.js?v=91" defer></script>
 <script src="peao61.js?v=81" defer></script>
 <script src="piloto65.js?v=65" defer></script>
 <dialog id="cinema" aria-labelledby="cinema-title">
@@ -341,7 +341,8 @@ else:
 <script src="aventuras40.js?v=82" defer></script>
 <script src="reino-logica.js?v=82" defer></script>
 
-<script src="personalization86.js?v=87"></script><script src="lessons86.js?v=87"></script><script src="mmx86.js?v=89"></script><script src="reino-voz88.js?v=88"></script>
+<script src="personalization86.js?v=87"></script><script src="lessons86.js?v=87"></script><script src="mmx86.js?v=91"></script><script src="reino-voz88.js?v=91"></script>
 </body>
 </html>
+
 

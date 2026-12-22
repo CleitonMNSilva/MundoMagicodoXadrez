@@ -71,7 +71,7 @@ function celebrate(earned){
  }
  celebrationTimer=setTimeout(clearReward,1050);
  try{
-   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   if(window.MMXAudio?.allowed("rewards")===false)return;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
    soundContext??=new Audio();const ac=soundContext;
    const play=()=>{
      const t=ac.currentTime+.02;
@@ -110,7 +110,7 @@ function open(i,feedback='',focus=true){
  instructor('1. Entenda a regra','Observe a posição. O Peão Valente vai mostrar a jogada.');
  const [pos,from]=a.demo;showBoard(pos,{from,highlight:true});
  $('board').hidden=false;$('help').hidden=true;
- $('voice').pause();$('voice').hidden=i!==5;
+ $('voice').pause();$('voice').hidden=i!==5;if(i===5&&window.MMXAudio?.isUnlocked()&&window.MMXAudio.allowed('voice'))$('voice').play().catch(()=>{});
  $('source').hidden=!a.source;$('source').replaceChildren();
  if(a.source){const l=document.createElement('a');l.textContent='Registro: '+a.source[0];l.href=a.source[1];l.target='_blank';l.rel='noopener';$('source').append(l);}
  status(feedback);primary('Ver a jogada');outline();
@@ -188,3 +188,4 @@ $('primary').addEventListener('click',()=>{
 $('help').addEventListener('click',()=>{if(mode==='practice')status(tip());});
 if(completed>=aulas.length)finish();else open(completed,'',false);
 })();
+

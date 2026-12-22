@@ -27,7 +27,7 @@ function canClaim(s){if(s.h>=100)return true;let count=0;const k=key(s);for(let 
 const api={start,classify,choose,canClaim};
 if(typeof module==='object'){module.exports=api;return;}
 const $=id=>document.getElementById(id),board=$('board'),promo=$('promotion'),cells=[];
-let state=start(),selected=null,options=[],last=null,hinted=[],records=[],timer=null,epoch=0,over=false,level='0',sound=false,audioCtx=null,voice=null;
+let state=start(),selected=null,options=[],last=null,hinted=[],records=[],timer=null,epoch=0,over=false,level='0',voice=null;
 const READY={kind:'ready',symbol:'✦',label:'Pronto para a aventura',text:'Vamos jogar! Toque em uma peça branca para ver suas casas possíveis.'};
 // Adicionar somente arquivos aprovados, já gravados na voz original do Peão Valente.
 // Nenhuma chamada externa, síntese vocal ou chave de API.
@@ -36,11 +36,7 @@ const images=root.MMXArenaAssets||{};
 const asset=p=>images[p]||p;
 const pieceSrc=p=>asset('peca-'+(M.isW(p)?'branca':'preta')+'-'+assetNames[p.toLowerCase()]+'.svg');
 function stopVoice(){if(voice){voice.pause();voice=null;}}
-function cue(kind){if(!sound)return;stopVoice();if(approvedVoice[kind]){voice=new Audio(asset(approvedVoice[kind]));voice.play().catch(()=>{});}
- if(!audioCtx||audioCtx.state!=='running')return;
- const tones={move:[440],capture:[520,660],check:[330,440],danger:[300,260],promotion:[440,550,660],castle:[350,520],mate:[440,550,660,880],draw:[440,330]}[kind]||[440];
- tones.forEach((hz,i)=>{const t=audioCtx.currentTime+i*.075,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.055,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.13);});
-}
+function cue(kind){root.MMXAudio?.cue(kind);if(root.MMXAudio?.allowed('voice')&&approvedVoice[kind]){stopVoice();voice=new Audio(asset(approvedVoice[kind]));root.MMXAudio.registerVoice(voice);voice.play().catch(()=>{});}}
 function react(r,play=true){$('coach').textContent=r.text;$('emotion').textContent=r.symbol;$('reaction-label').textContent=r.label;const card=$('reaction');card.dataset.event=r.kind;card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse');if(play)cue(r.kind);}
 function rivalReaction(event,mover){
  const r=$('rival'),icon=$('rival-emotion');
@@ -97,7 +93,7 @@ $('claim').onclick=()=>{if(over||!canClaim(state))return;cancelPending();over=tr
 $('cancel-promo').onclick=()=>promo.close();
 function style(mode){document.body.classList.toggle('classic',mode==='classic');$('classic').setAttribute('aria-pressed',String(mode==='classic'));$('magic').setAttribute('aria-pressed',String(mode==='magic'));}
 $('magic').onclick=()=>style('magic');$('classic').onclick=()=>style('classic');
-$('sound').onclick=async()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'♪ Som ligado':'♪ Som desligado';if(!sound){stopVoice();if(audioCtx?.state==='running')audioCtx.suspend().catch(()=>{});return;}try{audioCtx??=new (root.AudioContext||root.webkitAudioContext)();await audioCtx.resume();cue('move');}catch{}};
 reset();
 })(typeof globalThis!=='undefined'?globalThis:this);
+
 

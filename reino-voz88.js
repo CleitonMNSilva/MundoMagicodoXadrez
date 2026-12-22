@@ -10,7 +10,7 @@ const tracks=[
  {name:'Peão Valente',label:'o Peão',src:'reino-peao.mp3?v=88'}
 ];
 const cards=[...root.querySelectorAll('.q')], buttons=[...root.querySelectorAll('.reino-voice')];
-let active=-1, whole=false, run=0, ownEvent=false, wasMusic=false,state='idle';
+let autoStarted=false,active=-1, whole=false, run=0, ownEvent=false, wasMusic=false,state='idle';
 function say(message){status.textContent=message}
 function refresh(){
  playAll.textContent=whole&&state==='playing'?'⏸ Pausar história':whole&&state==='paused'?'▶ Continuar história':'▶ Ouvir a história';
@@ -23,7 +23,7 @@ function stop(message='Com as vozes do Rei, da Rainha e do Peão Valente.'){run+
 function claimSound(){ownEvent=true;for(const type of ['mmx-stop-experience','mmx-stop-character','mmx-stop-tutor'])document.dispatchEvent(new Event(type));ownEvent=false;wasMusic=!!music&&!music.paused;if(wasMusic)music.pause()}
 function failure(expected){if(expected!==run)return;state='paused';restoreMusic();refresh();say('Não foi possível tocar agora. Toque em continuar para tentar novamente. O diálogo está escrito na tela.')}
 function play(i,continuous,{advance=false,resume=false}={}){
- if(!tracks[i]||root.hidden)return;
+ if(!tracks[i]||root.hidden||window.MMXAudio?.allowed('voice')===false)return;
  if(!advance){if(!resume){stop();claimSound()}else if(!wasMusic)claimSound()}
  const expected=++run;
  active=i;whole=continuous;state='playing';
@@ -40,7 +40,10 @@ buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(active===i&&state==='p
 audio.addEventListener('ended',()=>{if(state!=='playing')return;if(whole&&active<tracks.length-1)play(active+1,true,{advance:true});else stop(whole?'História concluída! Continue explorando o reino.':'Fala concluída. Ouça outro personagem!')});
 audio.addEventListener('error',()=>{if(active>=0&&state==='playing')failure(run)});
 for(const type of ['mmx-stop-experience','mmx-stop-character','mmx-stop-tutor'])document.addEventListener(type,()=>{if(!ownEvent&&active>=0)stop()});
-window.addEventListener('hashchange',()=>{if(location.hash!=='#reino'&&active>=0)stop()});
+function autoStory(){if(location.hash!=='#reino'||root.hidden||autoStarted||!window.MMXAudio?.isUnlocked()||window.MMXAudio.allowed('voice')===false||active>=0)return;autoStarted=true;play(0,true)}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#reino'){autoStarted=false;if(active>=0)stop()}else queueMicrotask(autoStory)});
+document.addEventListener('mmx-audio-unlocked',()=>queueMicrotask(autoStory));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
 refresh();
 })();
+

@@ -6,7 +6,7 @@
  const prefs=()=>{try{return JSON.parse(localStorage.getItem('mmx-senses-v1')||'{}')}catch{return {}}};
  let enabled=prefs().narration!==false, activated=false, audio, utterance, sequence=0, restoreMusic=false, activeText='', lastCue=0, timer=0;
  const engine=window.speechSynthesis, controls=[];
- const effects=()=>read().effects!==false;
+ const effects=()=>window.MMXAudio?.allowed('moves')!==false;
  const isVisible=el=>!!el&&!el.closest('[hidden]')&&el.getClientRects().length>0;
  const topBar=()=>{const nav=doc.querySelector('body > nav, body > header.top');return nav&&['sticky','fixed'].includes(getComputedStyle(nav).position)?nav.getBoundingClientRect().height:0};
  const bottomBar=()=>{const footer=doc.querySelector(".mmx-footer");return footer&&getComputedStyle(footer).position==="fixed"?footer.getBoundingClientRect().height:0;};
@@ -38,7 +38,7 @@
  function clean(text){return text.replace(/[\u{1F300}-\u{1FAFF}\uFE0F]/gu,' ').replace(/→/g,' para ').replace(/\b([a-h])([1-8])\b/gi,'$1 $2').replace(/\s+/g,' ').trim();}
  function speech(text,{manual=false,onEnd,onError,video=false}={}){
   if(!manual&&(!enabled||!activated))return false;
-  if(!text||(!video&&$('cinema')?.open))return false;
+  if(window.MMXAudio?.allowed('voice')===false||!text||(!video&&$('cinema')?.open))return false;
   if(!manual&&['escola-audio-regra','audio-peao'].some(id=>$(id)&&!$(id).paused))return false;
   // Apenas narra conteúdo didático do jogo, nunca perguntas digitadas/pessoais.
   const value=clean(text);if(!value)return false;
@@ -70,15 +70,8 @@
   try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio??=new AC();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}
  }
  function cue(type='tap'){
-  if(!effects()||$('cinema')?.open)return;
-  const now=performance.now();if(type==='tap'&&now-lastCue<90)return;lastCue=now;
-  initAudio();if(!audio||audio.state!=='running')return;
-  const notes=type==='correct'?[523,659,784]:type==='retry'?[330,294]:type==='move'?[440,587]:[620];
-  try{const t=audio.currentTime+.01;notes.forEach((frequency,i)=>{const o=audio.createOscillator(),g=audio.createGain(),start=t+i*.085;
-   o.type='sine';o.frequency.value=frequency;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(type==='tap'?.035:.065,start+.012);g.gain.exponentialRampToValueAtTime(.0001,start+.12);
-   o.connect(g);g.connect(audio.destination);o.start(start);o.stop(start+.13);});
-   if(type==='correct'&&typeof navigator.vibrate==='function')navigator.vibrate(22);
-  }catch{}
+  if($('cinema')?.open)return;
+  if(window.MMXAudio){window.MMXAudio.cue(type);return}
  }
  function activate(){activated=true;enabled=true;updateControls();initAudio();}
  const targets=[
@@ -154,3 +147,4 @@
  window.mmxExperience={reveal,anchor,restore,cue,speech,stop,activate,enabled:()=>enabled&&activated};
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',addControls,{once:true});else addControls();
 })();
+

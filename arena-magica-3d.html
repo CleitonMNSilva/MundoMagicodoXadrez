@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#17283c"><title>Arena Mágica 3D | Mundo Mágico do Xadrez</title>
 <link rel="stylesheet" href="arena-magica-3d.css?v=90">
-</head>
+<link rel="stylesheet" href="audio91.css?v=91"></head>
 <body>
 <header class="top"><a class="back" href="index.html#jogar">‹ Jogo tradicional</a><span>Modo Arena • Mundo Mágico do Xadrez</span></header>
 <main class="shell">
@@ -13,7 +13,7 @@
  <div class="settings">
   <label>Adversário<select id="opponent"><option value="0">Peão Valente · iniciante</option><option value="1">Bispo Sorriso · fácil</option><option value="2">Cavalo Faísca · médio</option><option value="3">Rei Sábio · desafio</option><option value="local">Dois jogadores</option></select></label>
   <div class="style-control" role="group" aria-label="Estilo do tabuleiro"><button id="magic" aria-pressed="true">✦ Arena 3D</button><button id="classic" aria-pressed="false">Clássico</button></div>
-  <button id="sound" aria-pressed="false" class="iconbutton">♪ Som desligado</button>
+  <div id="mmx-audio-mount"></div>
  </div>
  <div class="game">
   <section class="battle" aria-label="Partida">
@@ -29,12 +29,13 @@
    </article>
    <article class="rival" id="rival"><span id="rival-emotion" aria-hidden="true">✦</span><img id="rival-image" src="personagem-peao.webp" alt=""><div><span class="role">ADVERSÁRIO</span><h3 id="rival-name">Peão Valente</h3><p id="rival-status" aria-live="polite">Esperando sua jogada.</p></div></article>
    <section class="history"><h3>Últimos lances</h3><ol id="history"><li class="empty">Sua aventura começa aqui.</li></ol></section>
-   <p class="note">As reações acompanham a partida. Ligue o som para ouvir efeitos. As vozes originais estão em preparação.</p>
+   <p class="note">As reações acompanham a partida. Música, movimentos e premiações começam ligados; ajuste no menu Som. As vozes originais estão em preparação.</p>
   </aside>
  </div>
  <footer><a href="index.html#mundos">⌂ Mundo Mágico do Xadrez</a><span>Modo Arena · progresso independente</span></footer>
 </main>
 <dialog id="promotion" aria-labelledby="promo-title"><h2 id="promo-title">Seu peão chegou ao outro lado!</h2><p>Escolha a nova peça.</p><div id="promo-options"></div><button id="cancel-promo">Voltar</button></dialog>
-<script src="motor82.js?v=82"></script><script src="arena-magica-3d.js?v=90"></script><script src="pwa.js?v=72"></script>
+<script src="audio91.js?v=91"></script><script src="motor82.js?v=82"></script><script src="arena-magica-3d.js?v=91"></script><script src="pwa.js?v=72"></script>
 </body></html>
+
 

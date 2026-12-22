@@ -73,7 +73,7 @@ practice.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 if(b.id==="mmx-next"){advance();return}if(b.id==="mmx-restart"){clearTimeout(advanceTimer);done=0;write("mmx-practice-progress-v2","0");advance();return}if(b.id==="mmx-try-again"){if(celebration)advance();else{selected=false;message="";renderPractice()}return}
 const pos=b.dataset.square,l=lessons[done];if(!pos||!l||celebration)return;if(pos===l.from){selected=true;message="";renderPractice();return}if(!selected){message="Primeiro toque no "+pieceNames[l.piece]+".";renderPractice();return}
 if(!answer(l,pos)){message=legalMoves(l).includes(pos)?"Boa tentativa. Agora procure o objetivo da missão.":"Quase! Observe a regra e escolha uma casa marcada.";renderPractice();return}
-const moved={...l.board};delete moved[l.from];moved[pos]=l.piece;celebration={index:done,to:pos,board:moved};done++;write("mmx-practice-progress-v2",String(done));selected=false;message="";renderPractice();notify("🎉 +20 XP!");advanceTimer=setTimeout(advance,1750)});
+const moved={...l.board};delete moved[l.from];moved[pos]=l.piece;celebration={index:done,to:pos,board:moved};done++;write("mmx-practice-progress-v2",String(done));selected=false;message="";renderPractice();notify("🎉 +20 XP!");window.MMXAudio?.cue("correct");advanceTimer=setTimeout(advance,1750)});
 // Start the real chess engine first; then present its board immediately.
 const game=$("jogar"),opponents=$("opp"),two=$("dois"),gamePlay=game?.querySelector(".play"),gameBoard=$("pg");
 if(game&&opponents&&two&&gamePlay&&gameBoard){
@@ -97,3 +97,4 @@ if(game&&opponents&&two&&gamePlay&&gameBoard){
 function route(){document.body.dataset.mmxPage=activePage();for(const el of [...drawer.querySelectorAll("a[href^='#']"),...footer.querySelectorAll("a")]){if(el.hash==="#"+activePage())el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")}closeMenu();if(activePage()==="treino-reforco")renderPractice()}
 document.body.classList.add("mmx-v86");applyScene();renderHome();renderPersonal();renderAccount();renderPractice();route();window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
 })();
+

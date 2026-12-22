@@ -68,7 +68,7 @@
   const board=Board(boardEl,tryMove);
   const ruleAudio=$("escola-audio-regra"),ruleButton=$("escola-ouvir-regra"),ruleStatus=$("escola-audio-status");
   const music=$("audio-tema"),musicButton=$("musica-hero");
-  let playing=false,resumeMusic=false,claimedMusicButton=false,audioTurn=0;
+  let playing=false,resumeMusic=false,claimedMusicButton=false,audioTurn=0,lastAutoLesson=-1;
   function stopRule(failed=false){
     if(!playing)return;
     playing=false;audioTurn++;
@@ -83,6 +83,7 @@
     ruleStatus.textContent=failed?"O áudio não abriu. A regra continua escrita acima.":"";
   }
   function playRule(){
+    if(window.MMXAudio?.allowed("voice")===false)return;
     if(playing){stopRule();return;}
     document.dispatchEvent(new Event("mmx-stop-character"));
     document.dispatchEvent(new Event("mmx-stop-tutor"));
@@ -215,6 +216,7 @@
     $("escola-adult-total").textContent=$("escola-total").textContent;
     $("escola-medidor").value=state.progress.filter(x=>x.done).length;
   }
+  function autoRule(){if(!window.MMXAudio?.isUnlocked()||window.MMXAudio.allowed("voice")===false||$("escola").hidden||$("cinema")?.open||lastAutoLesson===state.current||playing)return;lastAutoLesson=state.current;playRule();}
   function show(focus=false){
     const anchor=focus==="practice"?window.mmxExperience?.anchor(boardEl):null;
     stopRule();sceneEpoch++;clearTimeout(stepTimer);
@@ -253,6 +255,7 @@
     board.set(position);showMarks();
     for(let i=0;i<64;i++)cell(i).tabIndex=scenario&&i===index(scenario.from)?0:-1;
     setText("");
+    queueMicrotask(autoRule);
     if(focus){
       if(focus!=="practice"){
         const tab=$("escola-aula-"+state.current);group.scrollLeft=tab.offsetLeft-group.offsetLeft-(group.clientWidth-tab.clientWidth)/2;
@@ -283,7 +286,8 @@
     ruleAudio.addEventListener("error",()=>stopRule(true));
     document.addEventListener("mmx-stop-character",()=>stopRule());
     document.addEventListener("mmx-stop-tutor",()=>stopRule());
-    window.addEventListener("hashchange",()=>{if($("escola").hidden)stopRule();});
+    window.addEventListener("hashchange",()=>{if($("escola").hidden){stopRule();lastAutoLesson=-1;}else queueMicrotask(autoRule);});
+    document.addEventListener("mmx-audio-unlocked",()=>queueMicrotask(autoRule));
     document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRule();});
     boardEl.addEventListener("keydown",event=>{
       const indexNow=Array.prototype.indexOf.call(boardEl.children,event.target);
@@ -328,3 +332,4 @@ function atualizarTrilhas(){
 atualizarTrilhas();
 window.addEventListener('pageshow',atualizarTrilhas);
 window.addEventListener('storage',atualizarTrilhas);
+
