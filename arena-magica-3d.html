@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17283c"><title>Arena Mágica 3D | Mundo Mágico do Xadrez</title>
+<link rel="stylesheet" href="arena-magica-3d.css">
+</head>
+<body>
+<header class="top"><a class="back" href="index.html#jogar">‹ Jogo tradicional</a><span>Protótipo • Mundo Mágico do Xadrez</span></header>
+<main class="shell">
+ <div class="hero"><div><p class="eyebrow">CASTELO REAL</p><h1>Arena Mágica 3D</h1><p>Escolha sua peça, toque no destino e viva cada jogada!</p></div><div class="crest" aria-hidden="true">♜</div></div>
+ <div class="settings">
+  <label>Adversário<select id="opponent"><option value="0">Peão Valente · iniciante</option><option value="1">Bispo Sorriso · fácil</option><option value="2">Cavalo Faísca · médio</option><option value="3">Rei Sábio · desafio</option><option value="local">Dois jogadores</option></select></label>
+  <div class="style-control" role="group" aria-label="Estilo do tabuleiro"><button id="magic" aria-pressed="true">✦ Arena 3D</button><button id="classic" aria-pressed="false">Clássico</button></div>
+  <button id="sound" aria-pressed="false" class="iconbutton">♪ Som desligado</button>
+ </div>
+ <div class="game">
+  <section class="battle" aria-label="Partida">
+   <div class="turnbar"><span class="indicator"></span><strong id="turn" aria-live="polite">Sua vez · brancas</strong><span id="move-count">0 lances</span></div>
+   <div class="board-frame"><div class="board" id="board" role="group" aria-label="Tabuleiro de xadrez"></div></div>
+   <div class="captures"><span>Brancas capturaram <b id="white-captures">—</b></span><span>Pretas capturaram <b id="black-captures">—</b></span></div>
+   <div class="actions"><button id="hint">✦ Dica</button><button id="undo">↶ Desfazer</button><button id="new">⟳ Novo jogo</button><button id="claim" hidden>Pedir empate</button></div>
+  </section>
+  <aside class="side">
+   <article class="reaction" id="reaction" data-event="ready">
+    <div class="portrait"><img id="mascot" src="personagem-peao.webp" alt="Peão Valente"><span class="emotion" id="emotion" aria-hidden="true">✦</span></div>
+    <div class="speech"><span class="role">SEU TREINADOR</span><h2>Peão Valente</h2><p id="coach" role="status">Vamos jogar! Toque em uma peça branca para ver suas casas possíveis.</p><span id="reaction-label" class="reaction-label">Pronto para a aventura</span></div>
+   </article>
+   <article class="rival"><img id="rival-image" src="personagem-peao.webp" alt=""><div><span class="role">ADVERSÁRIO</span><h3 id="rival-name">Peão Valente</h3><p id="rival-status" aria-live="polite">Esperando sua jogada.</p></div></article>
+   <section class="history"><h3>Últimos lances</h3><ol id="history"><li class="empty">Sua aventura começa aqui.</li></ol></section>
+   <p class="note">As reações seguem o que acontece na partida. Os sons são efeitos leves; as vozes originais serão adicionadas após sua aprovação.</p>
+  </aside>
+ </div>
+ <footer><a href="index.html#mundos">⌂ Mundo Mágico do Xadrez</a><span>Modo experimental · não altera seu progresso</span></footer>
+</main>
+<dialog id="promotion" aria-labelledby="promo-title"><h2 id="promo-title">Seu peão chegou ao outro lado!</h2><p>Escolha a nova peça.</p><div id="promo-options"></div><button id="cancel-promo">Voltar</button></dialog>
+<script src="motor82.js"></script><script src="arena-magica-3d.js"></script>
+</body></html>
