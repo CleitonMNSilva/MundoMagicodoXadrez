@@ -42,6 +42,15 @@ function cue(kind){if(!sound)return;stopVoice();if(approvedVoice[kind]){voice=ne
  tones.forEach((hz,i)=>{const t=audioCtx.currentTime+i*.075,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.055,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.13);});
 }
 function react(r,play=true){$('coach').textContent=r.text;$('emotion').textContent=r.symbol;$('reaction-label').textContent=r.label;const card=$('reaction');card.dataset.event=r.kind;card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse');if(play)cue(r.kind);}
+function rivalReaction(event,mover){
+ const r=$('rival'),icon=$('rival-emotion');
+ const opponentMoved=mover==='b',local=level==='local';
+ const text=local?{'mate':'Fim da partida!','draw':'Partida empatada!','check':'Rei em xeque!','capture':'Uma peça foi capturada.','promotion':'Uma nova peça no tabuleiro!','castle':'Roque realizado!','danger':'Uma peça está ameaçada.'}[event.kind]:
+ {'mate':opponentMoved?'Foi uma boa partida! Vamos aprender juntos.':'Parabéns! Você encontrou o xeque-mate!','draw':'Empatamos! Foi uma grande partida.','check':opponentMoved?'Xeque! Procure uma defesa.':'Uau! Preciso proteger meu rei!','capture':opponentMoved?'Consegui capturar uma peça.':'Você capturou uma das minhas peças!','promotion':opponentMoved?'Meu peão se transformou!':'Seu peão chegou até o outro lado!','castle':'O rei está mais protegido!','danger':'Atenção às peças ameaçadas!'}[event.kind];
+ if(text)$('rival-status').textContent=text;
+ r.dataset.event=event.kind;icon.textContent=event.symbol;
+ r.classList.remove('rival-pulse');void r.offsetWidth;r.classList.add('rival-pulse');
+}
 function render(){
  const k=state.b.indexOf(state.t==='w'?'K':'k'),check=M.inCheck(state);
  const legalTargets=new Map(options.map(m=>[m.t,m]));
@@ -68,7 +77,7 @@ function schedule(){if(over||level==='local'||state.t!=='b')return;const ticket=
 function commit(m){
  const allowed=M.legal(state).find(x=>x.f===m.f&&x.t===m.t&&x.promotion===m.promotion);if(!allowed||over)return;
  const before=state;state=M.make(before,allowed);const event=classify(before,allowed,state);records.push({before,m:allowed,event});last=[allowed.f,allowed.t];selected=null;options=[];hinted=[];over=!!M.status(state);
- render();const moved=cells[allowed.t];moved.style.setProperty('--dx',((allowed.f%8)-(allowed.t%8))*108+'%');moved.style.setProperty('--dy',((allowed.f>>3)-(allowed.t>>3))*108+'%');moved.classList.remove('moving');void moved.offsetWidth;moved.classList.add('moving');react(event);schedule();
+ render();const moved=cells[allowed.t];moved.style.setProperty('--dx',((allowed.f%8)-(allowed.t%8))*108+'%');moved.style.setProperty('--dy',((allowed.f>>3)-(allowed.t>>3))*108+'%');moved.classList.remove('moving');void moved.offsetWidth;moved.classList.add('moving');react(event);rivalReaction(event,before.t);schedule();
 }
 function click(i){
  if(over||level!=='local'&&state.t==='b'||promo.open)return;
@@ -78,7 +87,7 @@ function click(i){
  if(p&&M.isW(p)===(state.t==='w')){selected=i;hinted=[];options=M.legal(state).filter(m=>m.f===i);render();react({kind:'ready',symbol:'✦',label:names[p.toLowerCase()],text:options.length?'Toque em uma casa marcada para mover sua peça.':'Essa peça não pode se mover agora. Experimente outra.'},false);}
  else if(selected!==null)react({kind:'ready',symbol:'✦',label:'Tente novamente',text:'Essa casa não é permitida. Escolha uma casa marcada.'},false);
 }
-function reset(){cancelPending();state=start();selected=null;options=[];last=null;hinted=[];records=[];over=false;level=$('opponent').value;const r=level==='local'?['Dois jogadores','rei']:rivals[Number(level)];$('rival-name').textContent=r[0];$('rival-image').src=asset('personagem-'+r[1]+'.webp');$('mascot').src=asset('personagem-peao.webp');render();react(READY,false);}
+function reset(){cancelPending();state=start();selected=null;options=[];last=null;hinted=[];records=[];over=false;level=$('opponent').value;const r=level==='local'?['Dois jogadores','rei']:rivals[Number(level)];$('rival-name').textContent=r[0];$('rival-image').src=asset('personagem-'+r[1]+'.webp');$('mascot').src=asset('personagem-peao.webp');render();react(READY,false);$('rival').dataset.event='ready';$('rival-emotion').textContent='✦';}
 for(let i=0;i<64;i++){const b=document.createElement('button');b.type='button';b.className='sq '+(((i>>3)+(i%8))%2?'dark':'light');b.dataset.square=M.coord(i);const img=document.createElement('img');img.className='piece';img.alt='';img.hidden=true;img.dataset.p='';b.append(img);if(i%8===0){const span=document.createElement('span');span.className='coord';span.textContent=8-(i>>3);b.append(span);}if(i>=56){const span=document.createElement('span');span.className='coord file';span.textContent='abcdefgh'[i%8];b.append(span);}b.onclick=()=>click(i);cells.push(b);board.append(b);}
 $('opponent').onchange=()=>{if(records.length&&!confirm('Iniciar outra partida com este adversário?')){$('opponent').value=level;return;}reset();};
 $('new').onclick=()=>{if(over||!records.length||confirm('Recomeçar a partida?'))reset();};
@@ -91,3 +100,4 @@ $('magic').onclick=()=>style('magic');$('classic').onclick=()=>style('classic');
 $('sound').onclick=async()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'♪ Som ligado':'♪ Som desligado';if(!sound){stopVoice();if(audioCtx?.state==='running')audioCtx.suspend().catch(()=>{});return;}try{audioCtx??=new (root.AudioContext||root.webkitAudioContext)();await audioCtx.resume();cue('move');}catch{}};
 reset();
 })(typeof globalThis!=='undefined'?globalThis:this);
+

@@ -16,5 +16,6 @@ let fn=[...pending.values()][0];pending.clear();fn();assert.equal(ids['move-coun
 ids.classic.onclick();assert.equal(ids['move-count'].textContent,'2 lances');assert.equal(ids.classic.attrs['aria-pressed'],'true');ids.magic.onclick();
 ids.undo.onclick();assert.equal(ids['move-count'].textContent,'0 lances');play('e2','e4');ids.new.onclick();assert.equal(pending.size,0);assert.equal(ids['move-count'].textContent,'0 lances');
 ids.opponent.value='local';ids.opponent.onchange();for(const [f,t] of [['f2','f3'],['e7','e5'],['g2','g4'],['d8','h4']])play(f,t);
-assert.equal(ids['reaction-label'].textContent,'Xeque-mate');assert.equal(ids.turn.textContent,'Partida encerrada');play('a2','a3');assert.equal(ids['move-count'].textContent,'4 lances');ids.undo.onclick();assert.equal(ids['move-count'].textContent,'3 lances');
+assert.equal(ids['reaction-label'].textContent,'Xeque-mate');assert.equal(ids.rival.dataset.event,'mate');assert.equal(ids['rival-status'].textContent,'Fim da partida!');assert.equal(ids['rival-emotion'].textContent,'🏆');assert.equal(ids.turn.textContent,'Partida encerrada');play('a2','a3');assert.equal(ids['move-count'].textContent,'4 lances');ids.undo.onclick();assert.equal(ids['move-count'].textContent,'3 lances');
 console.log('Arena: DOM simulado — seleção, movimento inválido, resposta automática, temas, desfazer, reiniciar, xeque-mate aprovados.');
+
