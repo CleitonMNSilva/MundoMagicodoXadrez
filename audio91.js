@@ -27,7 +27,7 @@ function readNext(){try{const s=localStorage.getItem(nextKey);return s===null?0:
 function readSession(){try{return JSON.parse(sessionStorage.getItem(sessionKey)||'null')}catch{return null}}
 function writeSession(position=music?.currentTime){if(!session)return;session.lastAt=Date.now();if(Number.isFinite(position)&&position>=0)session.position=position;try{sessionStorage.setItem(sessionKey,JSON.stringify(session))}catch{}}
 function rememberPlayed(){if(!session||!music||!allowed('music')||busy()||doc.hidden)return;if(!session.counted){try{localStorage.setItem(nextKey,String(nextIndex(session.index)))}catch{}session.counted=true;}writeSession();}
-function refreshPlaylist(){if(!session)return;if(musicSelect)musicSelect.value=String(session.index);if(musicStatus){musicStatus.textContent=musicError?'Faixa indisponível. Escolha outra música.':`Faixa ${session.index+1} de ${playlist.length} · ${playlist[session.index].title}`;}}
+function refreshPlaylist(){if(!session)return;doc.dispatchEvent(new CustomEvent("mmx-music-track"));if(musicSelect)musicSelect.value=String(session.index);if(musicStatus){musicStatus.textContent=musicError?'Faixa indisponível. Escolha outra música.':`Faixa ${session.index+1} de ${playlist.length} · ${playlist[session.index].title}`;}}
 function selectTrack(index,{position=0,play=true,force=false,counted=false}={}){if(!validIndex(index)||!music)return false;
  if(!force&&session?.index===index&&music.getAttribute('src')===playlist[index].src){if(play)tryMusic();return true}
  musicRun++;pending=false;music.pause();musicError=false;session={index,lastAt:Date.now(),position,counted};seekPosition=position;music.src=playlist[index].src;music.loop=false;music.load();writeSession(position);refreshPlaylist();if(play)tryMusic();return true;
@@ -81,3 +81,4 @@ root.addEventListener('storage',e=>{if(e.key===key){try{const next=normalize(JSO
 root.MMXAudio={allowed,set,cue,registerVoice,unlock,isUnlocked:()=>unlocked,playlist:()=>playlist.map(t=>({...t})),selectMusic:i=>selectTrack(i),nextMusic:()=>shiftTrack(1),previousMusic:()=>shiftTrack(-1),currentMusic:()=>session?.index??0};
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(typeof globalThis!=='undefined'?globalThis:this);
+
