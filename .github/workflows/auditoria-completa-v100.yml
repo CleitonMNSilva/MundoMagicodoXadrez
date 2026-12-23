@@ -18,6 +18,8 @@ jobs:
       - name: Preparar dependências
         run: npm install --no-save playwright@1.51.1 @electric-sql/pglite
       - run: npx playwright install --with-deps chromium
+      - name: Instalar FFmpeg para validação de mídia
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Executar testes existentes
         run: |
           mkdir -p auditoria
