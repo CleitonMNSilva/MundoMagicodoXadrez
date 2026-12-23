@@ -58,10 +58,11 @@ jobs:
                 assert(footer.height<90,'rodapé compacto');
                 assert(await p.locator('#realm-preview-video').isVisible(),'prévia visível');
                 const media=await p.request.get(base+'o-despertar-do-peao.mp4');assert.equal(media.status(),200);assert((await media.body()).length>100000);
-                await p.waitForFunction(()=>document.querySelector('#realm-preview-video').readyState>=1,{},{timeout:15000});
+                for(let i=0;i<50;i++){if(await p.locator('#realm-preview-video').evaluate(v=>v.readyState>=1))break;await new Promise(r=>setTimeout(r,200))}
+                const state=await p.locator('#realm-preview-video').evaluate(v=>({ready:v.readyState,src:v.currentSrc,error:v.error?.message,codec:v.canPlayType('video/webm; codecs="vp9,opus"')}));console.log('Estado da mídia',state);assert(state.ready>=1,'metadados de vídeo');
                 assert.equal(Math.round(await p.locator('#realm-preview-video').evaluate(v=>v.duration)),7);
                 const v=p.locator('#realm-preview-video');await v.evaluate(async v=>{v.muted=true;await v.play()});
-                await p.waitForFunction(()=>document.querySelector('#realm-preview-video').currentTime>0.5,{},{timeout:10000});
+                for(let i=0;i<50;i++){if(await v.evaluate(v=>v.currentTime>0.5))break;await new Promise(r=>setTimeout(r,200))}assert(await v.evaluate(v=>v.currentTime>0.5),'reprodução real');
                 await v.evaluate(v=>{v.pause();v.currentTime=0});
                 assert.equal(await v.evaluate(v=>v.error),null);
                 await p.screenshot({path:'v101-inicio-'+width+'.png',fullPage:true});
