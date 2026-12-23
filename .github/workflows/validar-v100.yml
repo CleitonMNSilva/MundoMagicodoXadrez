@@ -1,0 +1,53 @@
+name: Validar interface V100
+on:
+  push:
+    branches: [v100-validacao-visual]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 > /tmp/mmx-server.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const b=await chromium.launch();
+            for(const [width,height] of [[1366,900],[390,844]]){
+              const p=await b.newPage({viewport:{width,height},serviceWorkers:'block'});
+              await p.goto('http://localhost:8765/index.html');
+              await p.locator('.realm-cinema-portals').waitFor();
+              assert.equal(await p.locator('.realm-cinema-link').count(),5);
+              assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+              await p.screenshot({path:'v100-'+width+'.png',fullPage:true});
+              for(const label of ['Jogar','Aprender','Aventuras','Desafios','Meu Reino']){
+                await p.locator('.realm-cinema-portals').getByText(label,{exact:true}).click();
+                await p.waitForFunction(()=>document.body.dataset.mmxPage!=='inicio');
+                await p.goBack();
+                await p.locator('.realm-cinema-portals').waitFor();
+              }
+              const start=await p.locator('#realm-track').textContent();
+              await p.locator('#realm-next').click();
+              assert.notEqual(await p.locator('#realm-track').textContent(),start);
+              await p.locator('#realm-chat').click();
+              await p.locator('#pb').waitFor({state:'visible'});
+              await p.close();
+            }
+            await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v100-capturas
+          path: v100-*.png
+          retention-days: 3
