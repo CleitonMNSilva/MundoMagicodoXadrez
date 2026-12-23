@@ -58,7 +58,12 @@ jobs:
                 assert(footer.height<90,'rodapé compacto');
                 assert(await p.locator('#realm-preview-video').isVisible(),'prévia visível');
                 const media=await p.request.get(base+'o-despertar-do-peao.mp4');assert.equal(media.status(),200);assert((await media.body()).length>100000);
-                const videoState=await p.locator('#realm-preview-video').evaluate(v=>({ready:v.readyState,duration:v.duration,codec:v.canPlayType('video/mp4')}));if(videoState.ready>=1){assert.equal(Math.round(videoState.duration),7)}else console.log('Mídia acessível; duração confirmada fora do navegador. Estado do navegador: '+JSON.stringify(videoState));
+                await p.waitForFunction(()=>document.querySelector('#realm-preview-video').readyState>=1,{},{timeout:15000});
+                assert.equal(Math.round(await p.locator('#realm-preview-video').evaluate(v=>v.duration)),7);
+                const v=p.locator('#realm-preview-video');await v.evaluate(async v=>{v.muted=true;await v.play()});
+                await p.waitForFunction(()=>document.querySelector('#realm-preview-video').currentTime>0.5,{},{timeout:10000});
+                await v.evaluate(v=>{v.pause();v.currentTime=0});
+                assert.equal(await v.evaluate(v=>v.error),null);
                 await p.screenshot({path:'v101-inicio-'+width+'.png',fullPage:true});
                 for(const label of ['Jogar','Aprender','Aventuras','Desafios','Meu Reino']){
                   await p.locator('.realm-cinema-portals').getByText(label,{exact:true}).click();

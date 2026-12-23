@@ -3,7 +3,7 @@ const APP_FILES = [
   "./mundos93.css?v=93","./gestao93.css?v=93","./gestao-config.js?v=93","./gestao-config.js?v=95","./gestao93.js?v=93",
   "./central-gestao.html","./central-gestao.css?v=94","./central-gestao.js?v=94",
   "./audio91.js?v=100","./audio91.css?v=97",
-  "./arena-magica-3d.html","./arena-magica-3d.css?v=90","./arena-magica-3d.js?v=96","./cinema-arena96.js?v=96","./cinema-arena96.css?v=96","./o-despertar-do-peao.mp4",
+  "./arena-magica-3d.html","./arena-magica-3d.css?v=90","./arena-magica-3d.js?v=96","./cinema-arena96.js?v=96","./cinema-arena96.css?v=96","./o-despertar-do-peao.mp4","./o-despertar-do-peao.webm",
   ...["branca","preta"].flatMap(c=>["rei","rainha","torre","bispo","cavalo","peao"].map(p=>"./peca-"+c+"-"+p+".svg")),
   "./reino-voz88.js?v=91","./reino-rei.mp3?v=88","./reino-rainha.mp3?v=88","./reino-peao.mp3?v=88",
   "./reino-entrada98.css?v=98","./reino-entrada98.webp","./reino-entrada100.webp","./reino-entrada101.webp","./despertar-peao-poster101.jpg","./reino-entrada100.css?v=101","./mmx86.css?v=92","./mmx86.js?v=101","./personalization86.js?v=87","./lessons86.js?v=87",
@@ -91,14 +91,14 @@ self.addEventListener('fetch', (event) => {
   if(range){
     const clip=url;
     const match=/^bytes=(\d+)-(\d*)$/.exec(range);
-    if(/\.(mp3|mp4)$/.test(url.pathname)&&match){
+    if(/\.(mp3|mp4|webm)$/.test(url.pathname)&&match){
       event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(clip.href)).then(async cached=>{
         if(!cached)return fetch(request);
         const buffer=await cached.arrayBuffer(),length=buffer.byteLength;
         const start=Number(match[1]),end=Math.min(length-1,match[2]?Number(match[2]):length-1);
         if(start>=length||end<start)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${length}`}});
         return new Response(buffer.slice(start,end+1),{status:206,headers:{
-          'Content-Type':url.pathname.endsWith('.mp4')?'video/mp4':'audio/mpeg','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${length}`,'Content-Length':String(end-start+1)
+          'Content-Type':url.pathname.endsWith('.webm')?'video/webm':url.pathname.endsWith('.mp4')?'video/mp4':'audio/mpeg','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${length}`,'Content-Length':String(end-start+1)
         }});
       }));
     }
