@@ -1,1 +1,10 @@
 .mmx-audio-settings{font-family:inherit;color:#f5edda;background:#203748;border:1px solid #ffffff35;border-radius:12px;padding:7px 12px;margin:8px 12px;max-width:100%;box-sizing:border-box;line-height:1.4}.mmx-audio-settings summary{cursor:pointer;font-weight:700;font-size:.93rem;color:#fff;min-height:30px;display:list-item;padding:3px 0}.mmx-audio-settings summary::before{content:"🔊 ";}.mmx-audio-settings .mmx-audio-options{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 0}.mmx-audio-settings label{display:flex!important;flex:auto!important;align-items:center;flex-direction:row!important;gap:8px;color:#fff!important;font-size:.87rem!important;min-height:36px;cursor:pointer}.mmx-audio-settings input{width:20px;height:20px;accent-color:#e7b961;margin:0}.settings .mmx-audio-settings{margin:0;min-width:130px}.settings #mmx-audio-mount{flex:1;min-width:140px}.mmx-audio-settings:focus-within{border-color:#f8ca72}@media(max-width:500px){.mmx-audio-settings .mmx-audio-options{display:grid;grid-template-columns:1fr}.settings #mmx-audio-mount{flex:1 1 100%}}
+
+.mmx-playlist{border-top:1px solid #ffffff30;padding:9px 0 4px;min-width:0;max-width:100%;color:#fff}
+.mmx-playlist strong{display:block;font-size:.9rem;color:#f9e2ad}
+.mmx-playlist-status{font-size:.83rem;line-height:1.4;margin:4px 0 7px;overflow-wrap:anywhere;color:#f5edda}
+.mmx-playlist-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;max-width:100%}
+.mmx-playlist-row button,.mmx-playlist-row select{font:inherit;font-size:.85rem;min-height:44px;margin:0;padding:5px;border:1px solid #e7b961;border-radius:8px;background:#14283a;color:#fff;box-sizing:border-box;box-shadow:none;max-width:100%}
+.mmx-playlist-row button{width:44px;font-weight:bold;cursor:pointer;background:#f4d69a;color:#14283a}
+.mmx-playlist-row button:disabled{opacity:.5;cursor:default}
+.mmx-playlist-row :focus-visible{outline:3px solid #fff;outline-offset:2px}
