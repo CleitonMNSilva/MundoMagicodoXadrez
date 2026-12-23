@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mundo-magico-xadrez-v100';
+const CACHE_NAME = 'mundo-magico-xadrez-v101';
 const APP_FILES = [
   "./mundos93.css?v=93","./gestao93.css?v=93","./gestao-config.js?v=93","./gestao-config.js?v=95","./gestao93.js?v=93",
   "./central-gestao.html","./central-gestao.css?v=94","./central-gestao.js?v=94",
@@ -6,7 +6,7 @@ const APP_FILES = [
   "./arena-magica-3d.html","./arena-magica-3d.css?v=90","./arena-magica-3d.js?v=96","./cinema-arena96.js?v=96","./cinema-arena96.css?v=96","./o-despertar-do-peao.mp4",
   ...["branca","preta"].flatMap(c=>["rei","rainha","torre","bispo","cavalo","peao"].map(p=>"./peca-"+c+"-"+p+".svg")),
   "./reino-voz88.js?v=91","./reino-rei.mp3?v=88","./reino-rainha.mp3?v=88","./reino-peao.mp3?v=88",
-  "./reino-entrada98.css?v=98","./reino-entrada98.webp","./reino-entrada100.webp","./reino-entrada100.css?v=100","./mmx86.css?v=92","./mmx86.js?v=100","./personalization86.js?v=87","./lessons86.js?v=87",
+  "./reino-entrada98.css?v=98","./reino-entrada98.webp","./reino-entrada100.webp","./reino-entrada101.webp","./despertar-peao-poster101.jpg","./reino-entrada100.css?v=101","./mmx86.css?v=92","./mmx86.js?v=101","./personalization86.js?v=87","./lessons86.js?v=87",
   "./scene-magic.webp","./scene-forest.webp","./scene-ocean.webp","./scene-royal.webp","./scene-space.webp","./scene-sun.webp","./personagem-torre.webp?v=86",
   "./peao-valente-192.png",
   "./peao-valente-512.png",
@@ -35,7 +35,7 @@ const APP_FILES = [
   "./biblioteca.js?v=72",
   "./script.js?v=98","./voz-piloto85.js?v=85",
   "./cinema.js?v=81",
-  "./pwa.js?v=72",
+  "./pwa.js?v=101",
   "./escolinha60.js?v=91",
   "./piloto65.js?v=65",
   "./New%20music%20node.mp3",
@@ -111,7 +111,7 @@ self.addEventListener('fetch', (event) => {
       return;
     }
     if(!['', 'index.html'].includes(url.pathname.split('/').pop()))return;
-    event.respondWith(fetch(request,{cache:'no-cache'}).then((response) => {
+    event.respondWith(fetch(request,{cache:url.searchParams.has('mmx_refresh')?'reload':'no-cache'}).then((response) => {
       if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)); }
       return response;
     }).catch(() => caches.match('./index.html')));
