@@ -826,7 +826,7 @@ function route(event){
   let hash=current.slice(1);try{hash=decodeURIComponent(hash)}catch(_){hash="";}
   const target=document.getElementById(hash),parent=target?.closest("section");
   const page=ids.has(hash)?hash:parent&&ids.has(parent.id)?parent.id:"inicio",home=page==="inicio";
-  sections.forEach(s=>{s.hidden=home?!["jogar","mundos"].includes(s.id):s.id!==page;});
+  sections.forEach(s=>{s.hidden=home||s.id!==page;});
   hero.hidden=!home;
   nav.querySelectorAll("a").forEach(a=>{if(a.hash==="#"+page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.body.classList.add("route-ready");
