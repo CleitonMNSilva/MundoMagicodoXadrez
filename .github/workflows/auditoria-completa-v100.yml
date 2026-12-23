@@ -1,0 +1,115 @@
+name: Auditoria completa V100
+on:
+  push:
+    branches: [auditoria-completa-v100]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar dependências
+        run: npm install --no-save playwright@1.51.1 @electric-sql/pglite
+      - run: npx playwright install --with-deps chromium
+      - name: Executar testes existentes
+        run: |
+          mkdir -p auditoria
+          fail=0
+          for f in testes.cjs testes-*.cjs testes-*.mjs validar-banco-jornada.mjs AUDITORIA-v39.cjs; do
+            echo "::group::$f"
+            if timeout 120 node "$f" > "auditoria/$f.log" 2>&1; then
+              echo "PASS $f" | tee -a auditoria/resultados.txt
+            else
+              echo "FAIL $f" | tee -a auditoria/resultados.txt
+              fail=1
+            fi
+            tail -n 30 "auditoria/$f.log"
+            echo "::endgroup::"
+          done
+          exit "$fail"
+      - name: Navegar em todas as seções no navegador
+        if: always()
+        run: |
+          mkdir -p auditoria
+          python3 -m http.server 8765 > auditoria/servidor.log 2>&1 &
+          for i in {1..20}; do curl -fs http://localhost:8765/index.html >/dev/null && break; sleep 1; done
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const root='http://localhost:8765/';
+          const pages=['inicio','jogar','aprender-reino','jornada-reino','mundos','historia','pecas','reino','historias','escola','quiz','aventura','matrix-lab','logica','financas','adultos','privacidade','direitos','personalizar-reino','perfil-reino','planos-reino','treino-reforco'];
+          const standalone=['arena-magica-3d.html','escolinha-guiada.html','jornada-magica.html','passaporte.html','central-gestao.html'];
+          const results=[]; const write=(status,width,section,detail='')=>{const row={status,width,section,detail};results.push(row);console.log(JSON.stringify(row))};
+          (async()=>{
+            const b=await chromium.launch();
+            try {
+              for(const [width,height] of [[1366,900],[390,844]]){
+                const ctx=await b.newContext({viewport:{width,height},serviceWorkers:'block',isMobile:width===390,hasTouch:width===390});
+                await ctx.route('**/*',route=>new URL(route.request().url()).origin==='http://localhost:8765'?route.continue():route.abort());
+                const p=await ctx.newPage();p.setDefaultTimeout(5000);
+                const errors=[];p.on('pageerror',e=>errors.push(e.message));
+                const broken=new Set();p.on('response',res=>{if(res.status()>=400&&res.url().startsWith(root))broken.add(res.status()+' '+res.url())});
+                for(const section of pages){
+                  errors.length=0;
+                  try{
+                    await p.goto(root+'index.html#'+section);
+                    await p.waitForFunction(s=>document.body.dataset.mmxPage===s,section);
+                    if(section!=='inicio')await p.locator('section#'+section).waitFor({state:'visible'});
+                    else {
+                      await p.locator('.realm-cinema-portals').waitFor();
+                      assert.equal(await p.locator('.realm-cinema-link').count(),5);
+                    }
+                    await p.waitForTimeout(180);
+                    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Rolagem horizontal');
+                    assert.deepEqual(errors,[],'Erros JavaScript');
+                    write('PASS',width,section);
+                  }catch(e){write('FAIL',width,section,String(e.message).slice(0,500))}
+                  if(['inicio','escola','jogar','pecas','historias','logica'].includes(section))await p.screenshot({path:'auditoria/'+width+'-'+section+'.png',fullPage:true}).catch(()=>{});
+                }
+                for(const file of standalone){
+                  errors.length=0;
+                  try{
+                    const response=await p.goto(root+file);
+                    assert.equal(response.status(),200);
+                    await p.waitForTimeout(200);
+                    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Rolagem horizontal');
+                    assert.deepEqual(errors,[],'Erros JavaScript');
+                    write('PASS',width,file);
+                  }catch(e){write('FAIL',width,file,String(e.message).slice(0,500))}
+                }
+                try{
+                  await p.goto(root+'index.html#inicio');
+                  for(const label of ['Jogar','Aprender','Aventuras','Desafios','Meu Reino']){
+                    await p.locator('.realm-cinema-portals').getByText(label,{exact:true}).click();
+                    await p.waitForFunction(()=>document.body.dataset.mmxPage!=='inicio');
+                    await p.goBack();
+                    await p.locator('.realm-cinema-portals').waitFor();
+                  }
+                  const start=await p.locator('#realm-track').textContent();
+                  await p.locator('#realm-next').click();
+                  assert.notEqual(await p.locator('#realm-track').textContent(),start);
+                  await p.locator('#realm-chat').click();
+                  await p.locator('#pb').waitFor({state:'visible'});
+                  write('PASS',width,'portais, botão voltar, próxima música e tutor');
+                }catch(e){write('FAIL',width,'portais, botão voltar, próxima música e tutor',String(e.message).slice(0,500))}
+                if(broken.size)write('FAIL',width,'recursos locais',Array.from(broken).join('; '));else write('PASS',width,'recursos locais');
+                await ctx.close();
+              }
+            }finally{await b.close();fs.writeFileSync('auditoria/navegacao.json',JSON.stringify(results,null,2))}
+            if(results.some(x=>x.status==='FAIL'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-completa-v100
+          path: auditoria/
+          retention-days: 7
