@@ -2,7 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const code=fs.readFileSync('pwa.js','utf8');
 const read=(path)=>fs.readFileSync(path,'utf8');
 const homepage=read('index.html');
-assert.match(homepage,/<video[^>]+controls[^>]+playsinline[^>]+src="o-despertar-do-peao\.mp4"/);
+assert.doesNotMatch(homepage,/<video[^>]+src="o-despertar-do-peao\.mp4"/);
+assert.match(read("arena-magica-3d.html"),/<video[^>]+controls[^>]+playsinline[^>]+src="o-despertar-do-peao\.mp4"/);
 assert.ok(fs.statSync('o-despertar-do-peao.mp4').size>1000);
 assert.ok(read('sw.js').includes('./o-despertar-do-peao.mp4'));
 async function scenario(versions){
