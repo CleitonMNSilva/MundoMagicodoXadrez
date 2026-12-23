@@ -35,3 +35,11 @@ body.mmx-v86[data-mmx-page=inicio]>nav .mmx-navprofile,body.mmx-v86[data-mmx-pag
 }
 @media(prefers-reduced-motion:no-preference){.realm-cinema-link:hover{filter:brightness(1.14);transform:translateY(-1px)}}
 @media(min-width:641px){.realm-cinema-profile,.realm-cinema-player{top:.8%;height:15.5%}}
+
+/* Cobre inteiramente os controles ilustrados sem deixar bordas falsas. */
+@media(min-width:641px){.realm-cinema-profile{top:.3%;left:.25%;width:21.4%;height:19.4%;border-radius:28px}}
+@media(max-width:640px){
+.realm-cinema-art:before,.realm-cinema-art:after{border-radius:0;pointer-events:none;height:auto;aspect-ratio:2.25}
+.realm-cinema-art:before{width:24%;background:linear-gradient(90deg,#17394b 78%,transparent),linear-gradient(180deg,#17394b 76%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.realm-cinema-art:after{width:30%;aspect-ratio:3.2;background:linear-gradient(270deg,#322c66 85%,transparent);mask-image:linear-gradient(#000 83%,transparent)}
+}
