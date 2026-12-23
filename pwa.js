@@ -36,24 +36,48 @@
  const version=Number(document.querySelector('meta[name="mmx-version"]')?.content);
  if(!version||location.protocol!=='https:')return;
  let busy=false,asked=0,lastCheck=0;
+ async function readRelease(){
+  const abort=new AbortController();
+  const timer=setTimeout(()=>abort.abort(),7000);
+  try{
+   const u=new URL('./index.html',location.href);
+   u.searchParams.set('_mmx_check',String(Date.now()));
+   const response=await fetch(u.href,{cache:'no-store',credentials:'omit',headers:{'X-MMX-Version':'check'},signal:abort.signal});
+   if(!response.ok)return 0;
+   const html=await response.text();
+   return Number(html.match(/<meta name="mmx-version" content="(\d+)">/)?.[1])||0;
+  }finally{clearTimeout(timer);}
+ }
  async function check(){
   if(document.hidden||busy||!navigator.onLine||Date.now()-lastCheck<30000)return;
   busy=true;lastCheck=Date.now();
   try{
-   const response=await fetch('./index.html',{cache:'no-store',credentials:'omit',headers:{'X-MMX-Version':'check'}});
-   if(!response.ok)return;
-   const found=(await response.text()).match(/<meta name="mmx-version" content="(\d+)">/);
-   const latest=Number(found?.[1]);
+   const latest=await readRelease();
    if(!(latest>version&&latest>asked)||document.hidden)return;
-   const registration=await navigator.serviceWorker?.getRegistration();
-   if(registration)await registration.update().catch(()=>{});
    const modal=document.createElement('dialog');modal.id='mmx-version';
    const title=document.createElement('strong'),detail=document.createElement('p');
    title.textContent='Versão '+latest+' disponível';
    detail.textContent='Seu progresso salvo continua aqui. Se estiver numa partida, termine antes de atualizar.';
    const now=document.createElement('button'),later=document.createElement('button');
    now.className=later.className='btn';now.textContent='Atualizar agora';later.textContent='Depois';
-   now.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',latest);location.replace(u.href)};
+   now.onclick=async()=>{
+    now.disabled=true;
+    detail.setAttribute('role','status');detail.textContent='Conferindo a versão nova…';
+    try{
+     const ready=await readRelease();
+     if(!modal.open)return;
+     if(ready<latest)throw Error('Release ainda indisponível');
+     const u=new URL(location.href);
+     u.searchParams.set('v',String(ready));
+     u.searchParams.set('_mmx_reload',String(Date.now()));
+     detail.textContent='Abrindo a versão '+ready+'…';
+     location.replace(u.href);
+    }catch{
+     if(!modal.open)return;
+     detail.textContent='Não foi possível carregar a versão nova. Confira a conexão e tente de novo. Seu progresso não foi apagado.';
+     now.disabled=false;
+    }
+   };
    later.onclick=()=>modal.close();
    modal.onclose=()=>modal.remove();
    modal.append(title,detail,now,later);document.body.append(modal);
