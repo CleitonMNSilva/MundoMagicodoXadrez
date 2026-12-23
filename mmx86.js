@@ -111,3 +111,15 @@ document.body.classList.add("mmx-v86");applyScene();renderHome();renderPersonal(
 })();
 
 
+
+// O vídeo de abertura é opcional e não deve continuar tocando em outra seção.
+(() => {
+  const trailer=document.getElementById("realm-trailer-video");
+  if(!trailer)return;
+  const stopAway=()=>{if(document.body.dataset.mmxPage!=="inicio"&&!trailer.paused)trailer.pause()};
+  window.addEventListener("hashchange",stopAway);
+  window.addEventListener("popstate",stopAway);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&!trailer.paused)trailer.pause()});
+  trailer.addEventListener("error",()=>{document.getElementById("realm-trailer-error").hidden=false});
+  trailer.addEventListener("playing",()=>{document.getElementById("realm-trailer-error").hidden=true});
+})();

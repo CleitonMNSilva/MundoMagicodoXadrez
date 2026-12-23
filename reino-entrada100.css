@@ -48,3 +48,13 @@ body.mmx-v86[data-mmx-page=inicio]>footer{font-size:11px!important;line-height:1
  .realm-cinema-portals .realm-cinema-link.play{width:min(100%,166px);min-height:44px;font-size:.92rem}
  .realm-cinema-portals .realm-cinema-link.play::before{background:#f6ce79;border-color:#ffdf9f}
 }
+
+/* Trailer aprovado: ocupa o espaço sob a galeria sem mudar os botões do início. */
+.realm-trailer{box-sizing:border-box;width:min(100%,760px);margin:16px auto 10px;padding:clamp(8px,2vw,14px);border:1px solid #ad9362;border-radius:16px;background:#122544;color:#fff5df}
+.realm-trailer-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:0 0 9px}
+.realm-trailer .realm-trailer-heading h2{margin:0;font-size:clamp(1rem,3vw,1.32rem);color:#fff0c5;text-align:left}
+.realm-trailer-heading span{font-size:.76rem;color:#e2dccf;white-space:nowrap}
+.realm-trailer video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#080d1b;border-radius:10px}
+.realm-trailer video:focus-visible{outline:3px solid #ffda88;outline-offset:3px}
+.realm-trailer p{margin:8px 2px 0;font-size:.8rem;line-height:1.45;color:#e5e7ef;text-align:left}
+.realm-trailer p[hidden]{display:none!important}
