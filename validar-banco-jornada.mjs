@@ -9,9 +9,11 @@ const one='00000000-0000-0000-0000-000000000001',two='00000000-0000-0000-0000-00
 await db.exec('create role anon; create role authenticated; create role service_role; create schema auth; create table auth.users(id uuid primary key);');
 await db.exec(source('progressao-banco.sql'));
 const stages=runInNewContext(source('jornada-fases.js')+'\nJornadaFases;');
-assert.equal(stages.length,24);
+assert.equal(stages.length,1000);
+assert.deepEqual(Array.from(stages,s=>s.id),Array.from({length:1000},(_,i)=>i+1));
 for(const s of stages){
  assert.equal(s.answers.length,1);
+ assert.match(s.answers[0],/^[a-h][1-8]$/);
  await db.query('insert into stage_catalog(id,title,published) values($1,$2,true)',[s.id,s.title]);
  await db.query('insert into jornada_privada.respostas values($1,$2)',[s.id,s.answers[0]]);
 }
@@ -33,15 +35,15 @@ assert.equal(await solve(one,1,'a1'),'ja_concluida');
 assert.equal(await solve(two,1,'a1'),'concluida');
 assert.deepEqual(await ranking('geral'),[]);
 await db.exec('reset role;');
-assert.equal(+(await db.query('select sum(xp) as v from xp_event where player_id=$1',[one])).rows[0].v,1200);
+assert.equal(+(await db.query('select sum(xp) as v from xp_event where player_id=$1',[one])).rows[0].v,50000);
 await db.exec('update player_profile set ranking_authorized=true,ranking_opt_in=true where avatar=\'peao\'; set role service_role;');
 const rs=await ranking('geral');
 assert.equal(rs.length,1);
-assert.equal(+rs[0].pontos,1200);
+assert.equal(+rs[0].pontos,50000);
 assert.equal(rs[0].apelido,'Peão 1001');
 assert.deepEqual(Object.keys(rs[0]),['apelido','personagem','pontos','posicao']);
 await db.exec('reset role;');
 await db.query('delete from auth.users where id=$1',[one]);
 assert.equal(+(await db.query('select count(*) as v from xp_event where player_id=$1',[one])).rows[0].v,0);
 await db.close();
-console.log('24 fases; sequência e respostas verificadas; XP sem duplicação; acesso negado ao navegador; ranking opcional; exclusão em cascata.');
+console.log('1000 fases; sequência e respostas verificadas; XP sem duplicação; acesso negado ao navegador; ranking opcional; exclusão em cascata.');

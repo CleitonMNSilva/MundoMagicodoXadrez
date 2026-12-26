@@ -1,0 +1,12 @@
+{
+  "name": "mundo-magico-xadrez-validacao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Validação local do Mundo Mágico do Xadrez, sem APIs pagas.",
+  "scripts": {
+    "test": "node executar-testes.cjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}
